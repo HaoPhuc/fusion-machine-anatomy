@@ -68,3 +68,7 @@ Four agents each drafted a complete skill from the SPM1 project's git history, c
 3. critiqued the revisions again.
 
 The final skill merges the best of each, following that second round's advice.
+
+## License
+
+MIT: see [LICENSE](LICENSE). The license covers the skill itself. Machine data you put into a viewer built with it keeps its own terms, and owner drawings stay private unless the owner allows otherwise.
