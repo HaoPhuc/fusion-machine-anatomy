@@ -131,3 +131,37 @@
 #inspPanel .part-no{line-height:1.35}
 #card #toolbar #plasmaSwitch{cursor:pointer}
 #dialog button:disabled{opacity:.55;cursor:default}
+
+/* 4-theme MinimaK workbench parity */
+#themeWrap{display:none!important}
+#draft{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;display:none}
+:root.blueprint #draft{display:block}
+#draft text{font-family:var(--sans)}
+#draft text.dl-left{text-anchor:start;dominant-baseline:central}
+#draft text.dl-right{text-anchor:end;dominant-baseline:central}
+#looks{padding:6px;min-width:170px;display:flex;flex-direction:column;gap:2px}
+#looks[hidden]{display:none}
+#looks button[role=radio]{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--ink);font:500 13px/1.2 var(--sans);cursor:pointer;text-align:left}
+#looks button[role=radio] svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4}
+#looks button[role=radio]:hover{background:var(--tool-hover)}
+#looks button[role=radio][aria-checked=true]{background:var(--hi-tint);color:var(--hi-text,var(--hi));border-color:var(--hi-line,var(--hi))}
+#looks .look-sep{height:1px;background:var(--edge);margin:4px 2px}
+#looks #bLegend{width:100%;justify-content:flex-start;padding:7px 10px;font-size:12px;color:var(--muted);background:transparent;border:0;cursor:pointer;border-radius:6px}
+#looks #bLegend:hover{color:var(--ink);background:var(--tool-hover)}
+:root.greyscale :is(#tree .ti,.rec-head) .thumb::before{background-image:var(--p-greyscale,var(--p-dark));background-size:contain;background-position:center;background-repeat:no-repeat}
+:root.blueprint :is(#tree .ti,.rec-head) .thumb::before{background-image:var(--p-blueprint,var(--p-dark));background-size:contain;background-position:center;background-repeat:no-repeat}
+:root.holo :is(#tree .ti,.rec-head) .thumb::before{background-image:var(--p-dark);background-size:contain;background-position:center;background-repeat:no-repeat}
+:root.greyscale{--card:#242424;--ink:#f4f4f2;--muted:#b6b6b2;--edge:#3e3e3b;--rule:#353532;--soft:#2c2c2a;--tile-bg:#2c2c2a;--chip:#353532;--field-bg:#1b1b1a;--surface:#242424;--surface-ink:#f4f4f2;--surface-muted:#b6b6b2;--surface-edge:#3e3e3b;--surface-hover:#383838;--accent:#ff7a1a;--art-base:#2a2a28;--stage-top:#f7f7f5;--stage-bot:#ecece9;--tool-ink:#f4f4f2;--tool-line:#494945;--hi:#ff7a1a;--hi-text:#ff9c54;--hi-line:#d4641a;--hi-tint:#4b3322;--primary:#ff7a1a;--on-primary:#1f1206}
+:root.blueprint{--card:#163a64;--bar-bg:#163a64;--panel-bg:#163a64;--ink:#eef4ff;--muted:#b9cff0;--edge:#ffffff38;--rule:#ffffff26;--soft:#1d497d;--tile-bg:#1b4677;--chip:#123156;--field-bg:#123156;--surface:#163a64;--surface-ink:#eef4ff;--surface-muted:#b9cff0;--surface-edge:#ffffff38;--surface-hover:#21528c;--tool-bg:#173c66;--tool-hover:#21528c;--tool-ink:#eef4ff;--tool-line:#ffffff40;--hi:#ff5a4a;--hi-text:#ff8e83;--hi-line:#ff5a4a;--hi-tint:#ff5a4a2a;--accent:#eef4ff;--primary:#ff5a4a;--on-primary:#ffffff;--art-base:#1b4677;--stage-top:#1d4f8c;--stage-bot:#1d4f8c}
+:root.holo{--ink:#e4eef7;--muted:#8fa6ba;--soft:#151f29;--tile-bg:#151f29;--chip:#1c2a37;--surface:#10171e;--surface-ink:#e4eef7;--surface-muted:#8fa6ba;--surface-edge:#27323d;--surface-hover:#202d39;--accent:#6adaee;--art-base:#0d141b;--stage-top:#071019;--stage-bot:#020509;--hi-line:#49b7cc;--lit-bg:#1a2e38}
+:root.greyscale #plasmaSwitch[aria-checked=true]{color:#1f1206;background:#ff7a1a}
+:root.blueprint #plasmaSwitch[aria-checked=true]{color:#eef4ff;background:#ffffff28}
+:root.holo #plasmaSwitch[aria-checked=true]{color:#ffd4f0;background:#e84fa038}
+#card.inspecting #toolbar{background:var(--bar-bg,var(--card));border-color:var(--edge)}
+#isobar button,#unitNum,#dialog button,#inspBody button:not(.term),#bLegend{background:var(--tool-bg,#ffffff0b)}
+#isobar button[aria-pressed=true],#record .made[aria-pressed=true]{background:var(--hi-tint,#1c2330);border-color:var(--hi-line,var(--hi))}
+#isobar #bDone,#dialog .primary,#inspBody .primary{background:var(--primary,var(--hi));color:var(--on-primary,#15110c)}
+#inspBody .part-tile,#record .sheet{background:var(--tile-bg,#191f29)}
+#dialog,#dialog header{background:var(--card)}
+#card .triad{background:var(--tool-bg);border-color:var(--tool-line)}
+#tip,#notice{background:var(--card)}

@@ -2,7 +2,12 @@ await settle();
 const by=id=>document.getElementById(id);
 const click=id=>by(id).click();
 ok(document.documentElement.dataset.theme==='lab'&&!A.state.cut && !A.state.explode,'workbench opens assembled in Colour');
-ok(Object.keys(window.PART_ART).length===A.docs.PARTS.length && !!document.querySelector('.ti .thumb'),'every part has generated art');
+ok(Object.keys(window.PART_ART?.dark||{}).length===A.docs.PARTS.length && !!document.querySelector('.ti .thumb'),'every part has generated dark thumbnail art');
+ok(Object.keys(window.PART_ART?.greyscale||{}).length===A.docs.PARTS.length && Object.keys(window.PART_ART?.blueprint||{}).length===A.docs.PARTS.length,'every part has greyscale and blueprint thumbnails');
+for(const theme of ['greyscale','blueprint','dark','lab']){
+ click('bLook');document.querySelector('#looks button[data-look="'+theme+'"]').click();await settle();
+ ok(document.documentElement.dataset.theme===theme && A.linkOf().includes('theme='+theme),'theme menu switches to '+theme);
+}
 by('tsDocs').onclick();
 const guide=await (await fetch(by('tsDocs').href)).text();
 ok(guide.includes('WEST')&&guide.includes('Cooling tube')&&guide.includes('Awaiting owner data')&&!guide.includes('SPM1'),'downloaded guide uses WEST evidence and preserves gaps');

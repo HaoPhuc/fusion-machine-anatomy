@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="tb-folded workbench t-drawing" data-theme="lab" data-themes="drawing">
+<html lang="en" class="tb-folded workbench t-drawing" data-theme="lab" data-themes="lab greyscale blueprint dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,9 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="workspace.css">
 <link rel="stylesheet" href="west.css">
+<script>
+(function(){var v={lab:1,greyscale:1,blueprint:1,dark:1},m=/[?#&]theme=([a-z]+)/.exec(location.hash+'&'+location.search),t=m&&v[m[1]]?m[1]:null;if(!t)try{var s=localStorage.getItem('anatomy-theme');if(s&&v[s])t=s}catch(e){}t=t||'lab';var r=document.documentElement;r.dataset.theme=t;r.classList.toggle('holo',t==='dark');r.classList.toggle('greyscale',t==='greyscale');r.classList.toggle('blueprint',t==='blueprint');r.classList.remove('t-drawing','t-greyscale','t-blueprint','t-dark');r.classList.add(t==='lab'?'t-drawing':'t-'+t)})();
+</script>
 <script src="vendor/three.min.js"></script>
 </head>
 <body>
@@ -54,7 +57,14 @@
         <button type="button" id="bHand" aria-label="Hand control" aria-pressed="false" aria-controls="dialog" title="Use an open hand to turn, pinch to zoom (X)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 7.6V3.4a1.05 1.05 0 0 1 2.1 0V6m0-3.6a1.05 1.05 0 0 1 2.1 0V6m0-2.9a1.05 1.05 0 0 1 2.1 0V7m0-2.6a1.05 1.05 0 0 1 2.1.6v3.2c0 3-1.7 5.3-4.4 5.3-2.2 0-3.4-1-4.5-3L3.1 7.3c-.35-.7.1-1.5.9-1.5.5 0 .8.3 1.2.8z"/></svg><span class="lbl">Hand</span></button>
         <div class="ts-menu">
           <button type="button" id="bLook" aria-haspopup="true" aria-expanded="false" aria-controls="looks" title="Choose appearance"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l5 2.9v6.6l-5 2.9-5-2.9V4.7zM3 4.7l5 2.9 5-2.9M8 7.6v6.6"/></svg><span class="lbl" id="lookName">Colour</span><span class="lbl mode" aria-hidden="true">mode</span><i class="car" aria-hidden="true"></i></button>
-<div class="mb lookmenu" id="looks" hidden><strong>Colour</strong><p>Material colours · Technical drawing</p><button id="bLegend">Material key</button></div>
+<div class="mb lookmenu" role="radiogroup" aria-label="Theme" id="looks" hidden>
+  <button type="button" role="radio" data-look="lab" aria-checked="true" title="Colour: material colours in the dark studio"><svg viewBox="0 0 16 16"><circle cx="6" cy="6.3" r="3.6"/><circle cx="10" cy="6.3" r="3.6"/><circle cx="8" cy="9.7" r="3.6"/></svg><span class="lbl">Colour</span></button>
+  <button type="button" role="radio" data-look="greyscale" aria-checked="false" title="Greyscale: CAD line shading on white paper"><svg viewBox="0 0 16 16"><rect x="1.5" y="3.5" width="13" height="9" rx="1"/><path d="M1.5 3.5h4.3v9H1.5z" fill="currentColor"/><path d="M5.8 3.5h4.4v9H5.8z" fill="currentColor" fill-opacity=".45"/></svg><span class="lbl">Greyscale</span></button>
+  <button type="button" role="radio" data-look="blueprint" aria-checked="false" title="Blueprint: white drafting lines on blue paper"><svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1"/><path d="M9.5 13.5v-3h5M4 6h5M4 6v4"/></svg><span class="lbl">Blueprint</span></button>
+  <button type="button" role="radio" data-look="dark" aria-checked="false" title="Hologram: steel-blue projection on night"><svg viewBox="0 0 16 16"><path d="M8 1.8l5 2.9v6.6l-5 2.9-5-2.9V4.7zM3 4.7l5 2.9 5-2.9M8 7.6v6.6"/></svg><span class="lbl">Hologram</span></button>
+  <div class="look-sep" aria-hidden="true"></div>
+  <button type="button" id="bLegend">Material key…</button>
+</div>
         </div>
         <button type="button" id="bSettings" aria-label="Settings" title="Settings for text size, keyboard and ghost"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.6v1.8M8 12.6v1.8M1.6 8h1.8M12.6 8h1.8M3.5 3.5l1.3 1.3M11.2 11.2l1.3 1.3M3.5 12.5l1.3-1.3M11.2 4.8l1.3-1.3"/><circle cx="8" cy="8" r="4.6"/></svg><span class="lbl">Settings</span></button>
         <button type="button" id="bHelp" title="Keys, gestures and settings" aria-label="Help: keys, gestures and settings"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M6.1 6.3a1.9 1.9 0 1 1 2.8 1.7c-.6.4-.9.8-.9 1.5M8 11.6v.2"/></svg><span class="lbl">Help</span></button>
@@ -70,6 +80,7 @@
     <div class="stage" id="stage" tabindex="0" role="application" aria-label="3D model of the WEST Phase 2. Drag to turn, right-drag to pan, scroll to zoom, double-click a part to inspect it on its own.">
       <canvas id="canvas" tabindex="0" aria-describedby="viewDesc"></canvas>
     </div>
+    <svg class="draft" id="draft" aria-hidden="true"></svg>
     <div class="fallback" id="fallback" hidden>This figure needs WebGL. The parts list and the sources still work.</div>
 
     <div class="toolbar" id="toolbar">
@@ -299,22 +310,53 @@ let renderer = null;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true }); }
 catch { $('fallback').hidden = false; canvas.hidden = true; }
 const scene = new THREE.Scene();
-const DIST = 2000;
+// One scale config drives camera distance, depth thresholds, SSAO, brushed metal, floor ring and scale bar.
+// For a metre-scale machine (e.g. W7-X or ITER): { unit: 'm', cmPerUnit: 100, floorZ: -2.25, floorR: 9.2, dist: 200, zMax: 80 }.
+const SCALE = { unit: 'cm', cmPerUnit: 1, floorZ: -184, floorR: 450, dist: 2000, zMax: 450 };
+const S = 1 / SCALE.cmPerUnit;
+const DIST = SCALE.dist;
 const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 2 * DIST);
 camera.up.set(0, 0, 1);
 const U = {
-  uLight: { value: new V3(-0.42, 0.58, 0.7).normalize() }, // in view space: the light turns with the view
-  uFloor:{value:new THREE.Vector4()}, uPaper: { value: new THREE.Color() }, uInk: { value: new THREE.Color() }, uLitC: { value: new THREE.Color() },
+  uLight: { value: new V3(-0.42, 0.58, 0.7).normalize() },
+  uFloor: { value: new THREE.Vector4() }, uPaper: { value: new THREE.Color() }, uCut: { value: new THREE.Color() },
+  uInk: { value: new THREE.Color() }, uLitC: { value: new THREE.Color() },
   uFlat: { value: 0 }, uFocus: { value: 0 }, uGhost: { value: 0.13 }, uDpr: { value: 1 },
+  uTime: { value: 0 }, uBlue: { value: 0 }, uGrey: { value: 0 }, uHolo: { value: 0 },
+  uScale: { value: S },
 };
 const THEMES = {
-  // `lit` is the selection colour: chosen against the machine's own colours (teal is free next to copper and steel).
-  drawing: { name: 'Drawing', paper:'#12161d',ink:'#10131b',lit:'#ff9b46',flat:0,ghost:0.009 },
+  lab:       { name: 'Colour',    paper: '#12161d', cut: '#1d2430', ink: '#10131b', lit: '#ff9b46', flat: 0, ghost: 0.009, inkAlpha: 0.47, lineFar: 0.45, light: [-0.42, 0.58, 0.7] },
+  greyscale: { name: 'Greyscale', paper: '#ffffff', cut: '#dcdcda', ink: '#0e0e0e', lit: '#ff7a1a', flat: 0, ghost: 0.10,  inkAlpha: 0.90, lineFar: 0.72, light: [-0.55, 0.6, 0.6] },
+  blueprint: { name: 'Blueprint', paper: '#1d4f8c', cut: '#2b5f9e', ink: '#eef4ff', lit: '#ff5a4a', flat: 1, ghost: 0.14,  inkAlpha: 0.90, lineFar: 0.55, light: [-0.42, 0.58, 0.7] },
+  dark:      { name: 'Hologram',  paper: '#02060c', cut: '#040a14', ink: '#c8d6fa', lit: '#ff7a1a', flat: 0, ghost: 0.14,  inkAlpha: 0.88, lineFar: 0.46, light: [-0.42, 0.58, 0.7] },
 };
 const SHIPPED = document.documentElement.dataset.themes.split(/\s+/).filter((n) => THEMES[n]);
 $('theme').replaceChildren(...SHIPPED.map((n) => { const o = el('option', '', THEMES[n].name); o.value = n; return o; }));
-$('themeWrap').hidden = SHIPPED.length < 2; // one theme: no choice to offer
+$('themeWrap').hidden = true;
 const TONES = {steel:'#d6d9df',steel2:'#939eaf',bolt:'#4a6078',copper:'#cc6637',bronze:'#ce8047',blue:'#637b96',gold:'#eca049',glass:'#5396af',graphite:'#364e69',arrayTile:'#60758b',tungsten:'#60758b',teal:'#34818e',plasma:'#ee408a'};
+const HOLO_COLOR = new THREE.Color('#3880d2'), HOLO_SILVER = new THREE.Color('#b0bde2'), SILVER_TONES = new Set(['steel','steel2','bolt']);
+let activeTheme = document.documentElement.dataset.theme in THEMES ? document.documentElement.dataset.theme : 'lab';
+let holo = activeTheme === 'dark', greyscale = activeTheme === 'greyscale', blueprint = activeTheme === 'blueprint';
+function toneColorFor(tone, theme) {
+  const c = new THREE.Color(TONES[tone] || '#cccccc');
+  if (theme === 'greyscale') {
+    if (tone === 'plasma') return c;
+    const g = tone === 'graphite' ? 0.42 : tone === 'bolt' ? 0.62 : tone === 'steel2' ? 0.86 : tone === 'arrayTile' || tone === 'tungsten' ? 0.74 : tone === 'copper' ? 0.88 : 1.0;
+    return c.setRGB(g, g, g);
+  }
+  if (theme === 'blueprint') {
+    if (tone === 'plasma') return c;
+    const p = new THREE.Color(THEMES.blueprint.paper), l = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+    return p.multiplyScalar(1.02 + 0.10 * l);
+  }
+  if (theme === 'dark') {
+    if (tone === 'plasma') return c;
+    const l = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b, h = HOLO_COLOR.clone().multiplyScalar(0.55 + 0.45 * l);
+    return SILVER_TONES.has(tone) ? h.lerp(HOLO_SILVER, 0.45) : h;
+  }
+  return c;
+}
 
 // ---------- Materials: colour, ink (normals + lit state + id), ghost, glass ----------
 const VERT = /* glsl */`
@@ -336,8 +378,8 @@ const VERT = /* glsl */`
 const FRAG_COLOR = /* glsl */`
   varying vec2 blockUV;
   varying vec3 machinePosition;
-  uniform vec3 uColor, uLight, uPaper, uInk, uLitC;
-  uniform float uLit, uFlat, uFocus, uDpr;
+  uniform vec3 uColor, uLight, uPaper, uCut, uInk, uLitC;
+  uniform float uLit, uFlat, uFocus, uDpr, uBlue, uScale;
   varying vec3 vN;
     // High-contrast darkroom studio environment: deep matte blacks, crisp HDR twin softbox
   // strips, directional warm key, cool fill, subtle warm copper bounce on adjacent metal,
@@ -369,8 +411,9 @@ const FRAG_COLOR = /* glsl */`
   }
   vec3 metal(vec3 tint, vec3 n, vec3 light, float rough, float gain, float shade, float shadow) {
     vec2 p = (viewMatrix * vec4(machinePosition, 1.0)).xy;
-    vec3 r = reflect(-normalize(vec3(-p, 1080.)), n);
-    float brushed = sin(machinePosition.x * 3.8 + machinePosition.y * 3.8 + machinePosition.z * 2.6) * 0.032 + sin(machinePosition.z * 14.0 + machinePosition.x * 5.0) * 0.016;
+    vec3 r = reflect(-normalize(vec3(-p, 1080. * uScale)), n);
+    float invS = 1.0 / max(uScale, 1e-4);
+    float brushed = sin(machinePosition.x * 3.8 * invS + machinePosition.y * 3.8 * invS + machinePosition.z * 2.6 * invS) * 0.032 + sin(machinePosition.z * 14.0 * invS + machinePosition.x * 5.0 * invS) * 0.016;
     float grain = 1.0 + brushed * (1.0 - rough * 0.6);
     float shMod = mix(0.48, 1.0, shadow);
     vec3 L = studio(r, light, 0.025 + 0.34 * rough) * gain * grain * shMod;
@@ -383,12 +426,21 @@ void main() {
     // Solids are closed and wound outward, so a back face on screen is a cut surface: hatch it, as a drawing does.
     if (!gl_FrontFacing) {
       float h = step(mod(gl_FragCoord.x - gl_FragCoord.y, 6.0 * uDpr), uDpr);
-      gl_FragColor = vec4(mix(uPaper, uInk, 0.12 + 0.4 * h), 1.0);
+      gl_FragColor = vec4(mix(uCut, uInk, 0.12 + 0.4 * h), 1.0);
       return;
     }
     vec3 n = normalize(vN);
     float w = smoothstep(-0.4, 1.0, dot(n, uLight));
-    vec3 c = mix(uColor, uPaper * 1.1, uFlat) * mix(mix(0.66, 1.05, w), 0.95 + 0.08 * w, uFlat);
+    vec3 c;
+    if (uBlue > 0.5) {
+      c = uColor * (0.94 + 0.08 * w);
+      #ifdef PLASMA
+        float k = abs(n.z);
+        c = mix(vec3(0.24, 0.45, 0.80), vec3(0.95, 0.36, 0.66), pow(k, 0.8) * 0.72);
+        c += vec3(0.18, 0.28, 0.42) * pow(k, 3.0);
+      #endif
+    } else {
+    c = mix(uColor, uPaper * 1.1, uFlat) * mix(mix(0.66, 1.05, w), 0.95 + 0.08 * w, uFlat);
     float sky = .5+.5*n.y;
     float spec=pow(max(0.,dot(n,normalize(vec3(-.32,.56,.77)))),22.)+.38*pow(max(0.,dot(n,normalize(vec3(.8,.3,.5)))),16.);
     float streak=pow(1.-abs(n.y-.28)*.65,14.);
@@ -406,12 +458,13 @@ void main() {
       c=mix(vec3(.35,.03,.43),vec3(1.,.14,.55),pow(k,.85));
       c=mix(c,vec3(1.,.94,1.),pow(k,5.));
       float angle=atan(machinePosition.y,machinePosition.x);
-      float z=machinePosition.z+2.7*sin(angle*5.+machinePosition.z*.08);
+      float z=machinePosition.z/max(uScale,1e-4)+2.7*sin(angle*5.+machinePosition.z*.08/max(uScale,1e-4));
       float filament=.6*sin(z*2.7)+.4*sin(z*4.4+.55*sin(z*.81+angle*7.));
       float fade=1.-smoothstep(.65,1.4,fwidth(z));
       c+=fade*(vec3(.11,.18,.19)*pow(max(0.,filament),2.)+.05*filament);
       c+=.07*vec3(.7,.5,1.)*sin(z*.42+angle*2.);
     #endif
+    }
     c = mix(c, uPaper, uFocus * (1.0 - step(0.4, uLit)));      // while something is selected, the rest steps back
     if (uLit > 0.2) {                                          // the highlight: a thin layer of coloured glass
       float kept = step(0.4, uLit);
@@ -420,13 +473,63 @@ void main() {
     }
     gl_FragColor = vec4(c, 1.0);
   }`;
+const FRAG_GREY = /* glsl */`
+  varying vec3 machinePosition;
+  uniform vec3 uColor, uLight, uPaper, uCut, uInk, uLitC;
+  uniform float uLit, uFocus, uDpr;
+  varying vec3 vN;
+  void main() {
+    if (!gl_FrontFacing) {
+      float h = step(mod(gl_FragCoord.x - gl_FragCoord.y, 6.0 * uDpr), uDpr);
+      gl_FragColor = vec4(mix(uCut, uInk, 0.12 + 0.34 * h), 1.0);
+      return;
+    }
+    vec3 n = normalize(vN);
+    float d = dot(n, uLight);
+    float band = (d > 0.62 ? 1.0 : d > 0.25 ? 0.90 : d > -0.10 ? 0.78 : d > -0.45 ? 0.64 : 0.50);
+    vec3 c = uColor * band;
+    #ifdef PLASMA
+      float k = abs(n.z);
+      c = mix(vec3(0.46, 0.06, 0.52), vec3(1.0, 0.20, 0.58), pow(k, 0.85));
+      c = mix(c, vec3(1.0, 0.94, 1.0), pow(k, 4.5));
+    #endif
+    c = mix(c, vec3(0.96), uFocus * (1.0 - step(0.4, uLit)) * 0.45);
+    if (uLit > 0.2) {
+      float kept = step(0.4, uLit);
+      c = mix(c, uLitC, mix(0.28, 0.52, kept));
+      c += mix(uLitC, vec3(1.0), 0.3) * 0.16 * pow(1.0 - abs(n.z), 2.0);
+    }
+    gl_FragColor = vec4(c, 1.0);
+  }`;
+const FRAG_HOLO = /* glsl */`
+  varying vec3 machinePosition;
+  uniform vec3 uColor, uLight, uLitC;
+  uniform float uLit, uTime, uScale;
+  varying vec3 vN;
+  void main() {
+    vec3 n = normalize(vN);
+    float rim = pow(max(1.0 - abs(n.z), 0.0), 2.4);
+    float w = smoothstep(-0.4, 1.0, abs(dot(n, uLight)));
+    float scan = pow(fract(machinePosition.z * 0.038 / max(uScale, 1e-4) - uTime * 0.35), 3.0);
+    vec3 c = uColor * (0.042 + 0.025 * w + 0.14 * rim) * (0.84 + 0.16 * scan);
+    #ifdef PLASMA
+      float k = abs(n.z);
+      float angle = atan(machinePosition.y, machinePosition.x);
+      float helical = 0.5 + 0.5 * sin(machinePosition.z * 0.08 / max(uScale, 1e-4) + angle * 5.0);
+      c = mix(vec3(0.30, 0.04, 0.42), vec3(0.95, 0.18, 0.62), pow(k, 0.75)) * (0.28 + 0.32 * rim + 0.20 * helical);
+    #endif
+    float kept = step(0.4, uLit);
+    if (uLit > 0.2) c = c * mix(1.0, 1.15, kept) * mix(vec3(1.0), uLitC, mix(0.42, 0.58, kept)) + uLitC * (0.03 + 0.08 * rim);
+    gl_FragColor = vec4(c, 1.0);
+  }`;
 const FRAG_GLASS = /* glsl */`
   uniform vec3 uColor, uLitC;
-  uniform float uLit;
+  uniform float uLit, uHolo, uBlue;
   varying vec3 vN;
   void main() {
     float rim = pow(1.0 - abs(normalize(vN).z), 2.0), lit = step(0.2, uLit);
-    gl_FragColor = vec4(mix(uColor, uLitC, 0.5 * lit), 0.2 + 0.3 * rim + 0.25 * lit);
+    vec3 base = uHolo > 0.5 ? vec3(0.35, 0.68, 0.96) : uBlue > 0.5 ? vec3(0.75, 0.88, 1.0) : uColor;
+    gl_FragColor = vec4(mix(base, uLitC, 0.5 * lit), 0.2 + 0.3 * rim + 0.25 * lit);
   }`;
 const FRAG_INK = /* glsl */`
   uniform float uId, uLitS;
@@ -436,23 +539,30 @@ const FRAG_INK = /* glsl */`
   }`;
 const FRAG_GHOST = /* glsl */`
   uniform vec3 uInk;
-  uniform float uGhost;
+  uniform float uGhost, uGrey, uBlue;
   varying vec3 vN;
-  void main() { float rim = pow(1.0 - abs(normalize(vN).z), 1.5); gl_FragColor = vec4(vec3(.58,.68,.82), uGhost * (0.35 + 0.65 * rim)); }`;
+  void main() {
+    float rim = pow(1.0 - abs(normalize(vN).z), 1.5);
+    vec3 col = uGrey > 0.5 ? vec3(0.18, 0.20, 0.24) : uBlue > 0.5 ? vec3(0.78, 0.88, 1.0) : vec3(0.58, 0.68, 0.82);
+    gl_FragColor = vec4(col, uGhost * (0.35 + 0.65 * rim));
+  }`;
 const colorMats = new Map();
 function colorMat(tone) {
   if (colorMats.has(tone)) return colorMats.get(tone);
   const glass = tone === 'glass';
   const m = new THREE.ShaderMaterial({
-    defines:tone==='plasma'?{PLASMA:1}:tone==='arrayTile'?{ARMOUR:1}:{},uniforms: { ...U, uColor: { value: new THREE.Color(TONES[tone] || '#cccccc') }, uLit: { value: 0 } },
-    vertexShader: VERT, fragmentShader: glass ? FRAG_GLASS : FRAG_COLOR,
-    side: glass ? THREE.FrontSide : THREE.DoubleSide, transparent: glass, depthWrite: !glass,
+    defines:tone==='plasma'?{PLASMA:1}:tone==='arrayTile'?{ARMOUR:1}:{},
+    uniforms: { ...U, uColor: { value: toneColorFor(tone, activeTheme) }, uLit: { value: 0 } },
+    vertexShader: VERT, fragmentShader: glass ? FRAG_GLASS : holo ? FRAG_HOLO : greyscale ? FRAG_GREY : FRAG_COLOR,
+    side: glass ? THREE.FrontSide : THREE.DoubleSide, transparent: glass || holo, depthWrite: !glass && !holo,
+    blending: holo && !glass ? THREE.AdditiveBlending : THREE.NormalBlending,
   });
+  m.userData.tone = tone;
   colorMats.set(tone, m);
   return m;
 }
 const INK = new THREE.ShaderMaterial({ uniforms: { uId: { value: 0 }, uLitS: { value: 0 } }, vertexShader: VERT, fragmentShader: FRAG_INK, side: THREE.DoubleSide });
-const GHOST = new THREE.ShaderMaterial({ uniforms: { uInk: U.uInk, uGhost: U.uGhost }, vertexShader: VERT, fragmentShader: FRAG_GHOST, transparent: true, depthWrite: false });
+const GHOST = new THREE.ShaderMaterial({ uniforms: { uInk: U.uInk, uGhost: U.uGhost, uGrey: U.uGrey, uBlue: U.uBlue }, vertexShader: VERT, fragmentShader: FRAG_GHOST, transparent: true, depthWrite: false });
 // Shared materials take each mesh's own state just before it draws.
 function perMesh(r, s, c, g, material) {
   const u = material.uniforms;
@@ -520,17 +630,22 @@ rtInk.texture.minFilter=rtInk.texture.magFilter=THREE.NearestFilter;
 const rtColor = new THREE.WebGLRenderTarget(1, 1);
 const post = new THREE.ShaderMaterial({
   uniforms: { tColor: { value: rtColor.texture }, tInk: { value: rtInk.texture }, tDepth: { value: rtInk.depthTexture }, uFloor: U.uFloor, uTexel: { value: new THREE.Vector2(1, 1) },
-    uRange: { value: camera.far - camera.near }, uInk: U.uInk, uLitC: U.uLitC, uDetail: { value: 1 }, uDpr: U.uDpr, uDepthT: { value: 0.4 } },
+    uRange: { value: camera.far - camera.near }, uPaper: U.uPaper, uInk: U.uInk, uLitC: U.uLitC, uDetail: { value: 1 }, uDpr: U.uDpr, uDepthT: { value: 0.4 * S }, uInkAlpha: { value: 0.47 }, uBlue: U.uBlue, uGrey: U.uGrey, uHolo: U.uHolo, uScale: U.uScale },
   vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
   fragmentShader: /* glsl */`
     uniform sampler2D tColor, tInk, tDepth;
     uniform vec2 uTexel;
-    uniform float uRange, uDetail, uDpr, uDepthT;
-    uniform vec3 uInk, uLitC;
+    uniform float uRange, uDetail, uDpr, uDepthT, uInkAlpha, uBlue, uGrey, uHolo, uScale;
+    uniform vec3 uPaper, uInk, uLitC;
     varying vec2 vUv;
     vec4 inkAt(vec2 uv) {vec4 v=texture2D(tInk,uv);v.b=floor(v.b*255./16.+.01)/20.;return v;}
-    float dep(vec2 uv) { return texture2D(tDepth, uv).x * uRange; } // orthographic: depth is linear, in cm
+    float dep(vec2 uv) { return texture2D(tDepth, uv).x * uRange; }
     vec3 nrm(vec4 t) { vec2 xy = t.xy * 2.0 - 1.0; return vec3(xy, sqrt(max(0.0, 1.0 - dot(xy, xy)))); }
+    vec3 holoTone(vec3 x) {
+      float m = max(max(x.r, x.g), x.b);
+      x *= m > 1e-4 ? log(1.0 + 0.45 * m) / (0.45 * m) : 1.0;
+      return 1.0 - exp(-x * vec3(1.05, 1.24, 1.48));
+    }
     const vec3 uStageBot=vec3(.035,.043,.059),uStageTop=vec3(.071,.086,.114);const float uWorkspace=1.;const vec4 uGridC=vec4(.71,.77,.85,.045);
       float scatter(vec2 p) {
         vec3 a = fract(p.xyx * vec3(0.1031, 0.1030, 0.0973));
@@ -604,31 +719,54 @@ void main() {
       // Where depth jumps (an outline), the normal turns (a crease) or the mesh changes. Lines inside a part fade as
       // the view zooms out (uDetail); outlines, and every line of a selected part, stay full.
       float eD = smoothstep(uDepthT, uDepthT * 3.0, lap), eN = smoothstep(0.2, 0.55, ne) * 0.72;
-      float outline = max(eD, ide * 0.95) * smoothstep(1.5, 4.0, lap);
+      float outline = max(eD, ide * 0.95) * smoothstep(1.5 * uScale, 4.0 * uScale, lap);
       float e = mix(outline, max(max(eD, eN), ide * 0.95), c0.b > 0.4 ? 1.0 : uDetail);
-      vec3 c = mix(texture2D(tColor, vUv).rgb, uInk, clamp(e, 0.0, 1.0) * 0.47);
-      // The selection's line: just inside a lit part's own silhouette, never on a part in front of it.
-      if(c0.a==0. && d0>uRange-.1){
-        c+=workspaceAt(gl_FragCoord.xy/uDpr);
-      }
-      if(d0<uRange-.1){
-        float occlusion=0.;
-        for(int i=0;i<12;i++){
-          float a=float(i)*2.39996;
-          vec2 offset=vec2(cos(a),sin(a))*(2.5+float(i)*.97);
-          float delta=d0-dep(vUv+offset*uTexel*uDpr);
-          occlusion+=smoothstep(2.,9.,delta)*(1.-smoothstep(15.,120.,delta));
+      vec3 c;
+      vec2 px = gl_FragCoord.xy / uDpr;
+      if (c0.a == 0.0 && d0 > uRange - 0.1 * uScale) {
+        if (uBlue > 0.5) {
+          vec2 g = abs(fract(px / 48.0 - 0.5) - 0.5) / max(fwidth(px / 48.0), vec2(0.001));
+          float grid = 1.0 - smoothstep(0.0, 1.2, min(g.x, g.y));
+          c = uPaper + vec3(0.055, 0.075, 0.10) * grid + (scatter(floor(px)) - 0.5) * 0.012;
+        } else if (uGrey > 0.5) {
+          vec2 size = 1.0 / (uTexel * uDpr); vec2 uv2 = px / size;
+          c = mix(vec3(0.92, 0.92, 0.91), vec3(0.99, 0.99, 0.985), smoothstep(0.0, 0.85, uv2.y));
+          if (uFloor.w > 0.0) { vec2 off = (px - uFloor.xy) / uFloor.z; off.y /= uFloor.w; float d = length(off); c -= 0.06 * exp(-d * d * 2.2) + 0.10 * (1.0 - smoothstep(0.0, 0.006, abs(d - 0.90))); }
+          c += (scatter(floor(px)) - 0.5) * 0.008;
+        } else if (uHolo > 0.5) {
+          vec2 size = 1.0 / (uTexel * uDpr); vec2 uv2 = px / size; vec2 pp = (px - size * 0.5) / min(size.x, size.y);
+          c = mix(vec3(0.006, 0.016, 0.032), vec3(0.015, 0.042, 0.082), smoothstep(0.0, 1.0, uv2.y));
+          c += vec3(0.03, 0.09, 0.18) * exp(-2.8 * (uv2.x - 0.5) * (uv2.x - 0.5) - 4.0 * pp.y * pp.y);
+          c += vec3(0.38, 0.65, 0.95) * starsAt(px) * 0.10;
+          if (uFloor.w > 0.0) { vec2 off = (px - uFloor.xy) / uFloor.z; off.y /= uFloor.w; float d = length(off), t = atan(off.y, off.x); c += vec3(0.18, 0.55, 0.78) * (0.42 * (1.0 - smoothstep(0.0, 0.006, abs(d - 0.90))) + 0.20 * (1.0 - smoothstep(0.0, 0.005, abs(d - 0.60))) + 0.28 * smoothstep(0.22, 0.27, fract(t * 36.0)) * step(0.91, d) * step(d, 0.96)); }
+          c += holoTone(texture2D(tColor, vUv).rgb) + (scatter(floor(px)) - 0.5) * 0.010;
+        } else {
+          c = texture2D(tColor, vUv).rgb + workspaceAt(px);
         }
-        c*=1.-.032*occlusion;
+      } else if (uHolo > 0.5) {
+        c = holoTone(texture2D(tColor, vUv).rgb) + (c0.b > 0.35 ? uLitC : uInk) * clamp(e, 0.0, 1.0) * 0.78;
+      } else {
+        c = mix(texture2D(tColor, vUv).rgb, uInk, clamp(e, 0.0, 1.0) * uInkAlpha);
+      }
+      if (d0 < uRange - 0.1 * uScale && uBlue < 0.5 && uHolo < 0.5) {
+        float occlusion = 0.;
+        for (int i = 0; i < 12; i++) {
+          float a = float(i) * 2.39996;
+          vec2 offset = vec2(cos(a), sin(a)) * (2.5 + float(i) * .97);
+          float delta = d0 - dep(vUv + offset * uTexel * uDpr);
+          occlusion += smoothstep(2. * uScale, 9. * uScale, delta) * (1. - smoothstep(15. * uScale, 120. * uScale, delta));
+        }
+        c *= 1. - (uGrey > 0.5 ? 0.042 : 0.032) * occlusion;
       }
       float behind = c0.b;
       for (int i = 0; i < 8; i++) {
         float a = float(i) * 0.785398;
         vec2 uv = vUv + vec2(cos(a), sin(a)) * uTexel * uDpr * 1.5;
-        if (dep(uv) > d0 + 0.5) behind = min(behind, inkAt(uv).b);
+        if (dep(uv) > d0 + 0.5 * uScale) behind = min(behind, inkAt(uv).b);
       }
       float line = c0.b > 0.2 && behind < c0.b - 0.1 ? 1.0 : 0.0;
-      gl_FragColor = vec4(mix(c, mix(uLitC, uInk, c0.b > 0.4 ? 0.3 : 0.0), line * 0.9), 1.0);
+      vec3 selLine = uHolo > 0.5 || uBlue > 0.5 ? uLitC : mix(uLitC, uInk, c0.b > 0.4 ? 0.3 : 0.0);
+      gl_FragColor = vec4(mix(c, selLine, line * 0.9), 1.0);
     }`,
   depthTest: false, depthWrite: false,
 });
@@ -639,11 +777,11 @@ const postScene = new THREE.Scene(), postCam = new THREE.Camera();
 const state = { plasma:true,cut:false, explode: false, spread: 1, ep: 0, spreadNow: 1, select: null, selPiece: null, hover: null };
 const iso = { unit:0,part: null, focus: null, apart: false, apartSpread: 1, apartNow: 1, step: null, context: true, pins: [], hot: null, saved: null, history: [] };
 const keptBy = new Map(); // each part keeps its sheets for when you come back to it
-let dirty = true, hasDrawn = false, W = 1, H = 1, dpr = 1;
+let dirty = true, hasDrawn = false, W = 1, H = 1, dpr = 1, lastCalls = 0, lastTris = 0;
 
 // ---------- Turntable camera: azimuth about z, elevation, orthographic zoom, pan ----------
 const HOME = { az: -68, el: 26 };
-const ZMIN = 0.2, ZMAX = 450;
+const ZMIN = 0.2, ZMAX = SCALE.zMax;
 const view = { az: HOME.az, el: HOME.el, zoom: 1, target: new V3() };
 const goal = { az: HOME.az, el: HOME.el, zoom: 1, target: new V3() };
 const home = { zoom: 1 };
@@ -712,9 +850,23 @@ function axes(){
  const {right,up}=basis(view.az,view.el);
  $('triad').innerHTML=[['x',right.x,-up.x,'#ce402e','right','left'],['y',right.y,-up.y,'#20866e','back','front'],['z',right.z,-up.z,'#295fbc','top','bottom']].map(([l,x,y,c,pos,neg])=>
   `<g stroke="${c}"><circle data-view="${neg}" fill="none" cx="${-27*x}" cy="${-27*y}" r="4"/><path d="M0 0L${27*x} ${27*y}" stroke-width="2"/><g data-view="${pos}" transform="translate(${27*x} ${27*y})"><circle r="8" fill="${c}"/><text stroke="none" text-anchor="middle" fill="#fff" y="3">${l}</text></g></g>`).join('');
- const cm=65/ppwNow(),unit=10**Math.floor(Math.log10(cm)),val=[1,2,5].filter(n=>n*unit<=cm).pop()*unit;
- $('scale2').firstElementChild.style.width=val*ppwNow()+'px';
- $('scale2').lastElementChild.textContent=val>=100?val/100+' m':Number(val.toPrecision(3))+' cm';
+ const cm=65/ppwNow()*SCALE.cmPerUnit,unit=10**Math.floor(Math.log10(cm)),val=[1,2,5].filter(n=>n*unit<=cm).pop()*unit;
+ $('scale2').firstElementChild.style.width=(val/SCALE.cmPerUnit)*ppwNow()+'px';
+ const lbl=val>=100?Number((val/100).toPrecision(3))+' m':Number(val.toPrecision(3))+' cm';
+ $('scale2').lastElementChild.textContent=lbl;
+ if(blueprint)renderDraft(lbl);
+}
+function renderDraft(scaleLabel){
+ const d=$('draft'),w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+ const pad=12,bw=Math.min(250,w-36),bh=54,bx=w-pad-bw,by=h-pad-bh;
+ d.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ d.innerHTML=`<rect x="${pad}" y="${pad}" width="${w-2*pad}" height="${h-2*pad}" fill="none" stroke="#eef4ff" stroke-opacity="0.58" stroke-width="1.4"/>`
+  +`<rect x="${pad+4}" y="${pad+4}" width="${w-2*pad-8}" height="${h-2*pad-8}" fill="none" stroke="#eef4ff" stroke-opacity="0.24" stroke-width="0.7"/>`
+  +`<g transform="translate(${bx},${by})" fill="#eef4ff"><rect width="${bw}" height="${bh}" fill="#123156cc" stroke="#eef4ff" stroke-opacity="0.65"/>`
+  +`<line x1="0" y1="27" x2="${bw}" y2="27" stroke="#eef4ff" stroke-opacity="0.35"/>`
+  +`<text class="dl-left" x="10" y="14" font-size="11" font-weight="700" letter-spacing="0.05em">WEST · PHASE 2</text>`
+  +`<text class="dl-left" x="10" y="40" font-size="10" opacity="0.86">Scale ${scaleLabel}</text>`
+  +`<text class="dl-right" x="${bw-10}" y="40" font-size="10" opacity="0.86">Reference only</text></g>`;
 }
 
 function startGlide(dur, delay = 0) { glide = reduce.matches || !dur ? null : { at: now() + delay, dur, from: null }; if (!glide) setTo(view, goal); dirty = true; }
@@ -737,7 +889,7 @@ function placeCamera() {
   camera.updateMatrixWorld();
   // A line needs a depth step of about 2.5 pixels at this zoom (0.05 to 0.45 cm): no lines across curved faces at
   // home, small steps still drawn close up. Outlines (a 1.5 to 4 cm jump and more) stay full at every zoom.
-  post.uniforms.uDepthT.value = Math.min(0.45, Math.max(0.05, ((2 * halfH) / H) * 2.5));
+  post.uniforms.uDepthT.value = Math.min(0.45 * S, Math.max(0.05 * S, ((2 * halfH) / H) * 2.5));
 }
 const ppwNow = () => H / (2 * fit.half / view.zoom);
 function turn(dx,dy){
@@ -982,12 +1134,38 @@ function back() {
 }
 function setTheme(name, o = {}) {
   if (!THEMES[name] || (!SHIPPED.includes(name) && !o.unshipped)) return;
+  activeTheme = name;
+  holo = name === 'dark'; greyscale = name === 'greyscale'; blueprint = name === 'blueprint';
   const t = THEMES[name];
   if (SHIPPED.includes(name)) try { localStorage.setItem('anatomy-theme', name); } catch { /* storage unavailable */ }
-  U.uPaper.value.set(t.paper); U.uInk.value.set(t.ink); U.uLitC.value.set(t.lit); U.uFlat.value = t.flat; U.uGhost.value = t.ghost;
-  $('theme').value = name; dirty = true; ov.dirty = true;
+  const r = document.documentElement;
+  r.dataset.theme = name;
+  r.classList.toggle('holo', holo);
+  r.classList.toggle('greyscale', greyscale);
+  r.classList.toggle('blueprint', blueprint);
+  r.classList.remove('t-drawing', 't-greyscale', 't-blueprint', 't-dark');
+  r.classList.add(name === 'lab' ? 't-drawing' : 't-' + name);
+  U.uPaper.value.set(t.paper); U.uCut.value.set(t.cut); U.uInk.value.set(t.ink); U.uLitC.value.set(t.lit);
+  U.uFlat.value = t.flat; U.uGhost.value = t.ghost;
+  U.uBlue.value = blueprint ? 1 : 0; U.uGrey.value = greyscale ? 1 : 0; U.uHolo.value = holo ? 1 : 0;
+  U.uLight.value.set(...t.light).normalize();
+  post.uniforms.uInkAlpha.value = t.inkAlpha;
+  for (const m of colorMats.values()) {
+    const tone = m.userData.tone, glass = tone === 'glass';
+    m.uniforms.uColor.value.copy(toneColorFor(tone, name));
+    m.fragmentShader = glass ? FRAG_GLASS : holo ? FRAG_HOLO : greyscale ? FRAG_GREY : FRAG_COLOR;
+    m.blending = holo && !glass ? THREE.AdditiveBlending : THREE.NormalBlending;
+    m.transparent = glass || holo;
+    m.depthWrite = !glass && !holo;
+    m.needsUpdate = true;
+  }
+  $('theme').value = name;
+  $('lookName').textContent = t.name;
+  for (const b of document.querySelectorAll('#looks button[role=radio]')) b.setAttribute('aria-checked', String(b.dataset.look === name));
+  $('draft').style.display = blueprint ? 'block' : 'none';
+  dirty = true; ov.dirty = true;
 }
-const themeName = () => 'drawing';
+const themeName = () => activeTheme;
 
 // ---------- The panel: parts list, part record, sheets ----------
 const hiddenParts=new Set(), collapsed=new Set(), record=el('div'), app=document.querySelector('.app');
@@ -997,7 +1175,8 @@ const marks=["<svg viewBox=\"0 0 30 30\" aria-hidden=\"true\" class=\"figure-mar
 // A small orthographic drawing of each component, made from its own meshes.
 function makeThumbnails(){
  const c=el('canvas'),size=c.width=c.height=128,ctx=c.getContext('2d');
- window.PART_ART={};
+ window.PART_ART={dark:{},greyscale:{},blueprint:{}};
+ const palettes={dark:{bg:'#061425',grid:'#12304c',line:'#90bfff'},greyscale:{bg:'#f4f4f2',grid:'#dededc',line:'#1a1a1a'},blueprint:{bg:'#163a64',grid:'#28568e',line:'#eef4ff'}};
  const {right,up}=basis(-62,29),v=new V3(),matrix=new THREE.Matrix4();
  scene.updateMatrixWorld(true);
  for(const p of DOCS.PARTS){
@@ -1019,26 +1198,30 @@ function makeThumbnails(){
     }
    }
   }
-  ctx.resetTransform();ctx.fillStyle='#061425';ctx.fillRect(0,0,size,size);
-  ctx.strokeStyle='#12304c';ctx.lineWidth=.6;ctx.beginPath();
-  for(let i=4;i<size;i+=15){ctx.moveTo(i,0);ctx.lineTo(i,size);ctx.moveTo(0,i);ctx.lineTo(size,i)}
-  ctx.stroke();
   const center=box.getCenter(new THREE.Vector2()),ext=box.getSize(new THREE.Vector2()),k=101/Math.max(ext.x,ext.y);
-  ctx.translate(64,64);ctx.scale(k,k);ctx.translate(-center.x,-center.y);
-  ctx.lineWidth=.74/k;ctx.strokeStyle='#90bfff';ctx.globalAlpha=Math.min(.33,10/Math.sqrt(paths.length));
-  for(let j=0;j<paths.length;j+=32){
-   ctx.beginPath();
-   for(const [a,b,c] of paths.slice(j,j+32)){ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.closePath()}
+  for(const [key,pal] of Object.entries(palettes)){
+   ctx.resetTransform();ctx.fillStyle=pal.bg;ctx.fillRect(0,0,size,size);
+   ctx.strokeStyle=pal.grid;ctx.lineWidth=.6;ctx.beginPath();
+   for(let i=4;i<size;i+=15){ctx.moveTo(i,0);ctx.lineTo(i,size);ctx.moveTo(0,i);ctx.lineTo(size,i)}
    ctx.stroke();
+   ctx.translate(64,64);ctx.scale(k,k);ctx.translate(-center.x,-center.y);
+   ctx.lineWidth=.74/k;ctx.strokeStyle=pal.line;ctx.globalAlpha=Math.min(.33,10/Math.sqrt(paths.length));
+   for(let j=0;j<paths.length;j+=32){
+    ctx.beginPath();
+    for(const [a,b,q] of paths.slice(j,j+32)){ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(q.x,q.y);ctx.closePath()}
+    ctx.stroke();
+   }
+   ctx.globalAlpha=1;window.PART_ART[key][p.id]=c.toDataURL();
   }
-  ctx.globalAlpha=1;window.PART_ART[p.id]=c.toDataURL();
  }
 }
 
 function thumb(p){
  const span=el('span','thumb');
  span.setAttribute('aria-hidden','true');
- span.style.setProperty('--p-dark','url("'+(window.PART_ART?.[p.id]||'')+'")');
+ span.style.setProperty('--p-dark','url("'+(window.PART_ART?.dark?.[p.id]||'')+'")');
+ span.style.setProperty('--p-greyscale','url("'+(window.PART_ART?.greyscale?.[p.id]||'')+'")');
+ span.style.setProperty('--p-blueprint','url("'+(window.PART_ART?.blueprint?.[p.id]||'')+'")');
  return span;
 }
 function eye(parts,name){
@@ -1214,6 +1397,7 @@ function initWorkspace(){
  for(const b of document.querySelectorAll('[data-drag]'))b.onclick=()=>{
   panMode=b.dataset.drag==='pan';for(const c of document.querySelectorAll('[data-drag]'))c.setAttribute('aria-pressed',b===c);
  };
+ for(const b of document.querySelectorAll('#looks button[role=radio]'))b.onclick=()=>{setTheme(b.dataset.look);$('looks').hidden=true;$('bLook').setAttribute('aria-expanded','false')};
  $('bRotate').onclick=()=>{rotating=!rotating;$('bRotate').title=(rotating?'Stop':'Start')+' automatic rotation';$('bRotate').setAttribute('aria-pressed',rotating)};
  $('bAxis').onclick=()=>{axis=!axis;$('bAxis').setAttribute('aria-pressed',axis);};
  $('bLegend').onclick=()=>openDialog('Material key',...[['steel','Steel'],['copper','Copper'],['tungsten','Tungsten'],['glass','Viewing window'],['plasma','Plasma']].map(([tone,name])=>{
@@ -1675,8 +1859,8 @@ function resize() {
 }
 function draw() {
   axes();pickBuffer=null;
-  const pt=new V3(0,0,-184).project(camera);
-  U.uFloor.value.set((pt.x+1)*W/2,(pt.y+1)*H/2,450*ppwNow(),iso.part||state.explode||view.el<5?0:Math.sin(view.el*DEG));
+  const pt=new V3(0,0,SCALE.floorZ).project(camera);
+  U.uFloor.value.set((pt.x+1)*W/2,(pt.y+1)*H/2,SCALE.floorR*ppwNow(),iso.part||state.explode||view.el<5?0:Math.sin(view.el*DEG));
   // The ink pass: normals, lit state and ids of what is solid; a ghost has no outline.
   for (const m of solids) { const pc = m.userData.piece; m.material = INK; m.visible = shownMesh(m) && pc.visible && !pc.userData.ghost; }
   renderer.setRenderTarget(rtInk); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, camera);
@@ -1687,6 +1871,7 @@ function draw() {
     m.material = pc.userData.ghost ? GHOST : m.userData.colorMat;
   }
   renderer.setRenderTarget(rtColor); renderer.setClearColor(0, 1); renderer.clear(); renderer.render(scene, camera);
+  lastCalls = renderer.info.render.calls; lastTris = renderer.info.render.triangles;
   renderer.setRenderTarget(null); renderer.render(postScene, postCam);
 }
 let lastT = now();
@@ -1694,6 +1879,7 @@ function frame() {
   requestAnimationFrame(frame);
   const t = now(), dt = Math.min(0.05, t - lastT);
   lastT = t;
+  if(holo&&!reduce.matches){U.uTime.value=t;dirty=true}
   if(rotating && !drag && !glide) turn(dt*14,0);
   if (t - linkAt > 0.3) { linkAt = t; writeLink(); }
   if (!renderer || W < 2) return;
@@ -1742,14 +1928,14 @@ function frame() {
   if (!active && !moving && !dirty) return;
   dirty = false;
   // Lines inside a part fade as the view zooms out (full from twice the home zoom inward).
-  post.uniforms.uDetail.value = 0.45 + 0.55 * clamp((view.zoom / home.zoom - 1), 0, 1);
+  post.uniforms.uDetail.value = (THEMES[activeTheme].lineFar || 0.45) + (1 - (THEMES[activeTheme].lineFar || 0.45)) * clamp((view.zoom / home.zoom - 1), 0, 1);
   placeCamera();
   draw();
   hasDrawn = true;
 }
 
 // ---------- Start ----------
-setTheme(SHIPPED.includes(themeName()) ? themeName() : SHIPPED[0]);
+setTheme(activeTheme);
 initWorkspace();
 renderList(); renderRecord(); renderIsobar();
 if (renderer) { new ResizeObserver(() => resize()).observe(stage); resize(); }
@@ -1765,7 +1951,7 @@ window.__app = {
   linkOf, applyLink, boxOfPart, insets, toVerify, shipped: SHIPPED, sheetKey, phone: () => phone.matches,
   // Where a part (or one piece) is on the page, as client px: [x, y] of its box's centre, for clicks in scenarios.
   screenPointOf: (part, i = 0) => toClient((iso.part ? boxOfPiece(piecesOf.get(part)[i]) : piecesOf.get(part)[i].userData.restBox).getCenter(new V3())),
-  screenRectOf:projectedRect, setUnit, setMode, setPlasma,
+  screenRectOf:projectedRect, setUnit, setMode, setPlasma, renderInfo: () => ({ calls: lastCalls, triangles: lastTris }),
   // What is drawn under a point of the page: its part, sub-part and piece.
   pickAt: (x, y) => { const r = canvas.getBoundingClientRect(), h = pickAt(x - r.left, y - r.top, true); return h ? { part: h.mesh.userData.part, sub: h.mesh.userData.sub, piece: h.mesh.userData.piece.userData.label, inst: h.inst } : null; },
 };

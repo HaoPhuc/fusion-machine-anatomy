@@ -94,10 +94,9 @@ The SPM1 rules still hold (D1: the ring is the unit; one piece at a time); they 
 
 ## 5. Picking and ids at scale
 
-- **Read ids instead of casting rays.** The ink pass already renders an id per pixel. Give it 16 bits (two
-  channels), read the pixel under the pointer (`renderer.readRenderTargetPixels` on the ink target), and you have the
-  pick for one small readback. For near-miss picking, read a small block (for example 25 × 25 px) and take the
-  smallest part found. Read on click and on hover rest, not every frame: a readback stalls the GPU pipeline.
+- **Read ids instead of casting rays.** The ink pass already renders an id per pixel. Use at least 12-bit IDs packed across alpha and the low 4 bits of blue (`inkId = solids.length + 1`, decoded as `pickBuffer[n+3] + 256*(pickBuffer[n+2]&15) - 1`), or 16 bits once mesh/instance counts exceed 4,095. Read on click and on hover rest, not every frame: a readback stalls the GPU pipeline.
+- **Drop collinear triangles (`dropFlat`).** Filter degenerate triangles (`|u × v|² <= |u|²|v|² · 1e-9`) after merging/extruding geometry so provenance reports zero collinear triangles and raycasting stays clean.
+- **Split large data & curves cleanly.** Keep Fourier curves in `*-curves.js` and split large machine records across `data-sources.js`, `data-magnets.js`, `data-vessels.js`, and `joints.js`; the generalized `checks/pack.mjs` inlines every local `<link rel="stylesheet">` and `<script src>` automatically.
 - **Map id to (mesh, instance).** Allocate ids per instance for instanced families, so a pick names "Module 212".
 - **Move the lit state** out of the id's channel (a second target, or the spare channel of a float target) once ids
   need 16 bits.
@@ -116,7 +115,7 @@ The SPM1 rules still hold (D1: the ring is the unit; one piece at a time); they 
   machine, at most a few hundred draw calls and a few million triangles, 30 fps or more on a mid-range laptop GPU,
   and the first complete draw within a few seconds. The SPM1 measured about 165 fps on a laptop GPU and about 4 fps
   under SwiftShader for the whole small machine; report your numbers the same way in each commit that changes
-  rendering cost. Add `renderer.info.render.calls` and `.triangles` to the test API so a check can warn on growth.
+  rendering cost. Capture `lastCalls = renderer.info.render.calls` and `lastTris = renderer.info.render.triangles` **immediately after the colour pass** (`renderer.render(scene, camera)`), before the fullscreen post pass overwrites them with `1 call, 1 triangle`, and expose them from `window.__app.renderInfo()`.
 - **Build lazily.** Build the unit geometry on load, but build sub-part detail (bolt rings, gaskets) for a family the
   first time it is inspected.
 

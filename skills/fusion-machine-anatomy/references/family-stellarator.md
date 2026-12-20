@@ -99,7 +99,9 @@ Counts are in section 2 with their status.
   Seven unique coils × 2 × 5 = 70 = 50 + 20. Because FLIP is a rotation, the copies keep their faces wound outward:
   do not re-wind faces and do not use a negative scale. Only current arrows notice the flip: in the flipped copy the
   current runs the other way along the curve's parameter (simsopt scales a flipped coil's current by −1; check in its
-  source).
+  source). **Watch explode vectors under `FLIP`:** `FLIP` negates local `z` for half B, so any vertical explode/detach
+  offset (e.g. divertor units moving away from `z = 0`) must use the base half-module's vertical sign (`zs = divBaseUpper ? 1 : -1`),
+  and coils should explode purely radially so both halves move outward identically.
 - **Check where the unique set sits.** Compute each coil's centroid angle; a half-period set lies between φ = 0 and
   π/Nfp. A file that already holds every coil must not be multiplied again.
 - **Ports and diagnostics break the symmetry**: place them by symmetry only if a source says they repeat; otherwise
@@ -141,6 +143,7 @@ convention): R(θ, φ) = Σ R_mn·cos(mθ − n·Nfp·φ), Z(θ, φ) = Σ Z_mn·
 - Take the coefficients from a published equilibrium for the chosen configuration (standard, high-mirror, high-iota
   and so on); open codes ship example equilibria as test files. Cite the file and the configuration.
 - Evaluate on a grid (θ: 64–128 points; φ: 64 per period) and draw it as the plasma.
+- **Global outward normal sign for concave bean sections:** Do **not** test `norm.dot(rel) < 0` per point — inside the concave waist of a W7-X bean cross-section, per-point radial checks invert patches of quads into hatched cut faces. Compute **one global sign** at the outboard midplane `(θ = 0, φ = 0)` (`VMEC_SIGN = evalVmecRaw(0, 0).norm.x >= 0 ? 1 : -1`) and apply it uniformly over the whole surface.
 - Without an equilibrium file, do not trace flux surfaces from the coils for a first version: draw no plasma and say
   why, or a plain torus tagged `assumed` ("schematic plasma").
 

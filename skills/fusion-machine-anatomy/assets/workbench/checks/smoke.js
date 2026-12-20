@@ -71,10 +71,10 @@ A.endInspect(); await settle();
 A.applyLink(link); await settle();
 ok(A.iso.part === 'ports' && A.iso.apart && A.iso.step === 2 && A.iso.pins.includes('12 bolts'), 'the link restores the same state');
 
-// Themes: the first build ships one. A theme that is not shipped cannot be reached by a link and offers no choice.
-ok(A.shipped.length === 1 ? document.getElementById('themeWrap').hidden : !document.getElementById('themeWrap').hidden, `the theme choice shows only with more than one shipped theme (${A.shipped.join(', ')})`);
-A.applyLink(location.hash.replace(/theme=\w+/, 'theme=blueprint')); await settle(); // the same view, another theme
-ok(A.shipped.includes('blueprint') || document.documentElement.classList.contains('t-drawing'), 'a link cannot open a theme the build does not ship');
-A.setTheme(A.shipped[0]);
-ok(localStorage.getItem('anatomy-theme') === A.shipped[0], 'the shipped theme is remembered');
+// Themes: all 4 MinimaK workbench themes are shipped and reachable by link.
+ok(A.shipped.length === 4 && A.shipped.join(',') === 'lab,greyscale,blueprint,dark', `4 shipped themes (${A.shipped.join(', ')})`);
+A.applyLink(location.hash.replace(/theme=\w+/, 'theme=blueprint')); await settle();
+ok(document.documentElement.dataset.theme === 'blueprint' && document.documentElement.classList.contains('blueprint'), 'blueprint link switches theme');
+A.setTheme('lab');
+ok(localStorage.getItem('anatomy-theme') === 'lab', 'the selected theme is remembered');
 return out;

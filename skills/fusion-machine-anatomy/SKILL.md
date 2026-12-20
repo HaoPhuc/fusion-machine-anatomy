@@ -41,8 +41,7 @@ evidence, dimensions, topology, artwork, text and tests. Preserve any project-sp
   sub-part on screen, drawn only while nothing moves. A click never closes a sheet; Esc steps back one level.
 - **Links**: the address holds the state (part, piece, sheets, apart, step, view, theme), so any view can be shared
   and Back works.
-- **One theme, done well**, in the first build. Use the dark Colour technical drawing theme of the MinimaK
-  workspace by default. Add other themes only when requested.
+- **Four MinimaK workbench themes** shipped out of the box via the `#looks` radio menu: **Colour** (`lab`, default), **Greyscale** (`greyscale`), **Blueprint** (`blueprint` with `#draft` frame & title block), and **Hologram** (`dark`). `assets/workbench/` parameterizes `SCALE` (`cm` or `m`), generates per-theme thumbnails (`dark`, `greyscale`, `blueprint`), and ships a generalized `checks/pack.mjs [output.html]` that inlines every local stylesheet and script (including split `data-*.js`, `*-curves.js`, and `joints.js`).
 - A **test API** on `window` and check suites that drive the page in headless Chrome.
 - Later, when the users need them: **Install** sheets per joint with print and CSV, voice commands, a grounded
   assistant, hand control by webcam, AR/VR, CAD export. These are add-ons; see "Build first, defer".
