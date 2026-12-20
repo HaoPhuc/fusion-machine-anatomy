@@ -141,6 +141,8 @@
 #draft text.dl-right{text-anchor:end;dominant-baseline:central}
 #looks{padding:6px;min-width:170px;display:flex;flex-direction:column;gap:2px}
 #looks[hidden]{display:none}
+.greyscale #hint{color:var(--ink)}
+@media(pointer:coarse),(max-width:660px){.top #looks button{min-height:44px}.top #looks{width:190px}}
 #looks button[role=radio]{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--ink);font:500 13px/1.2 var(--sans);cursor:pointer;text-align:left}
 #looks button[role=radio] svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4}
 #looks button[role=radio]:hover{background:var(--tool-hover)}
@@ -165,3 +167,11 @@
 #dialog,#dialog header{background:var(--card)}
 #card .triad{background:var(--tool-bg);border-color:var(--tool-line)}
 #tip,#notice{background:var(--card)}
+@media(min-width:961px){
+ /* Keep the same WebGL viewport when changing paper. */
+ .blueprint .app:not(.installing){grid-template-areas:"top top" "view insp";grid-template-rows:var(--th) minmax(0,1fr)}
+ .blueprint .app > .statbar{grid-area:view;position:absolute;bottom:0;left:0;right:0}
+ .blueprint #card #toolbar:has(#rowExplore:not([hidden])) .viewbar{bottom:71px}
+ .blueprint #card.inspecting #toolbar{inset:26px 26px auto}
+ .blueprint #card.inspecting .triad{top:calc(var(--bar-height) + 10px)}
+}

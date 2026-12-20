@@ -33,8 +33,8 @@ and line work · O Overlays · X Input · E Engineering pitfalls · R Checks and
 - **P6. Follow a mock-up's layout, map its controls to real features, drop the rest, never copy its figures.**
   Mock-ups fill space with plausible numbers; a copied figure becomes a false fact on a sheet. *Evidence:* a mock-up
   showed a coil with "112 turns"; the real coil has 50.
-- **P7. Apply every visual change in every theme that exists, in the same round. Add themes one at a time.** A fix in
-  one theme is a new inconsistency in the others, and each theme multiplies that cost: ship one theme first.
+- **P7. Apply every visual change in every theme that exists, in the same round.**
+  Preserve the four MinimaK themes when adapting its workbench. Check the same view in each.
   *Evidence:* "remember to do for all 4 themes"; themes were added one by one, Night removed ("Themes: Blueprint
   replaces Night"), the Hologram removed and later restored redrawn.
 - **P8. When a request hides a taste choice, show the options side by side.** The owner picks in seconds from two

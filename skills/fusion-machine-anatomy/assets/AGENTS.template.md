@@ -18,7 +18,7 @@ does, or says to.
 
 | Date | Decision | Decided by |
 | --- | --- | --- |
-| YYYY-MM-DD | Example: one theme ships until the owner asks for another | the user |
+| YYYY-MM-DD | Keep Colour, Greyscale, Blueprint and Hologram in the appearance menu | the user |
 | YYYY-MM-DD | Example: the user guide is on hold until a named feature lands; final passes skip it | the user |
 
 ## Rules
@@ -47,7 +47,7 @@ Chrome, Chromium or Edge; no packages. The page's test API is `window.__app`, it
 # one at a time, never while editing; times on a laptop
 node checks/check-data.mjs data.js --cite-file index.html   # no browser; add --release before sharing
 node checks/check.mjs . checks/smoke.json out/smoke          # about N s
-node checks/gate/matrix.mjs --quick > out/gate.json          # the gate scenarios; drop --quick before photos
+node checks/gate/matrix.mjs --themes lab,greyscale,blueprint,dark --quick > out/gate.json          # the gate scenarios; drop --quick before photos
 node checks/check.mjs . out/gate.json out/gate               # about N min for the full matrix
 ```
 

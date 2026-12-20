@@ -47,7 +47,7 @@ node checks/check.mjs . out/gate.json out/gate
 
 1. Name your own parts in `--states` and `--links` (`A` is `window.__app`). States run in order in one scenario;
    put a state whose script has its own `;` in a `.json` file (`{ "name": "js" }`) and pass that instead.
-2. List only the themes you ship (`--themes drawing`, the starter's one). The defaults follow the starter's contract:
+2. Run `--themes lab,greyscale,blueprint,dark` for the workbench. Use `--themes drawing` for the minimal starter. Check the actual theme after loading each case. The API uses
    `window.__app`, `window.MACHINE_DOCS`, ready when `__app.ready()`, the theme under `anatomy-theme` in storage.
 3. Use `--quick` (two laptop sizes, a phone, the data) while iterating, and the full matrix before showing. On the
    starter the full matrix (15 scenarios) takes about a minute; on the SPM1, about 15 s a scenario.

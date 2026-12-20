@@ -4,7 +4,7 @@
 // theme you ship, plus phones with touch, motion on, deep links and the data-against-scene checks.
 //
 //   node scripts/matrix.mjs [--quick] [--states "home;inspect:A.inspect('windows');apart:A.setApart(true)"]
-//        [--links "#part=coils;#part=windows&apart=1"] [--themes drawing] > out/acceptance.json
+//        [--links "#part=coils;#part=windows&apart=1"] [--themes lab,greyscale,blueprint,dark] > out/acceptance.json
 //   node scripts/check.mjs <site> out/acceptance.json out/acceptance
 //
 // Where the suites are: in the skill, scripts/checks/. In a project, copy them and this file to <site>/checks/gate/
@@ -35,7 +35,7 @@ const SUITES = ['common.js', 'layout.js', 'contrast.js', 'provenance.js'];
 const dir = arg('checks', [here, path.join(here, 'checks')].find((d) => SUITES.every((f) => fs.existsSync(path.join(d, f)))));
 if (!dir) { console.error(`matrix.mjs: no ${SUITES.join(', ')} beside this file or in ./checks; pass --checks <dir>`); process.exit(2); }
 const quick = flag('quick');
-const themes = arg('themes', 'drawing').split(',');
+const themes = arg('themes', 'lab,greyscale,blueprint,dark').split(',');
 const themeKey = arg('theme-key', 'anatomy-theme');
 const allSizes = '1920x1080,1440x900,1366x768,1366x700,1280x800,1280x660,1024x768,961x640,820x1180';
 const sizes = arg('sizes', quick ? '1440x900,1366x768' : allSizes).split(',').map((s) => s.split('x').map(Number));
@@ -58,6 +58,7 @@ const config = {
 const lib = SUITES.map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n;\n');
 const step = (body) => ({ js: `window.__checkConfig = ${JSON.stringify(config)};\n${lib}\n;\n${body}\nreturn finish();` });
 // States run in order in one step: each one's js starts from where the one before left the page.
+const checkLook = theme => `ok('saved appearance is restored', document.documentElement.dataset.theme===${JSON.stringify(theme==='drawing'?'lab':theme)}, document.documentElement.dataset.theme);\n`;
 const visual = states.map(([st, js]) =>
   `${js ? `${js};\n` : ''}await settled(); await checkLayout(${JSON.stringify(st)}); await checkContrast(${JSON.stringify(st)});`).join('\n');
 const setup = (theme, t) => [
@@ -69,12 +70,12 @@ const scen = [];
 const texts = textKey && !quick ? [1, 2] : [1];
 for (const theme of themes) for (const [w, h] of sizes) for (const t of texts) {
   const name = `${w}x${h}-${theme}${textKey ? `-${t}x` : ''}`;
-  scen.push({ name, w, h, reduced: true, setup: setup(theme, t), steps: [step(visual), { shot: name }] });
+  scen.push({ name, w, h, reduced: true, setup: setup(theme, t), steps: [step(checkLook(theme)+visual), { shot: name }] });
 }
-for (const theme of themes) scen.push({ name: `phone-${theme}`, w: 390, h: 844, dpr: 2, mobile: true, reduced: true, setup: setup(theme, 1), steps: [step(visual), { shot: `phone-${theme}` }] });
+for (const theme of themes) scen.push({ name: `phone-${theme}`, w: 390, h: 844, dpr: 2, mobile: true, reduced: true, setup: setup(theme, 1), steps: [step(checkLook(theme)+visual), { shot: `phone-${theme}` }] });
 if (!quick) {
-  scen.push({ name: 'phone-small', w: 320, h: 640, dpr: 2, mobile: true, reduced: true, setup: setup(themes[0], 1), steps: [step(visual), { shot: 'phone-small' }] });
-  scen.push({ name: 'motion-on', w: 1280, h: 800, setup: setup(themes[0], 1), steps: [step(visual)] });
+  scen.push({ name: 'phone-small', w: 320, h: 640, dpr: 2, mobile: true, reduced: true, setup: setup(themes[0], 1), steps: [step(checkLook(themes[0])+visual), { shot: 'phone-small' }] });
+  scen.push({ name: 'motion-on', w: 1280, h: 800, setup: setup(themes[0], 1), steps: [step(checkLook(themes[0])+visual)] });
   links.forEach((hash, i) => scen.push({ name: `link-${i + 1}`, w: 1440, h: 900, reduced: true, hash, setup: setup(themes[0], 1),
     steps: [step(`await settled(); ok(${JSON.stringify(`link ${hash}: the page's own link matches the address`)}, !A.linkOf || A.linkOf() === location.hash, A.linkOf ? A.linkOf() : ''); await checkLayout(${JSON.stringify('link ' + hash)});`), { shot: `link-${i + 1}` }] }));
 }

@@ -129,7 +129,7 @@ less. For everything else take the default, say what you took, and move on; if n
 | Who uses it, on what, for which tasks? (ask for three to five, such as "find the bolt size and count on the left viewport flange") | students and technicians on laptops and phones: what a part is, where it sits, what it attaches to, its hardware |
 | Do you have drawings, photos or measured values, and may values from them be published? | public sources only; gaps read "Awaiting owner data"; any file you send stays private |
 | How deep should take-apart go, and where first? | every bolted joint of the parts the tasks name; at ITER scale one sector, one port, one coil |
-| Name, theme, hosting | the machine's name; MinimaK Colour workspace with one theme, any static host |
+| Name, theme, hosting | the machine's name; MinimaK workspace with all four themes and Colour selected, any static host |
 | How should changes arrive? | a branch and a pull request with screenshots; commit, push and merge only when asked |
 
 ## Workflow
@@ -152,7 +152,7 @@ pass and git habits.
    angles before moving on; the user had the SPM1 measured and rescaled to real size after coils came out too thick.
 4. **Interaction** in this order: select, explode, inspect, pieces, take apart, steps, sheets and leader line, links
    (`references/interaction.md`). The starter has a working version of each.
-5. **Look and layout**: the shipped theme and its selection colour, the stacked phone inspector, keyboard, screen reader
+5. **Look and layout**: each shipped theme and its selection colour, the stacked phone inspector, keyboard, screen reader
    (`references/rendering.md`, `references/interaction.md`, `references/taste-catalogue.md`).
 6. **Gate, then show.** Pass `references/acceptance.md`, then show the owner and wait.
 7. **Install sheets**, if the users assemble or maintain the machine; **add-ons** only when asked
@@ -161,14 +161,12 @@ pass and git habits.
 ### Build first, defer
 
 Build in the first version: the sourced data file with tags and the "to verify" banner; procedural geometry with true
-hardware, symmetry and instancing; the ink outline pass and **one** theme; select, explode with spread, inspect,
+hardware, symmetry and instancing; the ink outline pass and all four MinimaK themes; select, explode with spread, inspect,
 pieces, take apart, steps; sheets with evidence chips, one leader line, the Esc ladder; links in the hash, the test
 API, the check suites and the stacked phone inspector. See the working example in `assets/workbench/`.
 
 | What waits | Why it waits |
 |---|---|
-| A second theme | each theme took its own rounds of corrections; show one first, then ask |
-| A hologram theme | the hardest to get right: the user found the first one "too bright", more than once |
 | Install sheets, print pack and CSV | they need joint data, and often owner data, that the first build lacks |
 | Floating sheets, a loupe, Show me, a text-size setting | useful once the record and sheets are settled; each changes the layout rules |
 | Voice commands, an LLM assistant | they need stable action functions and data first |
@@ -259,7 +257,7 @@ into `checks/gate/` (so the two `common.js` files never collide). Then, from the
 ```
 node checks/check-data.mjs data.js --cite-file index.html   # data contract and evidence tags; --release before sharing
 node checks/check.mjs . checks/smoke.json out/smoke          # the starter's suite, grown with each feature
-node checks/gate/matrix.mjs --quick > out/gate.json          # gate scenarios: layouts, contrast, provenance
+node checks/gate/matrix.mjs --themes lab,greyscale,blueprint,dark --quick > out/gate.json          # gate scenarios: layouts, contrast, provenance
 node checks/check.mjs . out/gate.json out/gate               # run them; drop --quick for the full matrix
 ```
 
@@ -359,7 +357,7 @@ The skill names capabilities, not tools:
 - [ ] The suites pass with no console errors at desktop, tablet and phone sizes, and you looked at the screenshots.
 - [ ] Take apart shows true hardware: holes, bored nuts, gaskets, bolt lengths.
 - [ ] The view never turns by itself; labels are drawn only while still; every line ends on its part.
-- [ ] One theme ships unless the owner asked for more; every shipped theme passes the same suite.
+- [ ] All four MinimaK themes ship unless the owner explicitly requests a subset. Run the same suite on each.
 - [ ] Links reproduce what is on screen; Back works.
 - [ ] `references/acceptance.md` is passed, including the items a person checks.
 - [ ] The README lists the controls and how to run the checks.

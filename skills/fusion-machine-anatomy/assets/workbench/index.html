@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="workspace.css">
 <link rel="stylesheet" href="west.css">
 <script>
-(function(){var v={lab:1,greyscale:1,blueprint:1,dark:1},m=/[?#&]theme=([a-z]+)/.exec(location.hash+'&'+location.search),t=m&&v[m[1]]?m[1]:null;if(!t)try{var s=localStorage.getItem('anatomy-theme');if(s&&v[s])t=s}catch(e){}t=t||'lab';var r=document.documentElement;r.dataset.theme=t;r.classList.toggle('holo',t==='dark');r.classList.toggle('greyscale',t==='greyscale');r.classList.toggle('blueprint',t==='blueprint');r.classList.remove('t-drawing','t-greyscale','t-blueprint','t-dark');r.classList.add(t==='lab'?'t-drawing':'t-'+t)})();
+(function(){var v={lab:1,greyscale:1,blueprint:1,dark:1},m=/[?#&]theme=([a-z]+)/.exec(location.hash+'&'+location.search),t=m&&m[1]==='drawing'?'lab':m&&v[m[1]]?m[1]:null;if(!t)try{var s=localStorage.getItem('anatomy-theme');if(s&&v[s])t=s}catch(e){}t=t||'lab';var r=document.documentElement;r.dataset.theme=t;r.classList.toggle('holo',t==='dark');r.classList.toggle('greyscale',t==='greyscale');r.classList.toggle('blueprint',t==='blueprint');r.classList.remove('t-drawing','t-greyscale','t-blueprint','t-dark');r.classList.add(t==='lab'?'t-drawing':'t-'+t)})();
 </script>
 <script src="vendor/three.min.js"></script>
 </head>
@@ -800,7 +800,7 @@ function insets() {
  const bar=$('isobar'), top=bar.hidden?$('rowExplore'):$('toolbar');
  const stageBox=stage.getBoundingClientRect();
  return {l:0,r:0,t:Math.max(0,top.getBoundingClientRect().bottom-stageBox.top)+6,
- b:bar.hidden?Math.max(0,stageBox.bottom-$('navCluster').getBoundingClientRect().top)+6:12};
+ b:bar.hidden?Math.max(0,stageBox.bottom-$('navCluster').getBoundingClientRect().top)+6:($('statbar').offsetHeight+24)};
 }
 function shownMesh(m){
  const pc=m.userData.piece,mode=m.userData.mode,id=m.userData.part;
@@ -858,10 +858,11 @@ function axes(){
 }
 function renderDraft(scaleLabel){
  const d=$('draft'),w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
- const pad=12,bw=Math.min(250,w-36),bh=54,bx=w-pad-bw,by=h-pad-bh;
+ const bottom=matchMedia('(min-width:961px)').matches?$('statbar').offsetHeight:0;
+ const pad=12,bw=Math.min(250,w-36),bh=54,bx=w-pad-bw,by=h-bottom-pad-bh;
  d.setAttribute('viewBox',`0 0 ${w} ${h}`);
- d.innerHTML=`<rect x="${pad}" y="${pad}" width="${w-2*pad}" height="${h-2*pad}" fill="none" stroke="#eef4ff" stroke-opacity="0.58" stroke-width="1.4"/>`
-  +`<rect x="${pad+4}" y="${pad+4}" width="${w-2*pad-8}" height="${h-2*pad-8}" fill="none" stroke="#eef4ff" stroke-opacity="0.24" stroke-width="0.7"/>`
+ d.innerHTML=`<rect x="${pad}" y="${pad}" width="${w-2*pad}" height="${h-bottom-2*pad}" fill="none" stroke="#eef4ff" stroke-opacity="0.58" stroke-width="1.4"/>`
+  +`<rect x="${pad+4}" y="${pad+4}" width="${w-2*pad-8}" height="${h-bottom-2*pad-8}" fill="none" stroke="#eef4ff" stroke-opacity="0.24" stroke-width="0.7"/>`
   +`<g transform="translate(${bx},${by})" fill="#eef4ff"><rect width="${bw}" height="${bh}" fill="#123156cc" stroke="#eef4ff" stroke-opacity="0.65"/>`
   +`<line x1="0" y1="27" x2="${bw}" y2="27" stroke="#eef4ff" stroke-opacity="0.35"/>`
   +`<text class="dl-left" x="10" y="14" font-size="11" font-weight="700" letter-spacing="0.05em">WEST · PHASE 2</text>`
@@ -1133,6 +1134,7 @@ function back() {
   else if (state.select) select(null);
 }
 function setTheme(name, o = {}) {
+  if (name === 'drawing') name = 'lab';
   if (!THEMES[name] || (!SHIPPED.includes(name) && !o.unshipped)) return;
   activeTheme = name;
   holo = name === 'dark'; greyscale = name === 'greyscale'; blueprint = name === 'blueprint';
@@ -1161,7 +1163,11 @@ function setTheme(name, o = {}) {
   }
   $('theme').value = name;
   $('lookName').textContent = t.name;
-  for (const b of document.querySelectorAll('#looks button[role=radio]')) b.setAttribute('aria-checked', String(b.dataset.look === name));
+  $('bLook').setAttribute('aria-label', 'Appearance · ' + t.name);
+  for (const b of document.querySelectorAll('#looks button[role=radio]')) {
+    b.setAttribute('aria-checked', String(b.dataset.look === name));
+    b.tabIndex = b.dataset.look === name ? 0 : -1;
+  }
   $('draft').style.display = blueprint ? 'block' : 'none';
   dirty = true; ov.dirty = true;
 }
@@ -1390,14 +1396,25 @@ function initWorkspace(){
  grip.ondblclick=()=>app.style.removeProperty('--iw');
  for(const [id,target] of [['bLook','looks'],['bViews','viewMenu']]){
   const close=()=>{$(target).hidden=true;$(id).setAttribute('aria-expanded','false')};
-  $(id).onclick=()=>{if(!$(target).hidden)close();else{$(target).hidden=false;$(id).setAttribute('aria-expanded','true')}};
+  $(id).onclick=()=>{if(!$(target).hidden)close();else{$(target).hidden=false;$(id).setAttribute('aria-expanded','true');
+    if(id==='bLook')$('looks').querySelector('[aria-checked=true]').focus({preventScroll:true});
+  }};
+  if(id==='bLook')document.addEventListener('focusin',e=>{if(!$(id).parentNode.contains(e.target))close()});
   document.addEventListener('click',e=>{if(!$(id).contains(e.target))close()});
  }
  document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(v)preset(v.dataset.view)});
  for(const b of document.querySelectorAll('[data-drag]'))b.onclick=()=>{
   panMode=b.dataset.drag==='pan';for(const c of document.querySelectorAll('[data-drag]'))c.setAttribute('aria-pressed',b===c);
  };
- for(const b of document.querySelectorAll('#looks button[role=radio]'))b.onclick=()=>{setTheme(b.dataset.look);$('looks').hidden=true;$('bLook').setAttribute('aria-expanded','false')};
+ const choices=[...$('looks').querySelectorAll('button[role=radio]')];
+ for(const b of choices)b.onclick=()=>{setTheme(b.dataset.look);$('bLook').focus({preventScroll:true})};
+ $('looks').onkeydown=e=>{
+  const delta={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key];
+  if(!delta||!choices.includes(e.target))return;
+  e.preventDefault();e.stopPropagation();
+  const next=choices[(choices.indexOf(e.target)+delta+choices.length)%choices.length];
+  setTheme(next.dataset.look);next.focus();
+ };
  $('bRotate').onclick=()=>{rotating=!rotating;$('bRotate').title=(rotating?'Stop':'Start')+' automatic rotation';$('bRotate').setAttribute('aria-pressed',rotating)};
  $('bAxis').onclick=()=>{axis=!axis;$('bAxis').setAttribute('aria-pressed',axis);};
  $('bLegend').onclick=()=>openDialog('Material key',...[['steel','Steel'],['copper','Copper'],['tungsten','Tungsten'],['glass','Viewing window'],['plasma','Plasma']].map(([tone,name])=>{
@@ -1792,7 +1809,7 @@ const typing = () => /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.ta
 addEventListener('keydown', (e) => {
   if($('dialog').open)return;
   if(e.key==='Escape'&&(!$('looks').hidden||!$('viewMenu').hidden)){
-   if(!$('looks').hidden)$('bLook').click();else $('bViews').click();return;
+   if(!$('looks').hidden){$('bLook').click();$('bLook').focus()}else $('bViews').click();return;
   }
   if (e.key === 'Escape') { e.preventDefault(); if(document.activeElement===$('search')){$('search').value='';renderList();canvas.focus()}else back(); return; }
   if (typing() || e.ctrlKey || e.metaKey || e.altKey) return;

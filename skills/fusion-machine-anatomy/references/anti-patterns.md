@@ -107,7 +107,7 @@ open.
 | Scope creep in a fix | A tracking fix that also restyles the page | Change only what was asked | P5, P10 |
 | Overwriting the owner's edits | A stale copy saved over their change | Re-read the file first | P5 |
 | A fix in one theme only | A fix that lands in Colour and not in the other themes | Every theme that exists, in the same round | P7 |
-| Every theme in the first build | Four themes before the owner has seen one | One theme done well; add others one at a time | P7, V4 |
+| Missing themes | Only Colour is available in a MinimaK adaptation | Check that the cube menu offers all four themes | P7, V4 |
 | Reassurance reviews | "Looks good overall" | Personas, adversarial, real bugs with evidence | R2 |
 | Scripts as the only judge | All checks green, a dot in empty space | Look at every screenshot | R4 |
 | Silencing a check | A threshold raised or a check deleted to get green | Fix it, or exempt the element with its reason (acceptance.md § 3) | R6 |

@@ -94,9 +94,9 @@ The post pass looks at the four neighbours of each pixel:
 Each theme is one entry: page tokens in CSS (`--page`, `--paper`, `--card`, `--ink`, `--muted`, `--edge`,
 `--accent`) and drawing constants in JS (`paper`, `ink`, `lit`, `flat`, `ghost`, `lineFar`, ...). `setTheme` sets
 the `<html>` class, copies the constants into shared uniforms and saves the choice; a pre-paint script restores it
-before the first paint. The starter's `<html data-themes="drawing">` lists the themes a build ships: the theme
-menu appears only with two or more, and a link or a saved choice cannot open a theme that is not shipped. The test
-API can still draw an unshipped theme, so the second one stays tested until the owner asks for it.
+before the first paint. The workbench defaults to Colour. An explicit theme in the link takes precedence over
+the saved choice. Accept legacy WEST links using `theme=drawing` as Colour. The minimal starter uses a
+single drawing style and is only an engine example.
 
 The SPM1's themes, for reference:
 
@@ -107,11 +107,10 @@ The SPM1's themes, for reference:
 | Blueprint | Prussian-blue paper, white drafting lines, nearly flat faces, paper grain, a grid and a title block | red, like a red pencil on a print | dimensions drawn in the sheet's style |
 | Hologram | blue glass, ice-white edges, a pink plasma ring, a projector base with a fan of light, on a navy background the user asked to make lighter | orange `#ff7a1a` | additive blending into a half-float target and a tone curve; bloom takes only the bright parts (lines, plasma, emitter) at half size, blurred narrow and wide, so the drawing stays crisp; keep it dim |
 
-**Ship one theme first**, done well (a technical drawing suits most users), and add the next only after the owner has
-seen the first, unless they asked for several up front. The SPM1 grew its themes one at a time, and each new one
-took its own rounds of corrections. A blueprint is the cheapest second theme. Add Greyscale if the users print; add a
-hologram only if asked, and plan for several rounds: the user's main complaint about the first one was that it was too bright, and the redesign that
-stuck was chosen from three critiqued proposals against a reference picture.
+Keep all four looks when adapting the MinimaK workspace. A change of appearance updates the stage, material
+shaders, outlines, selection, thumbnails, inspector, controls and saved link. Preserve the current camera,
+part, piece, inspection step and open sheets. Keep hologram exposure low enough to distinguish stacked coils.
+Test the theme chooser with touch, keyboard and mouse in both the editable and packed pages.
 
 Rules that survived every redesign:
 

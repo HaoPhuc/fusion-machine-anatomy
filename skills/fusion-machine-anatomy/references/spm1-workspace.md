@@ -36,6 +36,15 @@ Use this layout for a new anatomy viewer and for any request to make one machine
 | Detailed example | In WEST the path is lower divertor → sector → plasma-facing unit → cooling tube. Choose an equivalent machine-specific detail (e.g. equatorial port cover take-apart in W7-X). Replace every WEST-only branch, including PFU-specific selectors, quantities, shortcuts, view links, steps and tests. Bonded layers stay together in a section. |
 | Procedures | Use a full-page `#install` view driven by `joints.js` (`window.MACHINE_JOINTS`, summed kit quantities, `#instPack` print/PDF sheets, UTF-8 CSV download) marked **Reference only** with unsupported entries empty and tagged `awaiting`. Derive any documentation download from current evidence. Never transfer operating limits, installation steps or settings from another machine. |
 
+## Verify the theme menu
+
+Choose Colour, Greyscale, Blueprint and Hologram from the visible cube menu. Verify the canvas, labels,
+checked option and saved appearance change together. Use a link to override a different saved preference.
+Repeat the switch on a detailed part with a kept sheet and verify the camera, selected part and sheet stay put.
+Check the menu at 320 px on touch, then test arrow keys and Escape on desktop.
+Include `--themes lab,greyscale,blueprint,dark` in the matrix command. Check the page actually loaded the
+requested theme before recording results. Verify the same choices in the packed file.
+
 ## Verify and hand off
 
 Run the release data check, smoke suite, full state matrix with representative links and the local-file check sequentially. In a fork, adapt the fixture IDs, assertions, packer output and test filenames before treating results as evidence. Verify selection, a group filter, visibility, camera presets, collapse and restore, a deep inspection, sheet pinning, Esc and a copied link. Confirm that documentation downloads, references and optional input menus are reachable. Report when physical inputs were not exercised.

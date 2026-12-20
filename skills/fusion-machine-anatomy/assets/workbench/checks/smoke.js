@@ -75,6 +75,18 @@ ok(A.iso.part === 'ports' && A.iso.apart && A.iso.step === 2 && A.iso.pins.inclu
 ok(A.shipped.length === 4 && A.shipped.join(',') === 'lab,greyscale,blueprint,dark', `4 shipped themes (${A.shipped.join(', ')})`);
 A.applyLink(location.hash.replace(/theme=\w+/, 'theme=blueprint')); await settle();
 ok(document.documentElement.dataset.theme === 'blueprint' && document.documentElement.classList.contains('blueprint'), 'blueprint link switches theme');
-A.setTheme('lab');
+const cube=document.getElementById('bLook'),initialCamera=JSON.stringify(A.goal);
+cube.click();
+for (const name of ['dark','lab','greyscale','blueprint']) {
+  document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));
+  await settle();
+  ok(document.activeElement.dataset.look===name && document.documentElement.dataset.theme===name && location.hash.includes('theme='+name), 'arrow key switches appearance to '+name);
+  ok(JSON.stringify(A.goal)===initialCamera,name+' keeps the camera');
+  ok(A.iso.part==='ports' && A.iso.step===2 && A.iso.pins.includes('12 bolts'),name+' keeps the inspected part and its sheet');
+}
+document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+ok(document.getElementById('looks').hidden && document.activeElement===cube,'Escape closes appearance and returns focus');
+A.applyLink(location.hash.replace(/theme=\w+/, 'theme=drawing')); await settle();
+ok(document.documentElement.dataset.theme==='lab','legacy drawing links restore Colour');
 ok(localStorage.getItem('anatomy-theme') === 'lab', 'the selected theme is remembered');
 return out;
