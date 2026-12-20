@@ -1,6 +1,6 @@
 // Layout checks for one state of the page: run after common.js, e.g.
 //   "js": "await settled(); await checkLayout('home'); A.inspect('tf'); await settled(); await checkLayout('inspect tf'); return finish();"
-// It changes nothing on the page (no scrolling), so a screenshot taken after it shows the same state.
+// Restore the scroll position after testing any controls that straddle the bottom of the viewport.
 // Config (window.__checkConfig): controls (selector), view (selector of the 3D view's box), minTextPx (12),
 // smallTextOk (selector allowed under it), overlapOk (selector allowed to overlap), parkedOk (selector of drawers
 // or peeking sheets whose controls may sit partly off the window), minViewShare (desktop share of the window the
@@ -53,7 +53,19 @@ async function checkLayout(state, o = {}) {
     // A label that does not fit its own box (drawn past it or hidden by overflow) reads as a bug to the owner.
     if (getComputedStyle(e).display !== 'inline' && e.clientWidth > 0 && e.scrollWidth > e.clientWidth + 1) cut.push(nameOf(e));
     const cx = (Math.max(r.left, box.left) + Math.min(r.right, box.right)) / 2, cy = (Math.max(r.top, box.top) + Math.min(r.bottom, box.bottom)) / 2;
-    const hit = document.elementFromPoint(cx, cy);
+    // A fractional sliver at the viewport edge can round outside elementFromPoint.
+    // Test the actual centre after scrolling, without changing the saved layout.
+    let hit;
+    if (r.bottom > H && document.documentElement.scrollHeight > H) {
+      const start = scrollY;
+      try {
+        window.scrollTo({ top: start + r.top + r.height / 2 - H / 2, behavior: 'instant' });
+        const rect = R(e);
+        hit = document.elementFromPoint(cx, rect.top + rect.height / 2);
+      } finally {
+        window.scrollTo({ top: start, behavior: 'instant' });
+      }
+    } else hit = document.elementFromPoint(cx, cy);
     if (!hit || !(hit === e || e.contains(hit) || hit.contains(e))) blocked.push(`${nameOf(e)} under ${hit ? nameOf(hit) : 'nothing'}`);
     // Compare the on-screen portion. The rest of a scrolled row is clipped by its parent.
     visible.push([e, {left: Math.max(r.left,box.left),right: Math.min(r.right,box.right),

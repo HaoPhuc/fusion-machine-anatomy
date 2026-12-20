@@ -88,6 +88,16 @@ steel the same blue.
   kept sheet cards; "How it attaches" (each JOIN, read from this side, with its tags and a link to the other part).
 - **Search** filters the list by name, description and spec values ("M8", "DN100") and focuses with `/`.
 
+### Outer vessel visibility
+
+Place a labelled eye button next to Cutaway. Start with the vessel visible unless the link or owner says otherwise.
+Use the same hidden part IDs for the toolbar, group and part eyes, Hide in the record and the `hide=` link.
+Hide all configured parts if any are visible. Restore them together on the next press. Indicate a partial selection
+with `aria-pressed="mixed"`. Clear selection only if the selected component disappears. Selecting or inspecting
+a hidden component reveals that component. Leave unrelated components, sheet state and the camera alone.
+Filter hidden meshes from the drawing, picking, outlines, shadows and ghost context. Keep their records and
+evidence accessible. See [the configuration examples](spm1-workspace.md#outer-vessel-visibility).
+
 ## 5. Explode and spread
 
 - Explode moves each piece by its own `apart` vector times the spread, with a short stagger per group so the eye can
@@ -178,6 +188,7 @@ Single letters toggle, nothing needs a modifier, and none fire while typing in a
 | `/` | search | `E` | explode |
 | `[` `]` | spread | `I` | inspect the selection |
 | `T` | take apart | `,` `.` | previous, next piece |
+| `H` | hide or restore the vessel in assembly view, when available | `C` | cutaway |
 | `G` | ghost | Backspace | back in inspect history |
 | `0` | home | `+` `-` | zoom |
 | arrows | turn (Shift: pan) | Esc | the ladder above |

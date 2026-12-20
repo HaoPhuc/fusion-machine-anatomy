@@ -31,6 +31,9 @@ evidence, dimensions, topology, artwork, text and tests. Preserve any project-sp
 - **Select** a part (click, list, search, link): it lights up in a selection colour visible in every theme; its record
   says what it is, what it is drawn from, its specification with sources, what it is made of, and how it attaches to
   its neighbours, both ways.
+- **Outer vessel** (H) beside Cutaway hides or restores the enclosing shell without moving the camera.
+  Configure `MACHINE_DOCS.VESSEL_VIEW` for each machine using [the workspace guide](references/spm1-workspace.md#outer-vessel-visibility).
+  Keep the shell inspectable. Omit the control when the model has no enclosing vessel.
 - **Explode** moves the groups apart along sensible directions; a **spread** slider sets how far.
 - **Inspect** a part on its own: the rest turns to a faint ghost (or hides), the part lifts out a little, and the
   camera glides to frame it in the free part of the view. A part that exists many times (8 coils, 18 coils, 440
@@ -358,6 +361,7 @@ The skill names capabilities, not tools:
 - [ ] Take apart shows true hardware: holes, bored nuts, gaskets, bolt lengths.
 - [ ] The view never turns by itself; labels are drawn only while still; every line ends on its part.
 - [ ] All four MinimaK themes ship unless the owner explicitly requests a subset. Run the same suite on each.
+- [ ] The vessel button, H, component list and shared link agree. Hidden shells stay out of picking and ghost views.
 - [ ] Links reproduce what is on screen; Back works.
 - [ ] `references/acceptance.md` is passed, including the items a person checks.
 - [ ] The README lists the controls and how to run the checks.
