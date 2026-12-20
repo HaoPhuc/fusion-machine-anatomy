@@ -105,5 +105,8 @@
     ['Pumps, pipes, diagnostics, ECRH and protection panels','Service routing and port assignments are outside this model.',s],
     ['Embedded sensors and sector fixings','Installation details are unavailable in the selected references.',i]
   ];
-  root.MACHINE_DOCS={SOURCES,GROUPS,PARTS,JOINS,ORDER,SUBMAP,SUBDOCS,GLOSSARY,NOT_DRAWN};
+  // Viewer configuration. WEST models the vacuum vessel but omits the cryostat.
+  // For a new machine map only its drawn enclosure parts, or use null to disable H.
+  const VESSEL_VIEW = { label: 'Vacuum vessel', parts: ['vessel'] };
+  root.MACHINE_DOCS={VESSEL_VIEW,SOURCES,GROUPS,PARTS,JOINS,ORDER,SUBMAP,SUBDOCS,GLOSSARY,NOT_DRAWN};
 })(globalThis);

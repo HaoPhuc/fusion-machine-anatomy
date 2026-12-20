@@ -18,6 +18,13 @@
           ]
         }
       ]
+    },
+    {
+      "name": "vessel", "w": 1280, "h": 800, "reduced": true,
+      "steps": [
+        { "jsFile": ["common.js", "vessel.js"] },
+        { "shot": "vessel-hidden" }
+      ]
     }
   ]
 }

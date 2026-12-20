@@ -167,6 +167,11 @@ For each cell and state, beyond what layout.js checks:
 
 ## 9. Interaction
 
+- [ ] The enclosure eye and H hide only the mapped shell parts. Camera and other visible parts stay put.
+  Confirm the component eyes, shared link, Cutaway, Explode and ghosted inspection agree. No enclosure
+  means no button or active shortcut. **[script]**
+- [ ] On a 320 px screen select a coil in Cutaway. The vessel control, Plasma and Inspect remain tappable
+  when the toolbar wraps. Check all four appearances and the offline file. **[hand]**
 - [ ] Every part can be picked from the model and from the list; small parts are easy to hit by mouse and touch.
   **[hand]** (X1, X2, L13)
 - [ ] A click selects, names the part and fills its record; the camera does not move. **[hand]** (I4)

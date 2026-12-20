@@ -23,6 +23,8 @@ does, or says to.
 
 ## Rules
 
+- Keep the Outer vessel toggle (H) beside Cutaway when the machine has a drawn enclosure. Map its part IDs in `MACHINE_DOCS.VESSEL_VIEW`. Check shared links, ghosted inspection and phone layouts.
+
 - Commit, push, open a pull request or merge only when the user asks in this session, and only the steps named.
 - Start every session with `git fetch`, `git status` and a look at open pull requests. Branch from a fresh
   `origin/main` as `<agent>/<topic>`, in your own worktree. One agent per branch; never edit another agent's tree.

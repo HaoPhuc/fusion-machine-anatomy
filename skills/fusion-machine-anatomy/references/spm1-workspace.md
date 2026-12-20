@@ -16,7 +16,7 @@ Use this layout for a new anatomy viewer and for any request to make one machine
 - Use one **`SCALE` config object** (`{ unit: 'cm', cmPerUnit: 1, floorZ: -184, floorR: 450, dist: 2000, zMax: 450 }` for centimetre tokamaks like WEST; `{ unit: 'm', cmPerUnit: 100, floorZ: -2.25, floorR: 9.2, dist: 200, zMax: 80 }` for metre-scale stellarators/tokamaks like W7-X or ITER) so `DIST`, `ZMAX`, `uDepthT`, post-pass outline ramp, SSAO, selection behind-offset, `metal()` reflection distance & brushed frequencies, `uFloor`, and the scale bar all scale from one place (`S = 1 / SCALE.cmPerUnit`).
 - In the inspector overview, project a live `.winding` SVG from real coil Fourier data when available, with a left-fade CSS mask (`mask-image: linear-gradient(to left, #000 62%, transparent 100%)`) so coils never collide with text; do **not** add a literal arrow `→` to `.viewport-link` (CSS `::after` draws it).
 - For long machine names, swap `.brand-long` / `.brand-short` (e.g. `Wendelstein 7-X` → `W7-X` under `@media (max-width: 660px)`) with `font-size: inherit !important; text-transform: none !important;` so `workspace.css` span rules do not shrink the brand label.
-- Update `--tools-bottom` from the `ResizeObserver` on `#toolbar` so the `#gSelected` pill sits cleanly beneath `#rowExplore` without overlapping `Explode` / `Cutaway` / `Plasma`.
+- Update `--tools-bottom` from a `ResizeObserver` on both `#toolbar` and `#rowExplore` so the `#gSelected` pill sits cleanly beneath `#rowExplore` without overlapping `Explode` / `Cutaway` / `Plasma`.
 - The reference uses Archivo and Red Hat Mono. Keep the bundled font licences and the Three.js licence with any copy.
 - Retain the identity and study navigation on the left and the find, appearance, help, panel and link controls on the right. Every visible button must act on the displayed machine. Leave optional inputs out when unsupported. Camera and microphone access always follow an explicit user action.
 - Start assembled. Put Explode and Cutaway in the upper left and the orientation triad in the upper right. Use the bottom camera dock for Home, Views, Orbit, Pan, Zoom and axis controls. Rotation is off at startup and stops on request. Measure the room left by toolbars when framing the camera. The inspection controls and camera share the top in the desktop inspection state.
@@ -35,6 +35,25 @@ Use this layout for a new anatomy viewer and for any request to make one machine
 | Model | Adapt the material palette, field period or sector count, `SCALE` (`cm` vs `m`), cut geometry (`front: true` pieces for Cutaway vs outer-cryostat cutaway so all inner plasma-vessel half-modules stay drawn assembled), axis, clipping, floor position and framing. Use the correct device silhouette (live-projected `.winding` SVG when coil curves exist). |
 | Detailed example | In WEST the path is lower divertor → sector → plasma-facing unit → cooling tube. Choose an equivalent machine-specific detail (e.g. equatorial port cover take-apart in W7-X). Replace every WEST-only branch, including PFU-specific selectors, quantities, shortcuts, view links, steps and tests. Bonded layers stay together in a section. |
 | Procedures | Use a full-page `#install` view driven by `joints.js` (`window.MACHINE_JOINTS`, summed kit quantities, `#instPack` print/PDF sheets, UTF-8 CSV download) marked **Reference only** with unsupported entries empty and tagged `awaiting`. Derive any documentation download from current evidence. Never transfer operating limits, installation steps or settings from another machine. |
+
+## Outer vessel visibility
+
+Keep the **Outer vessel** eye beside **Cutaway** on machines with an enclosing shell. Use **H** in
+the assembly view. Cutaway opens a section while the eye hides the entire configured enclosure.
+Replace the example's `VESSEL_VIEW` field in `MACHINE_DOCS` when you replace the device data.
+
+| Model | Value of `VESSEL_VIEW` |
+| --- | --- |
+| W7-X with the shield inside the outer shell part | `{ label: 'Outer vessel', parts: ['outerVessel'] }` |
+| Separate shell and shield that obscure the same structure | `{ label: 'Outer vessel', parts: ['shell', 'shield'] }` using the actual IDs |
+| Bundled WEST example with only a vacuum vessel drawn | `{ label: 'Vacuum vessel', parts: ['vessel'] }` |
+| No enclosure geometry | `null` |
+
+If the field is omitted, only an exact `outerVessel` part ID enables the control automatically.
+The button is unavailable if any configured part is missing or undrawn. Fix stale IDs before delivery.
+Keep ports, coils, support structures and the inner plasma vessel out of the outer shell set. Include
+a separate shield only when it should disappear with the shell. Preserve the full assembly for inspection.
+Run `checks/vessel.js` through the smoke and offline suites. Check the same view in all four themes.
 
 ## Verify the theme menu
 
