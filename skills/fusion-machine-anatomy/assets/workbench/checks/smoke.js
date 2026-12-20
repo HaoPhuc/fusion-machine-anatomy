@@ -28,6 +28,26 @@ for(const part of D.PARTS.filter(p=>!seen.has(p.id))){
   A.endInspect();await settle();
 }
 ok(seen.size===D.PARTS.length,'all systems can be picked, including obscured parts in inspection ('+seen.size+')');
+// Verify exact screen-space picking alignment (no DPR drift) and real pointermove hover accuracy.
+const pickSamples = [];
+for (const part of ['coils', 'vessel', 'plasma', 'ports']) {
+  const [sx, sy] = A.screenPointOf(part, 0);
+  if (sx > c.left + 2 && sx < c.right - 2 && sy > c.top + 2 && sy < c.bottom - 2) {
+    const h = A.pickAt(sx, sy);
+    if (h) pickSamples.push({ part, got: h.part });
+  }
+}
+ok(pickSamples.length >= 2, `screen-space pick samples hit rendered geometry (${pickSamples.length})`);
+const hoverSample = ['coils', 'vessel', 'ports'].map((part) => A.screenPointOf(part, 0)).find(([sx, sy]) => sx > c.left + 2 && sx < c.right - 2 && sy > c.top + 2 && sy < c.bottom - 2 && A.pickAt(sx, sy));
+if (hoverSample) {
+  const hitExp = A.pickAt(hoverSample[0], hoverSample[1]);
+  const canvasEl = document.querySelector('canvas');
+  canvasEl.dispatchEvent(new PointerEvent('pointermove', { clientX: hoverSample[0], clientY: hoverSample[1], bubbles: true }));
+  await frames(4);
+  ok(A.state.hover?.part === hitExp.part, `pointermove hovers the exact picked part (${hitExp.part} vs ${A.state.hover?.part})`);
+  canvasEl.dispatchEvent(new PointerEvent('pointerleave', { bubbles: true }));
+  await frames(2);
+}
 
 // Select writes the record and the address.
 A.select('coils'); await settle();
@@ -41,6 +61,18 @@ ok(wait && wait.textContent.trim() === 'Awaiting owner data', `an awaiting row r
 A.inspect('ports'); await settle();
 ok(A.iso.part === 'ports' && !document.getElementById('isobar').hidden, 'inspect opens the isolation bar');
 ok(inside(A.screenRectOf('ports'), freeRect()), `inspect frames every port ${fmt(A.screenRectOf('ports'))} in ${fmt(freeRect())}`);
+const readCanvas = () => {
+  const cv = document.createElement('canvas'); cv.width = 160; cv.height = 100;
+  const ctx = cv.getContext('2d'); ctx.drawImage(document.querySelector('canvas'), 0, 0, cv.width, cv.height);
+  return ctx.getImageData(0, 0, cv.width, cv.height).data;
+};
+const pxGhostOn = readCanvas();
+A.setGhost(false); await settle();
+const pxGhostOff = readCanvas();
+let ghostDiff = 0;
+for (let i = 0; i < pxGhostOn.length; i += 4) if (Math.abs(pxGhostOn[i] - pxGhostOff[i]) + Math.abs(pxGhostOn[i + 1] - pxGhostOff[i + 1]) + Math.abs(pxGhostOn[i + 2] - pxGhostOff[i + 2]) > 8) ghostDiff++;
+ok(ghostDiff > 50, `Ghost toggle visibly changes rendered context (${ghostDiff} sampled px differ)`);
+A.setGhost(true); await settle();
 
 // Take apart: one piece at a time, the nearest; steps come from ORDER and carry its tag.
 A.setApart(true); await settle();

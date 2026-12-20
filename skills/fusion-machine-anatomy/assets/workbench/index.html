@@ -326,15 +326,15 @@ const U = {
   uLight: { value: new V3(-0.42, 0.58, 0.7).normalize() },
   uFloor: { value: new THREE.Vector4() }, uPaper: { value: new THREE.Color() }, uCut: { value: new THREE.Color() },
   uInk: { value: new THREE.Color() }, uLitC: { value: new THREE.Color() },
-  uFlat: { value: 0 }, uFocus: { value: 0 }, uGhost: { value: 0.13 }, uDpr: { value: 1 },
+  uFlat: { value: 0 }, uFocus: { value: 0 }, uGhost: { value: 0.11 }, uDpr: { value: 1 },
   uTime: { value: 0 }, uBlue: { value: 0 }, uGrey: { value: 0 }, uHolo: { value: 0 },
   uScale: { value: S },
 };
 const THEMES = {
-  lab:       { name: 'Colour',    paper: '#12161d', cut: '#1d2430', ink: '#10131b', lit: '#ff9b46', flat: 0, ghost: 0.009, inkAlpha: 0.47, lineFar: 0.45, light: [-0.42, 0.58, 0.7] },
-  greyscale: { name: 'Greyscale', paper: '#ffffff', cut: '#dcdcda', ink: '#0e0e0e', lit: '#ff7a1a', flat: 0, ghost: 0.10,  inkAlpha: 0.90, lineFar: 0.72, light: [-0.55, 0.6, 0.6] },
-  blueprint: { name: 'Blueprint', paper: '#1d4f8c', cut: '#2b5f9e', ink: '#eef4ff', lit: '#ff5a4a', flat: 1, ghost: 0.14,  inkAlpha: 0.90, lineFar: 0.55, light: [-0.42, 0.58, 0.7] },
-  dark:      { name: 'Hologram',  paper: '#02060c', cut: '#040a14', ink: '#c8d6fa', lit: '#ff7a1a', flat: 0, ghost: 0.14,  inkAlpha: 0.88, lineFar: 0.46, light: [-0.42, 0.58, 0.7] },
+  lab:       { name: 'Colour',    paper: '#12161d', cut: '#1d2430', ink: '#10131b', lit: '#ff9b46', flat: 0, ghost: 0.11, inkAlpha: 0.47, lineFar: 0.45, light: [-0.42, 0.58, 0.7] },
+  greyscale: { name: 'Greyscale', paper: '#ffffff', cut: '#dcdcda', ink: '#0e0e0e', lit: '#ff7a1a', flat: 0, ghost: 0.12, inkAlpha: 0.90, lineFar: 0.72, light: [-0.55, 0.6, 0.6] },
+  blueprint: { name: 'Blueprint', paper: '#1d4f8c', cut: '#2b5f9e', ink: '#eef4ff', lit: '#ff5a4a', flat: 1, ghost: 0.15, inkAlpha: 0.90, lineFar: 0.55, light: [-0.42, 0.58, 0.7] },
+  dark:      { name: 'Hologram',  paper: '#02060c', cut: '#040a14', ink: '#c8d6fa', lit: '#ff7a1a', flat: 0, ghost: 0.12, inkAlpha: 0.88, lineFar: 0.46, light: [-0.42, 0.58, 0.7] },
 };
 const SHIPPED = document.documentElement.dataset.themes.split(/\s+/).filter((n) => THEMES[n]);
 $('theme').replaceChildren(...SHIPPED.map((n) => { const o = el('option', '', THEMES[n].name); o.value = n; return o; }));
@@ -544,12 +544,12 @@ const FRAG_INK = /* glsl */`
   }`;
 const FRAG_GHOST = /* glsl */`
   uniform vec3 uInk;
-  uniform float uGhost, uGrey, uBlue;
+  uniform float uGhost, uGrey, uBlue, uHolo;
   varying vec3 vN;
   void main() {
-    float rim = pow(1.0 - abs(normalize(vN).z), 1.5);
-    vec3 col = uGrey > 0.5 ? vec3(0.18, 0.20, 0.24) : uBlue > 0.5 ? vec3(0.78, 0.88, 1.0) : vec3(0.58, 0.68, 0.82);
-    gl_FragColor = vec4(col, uGhost * (0.35 + 0.65 * rim));
+    float rim = pow(1.0 - abs(normalize(vN).z), 1.6);
+    vec3 col = uGrey > 0.5 ? vec3(0.10, 0.12, 0.15) : uBlue > 0.5 ? vec3(0.86, 0.93, 1.0) : uHolo > 0.5 ? vec3(0.45, 0.72, 0.96) : vec3(0.62, 0.74, 0.88);
+    gl_FragColor = vec4(col, uGhost * (0.24 + 0.76 * rim));
   }`;
 const colorMats = new Map();
 function colorMat(tone) {
@@ -567,7 +567,7 @@ function colorMat(tone) {
   return m;
 }
 const INK = new THREE.ShaderMaterial({ uniforms: { uId: { value: 0 }, uLitS: { value: 0 } }, vertexShader: VERT, fragmentShader: FRAG_INK, side: THREE.DoubleSide });
-const GHOST = new THREE.ShaderMaterial({ uniforms: { uInk: U.uInk, uGhost: U.uGhost, uGrey: U.uGrey, uBlue: U.uBlue }, vertexShader: VERT, fragmentShader: FRAG_GHOST, transparent: true, depthWrite: false });
+const GHOST = new THREE.ShaderMaterial({ uniforms: { uInk: U.uInk, uGhost: U.uGhost, uGrey: U.uGrey, uBlue: U.uBlue, uHolo: U.uHolo }, vertexShader: VERT, fragmentShader: FRAG_GHOST, side: THREE.FrontSide, transparent: true, depthWrite: false });
 // Shared materials take each mesh's own state just before it draws.
 function perMesh(r, s, c, g, material) {
   const u = material.uniforms;
@@ -644,6 +644,7 @@ const post = new THREE.ShaderMaterial({
     uniform vec3 uPaper, uInk, uLitC;
     varying vec2 vUv;
     vec4 inkAt(vec2 uv) {vec4 v=texture2D(tInk,uv);v.b=floor(v.b*255./16.+.01)/20.;return v;}
+    float inkIdAt(vec4 v) {return floor(mod(floor(v.b*255.+.5),16.))*256.+floor(v.a*255.+.5);}
     float dep(vec2 uv) { return texture2D(tDepth, uv).x * uRange; }
     vec3 nrm(vec4 t) { vec2 xy = t.xy * 2.0 - 1.0; return vec3(xy, sqrt(max(0.0, 1.0 - dot(xy, xy)))); }
     vec3 holoTone(vec3 x) {
@@ -709,16 +710,41 @@ const post = new THREE.ShaderMaterial({
           c+=vec3(.11,.072,.036)*(.85*detail+.64*tick);
         }
         return c+grain*.024; }
+    vec3 backgroundAt(vec2 px) {
+      if (uBlue > 0.5) {
+        vec2 g = abs(fract(px / 48.0 - 0.5) - 0.5) / max(fwidth(px / 48.0), vec2(0.001));
+        float grid = 1.0 - smoothstep(0.0, 1.2, min(g.x, g.y));
+        return uPaper + vec3(0.055, 0.075, 0.10) * grid + (scatter(floor(px)) - 0.5) * 0.012;
+      }
+      if (uGrey > 0.5) {
+        vec2 size = 1.0 / (uTexel * uDpr); vec2 uv2 = px / size;
+        vec3 bg = mix(vec3(0.92, 0.92, 0.91), vec3(0.99, 0.99, 0.985), smoothstep(0.0, 0.85, uv2.y));
+        if (uFloor.w > 0.0) { vec2 off = (px - uFloor.xy) / uFloor.z; off.y /= uFloor.w; float d = length(off); bg -= 0.06 * exp(-d * d * 2.2) + 0.10 * (1.0 - smoothstep(0.0, 0.006, abs(d - 0.90))); }
+        return bg + (scatter(floor(px)) - 0.5) * 0.008;
+      }
+      if (uHolo > 0.5) {
+        vec2 size = 1.0 / (uTexel * uDpr); vec2 uv2 = px / size; vec2 pp = (px - size * 0.5) / min(size.x, size.y);
+        vec3 bg = mix(vec3(0.006, 0.016, 0.032), vec3(0.015, 0.042, 0.082), smoothstep(0.0, 1.0, uv2.y));
+        bg += vec3(0.03, 0.09, 0.18) * exp(-2.8 * (uv2.x - 0.5) * (uv2.x - 0.5) - 4.0 * pp.y * pp.y);
+        bg += vec3(0.38, 0.65, 0.95) * starsAt(px) * 0.10;
+        if (uFloor.w > 0.0) { vec2 off = (px - uFloor.xy) / uFloor.z; off.y /= uFloor.w; float d = length(off), t = atan(off.y, off.x); bg += vec3(0.18, 0.55, 0.78) * (0.42 * (1.0 - smoothstep(0.0, 0.006, abs(d - 0.90))) + 0.20 * (1.0 - smoothstep(0.0, 0.005, abs(d - 0.60))) + 0.28 * smoothstep(0.22, 0.27, fract(t * 36.0)) * step(0.91, d) * step(d, 0.96)); }
+        return bg + (scatter(floor(px)) - 0.5) * 0.010;
+      }
+      return workspaceAt(px);
+    }
 void main() {
+      vec4 raw0 = texture2D(tInk, vUv);
       vec4 c0 = inkAt(vUv);
+      float id0 = inkIdAt(raw0);
       vec3 n0 = nrm(c0);
       float d0 = dep(vUv), lap = -4.0 * d0, ne = 0.0, ide = 0.0;
       for (int i = 0; i < 4; i++) {
         vec2 o = (i == 0 ? vec2(1.0, 0.0) : i == 1 ? vec2(-1.0, 0.0) : i == 2 ? vec2(0.0, 1.0) : vec2(0.0, -1.0)) * uTexel * uDpr * .60;
+        vec4 tRaw = texture2D(tInk, vUv + o);
         vec4 t = inkAt(vUv + o);
         lap += dep(vUv + o);
-        if (c0.a > 0.0 && t.a > 0.0) ne = max(ne, 1.0 - dot(n0, nrm(t)));
-        ide = max(ide, step(0.002, abs(t.a - c0.a)));
+        if (id0 > 0.5 && inkIdAt(tRaw) > 0.5) ne = max(ne, 1.0 - dot(n0, nrm(t)));
+        ide = max(ide, step(0.5, abs(inkIdAt(tRaw) - id0)));
       }
       lap = abs(lap);
       // Where depth jumps (an outline), the normal turns (a crease) or the mesh changes. Lines inside a part fade as
@@ -726,32 +752,18 @@ void main() {
       float eD = smoothstep(uDepthT, uDepthT * 3.0, lap), eN = smoothstep(0.2, 0.55, ne) * 0.72;
       float outline = max(eD, ide * 0.95) * smoothstep(1.5 * uScale, 4.0 * uScale, lap);
       float e = mix(outline, max(max(eD, eN), ide * 0.95), c0.b > 0.4 ? 1.0 : uDetail);
+      vec4 col = texture2D(tColor, vUv);
       vec3 c;
       vec2 px = gl_FragCoord.xy / uDpr;
-      if (c0.a == 0.0 && d0 > uRange - 0.1 * uScale) {
-        if (uBlue > 0.5) {
-          vec2 g = abs(fract(px / 48.0 - 0.5) - 0.5) / max(fwidth(px / 48.0), vec2(0.001));
-          float grid = 1.0 - smoothstep(0.0, 1.2, min(g.x, g.y));
-          c = uPaper + vec3(0.055, 0.075, 0.10) * grid + (scatter(floor(px)) - 0.5) * 0.012;
-        } else if (uGrey > 0.5) {
-          vec2 size = 1.0 / (uTexel * uDpr); vec2 uv2 = px / size;
-          c = mix(vec3(0.92, 0.92, 0.91), vec3(0.99, 0.99, 0.985), smoothstep(0.0, 0.85, uv2.y));
-          if (uFloor.w > 0.0) { vec2 off = (px - uFloor.xy) / uFloor.z; off.y /= uFloor.w; float d = length(off); c -= 0.06 * exp(-d * d * 2.2) + 0.10 * (1.0 - smoothstep(0.0, 0.006, abs(d - 0.90))); }
-          c += (scatter(floor(px)) - 0.5) * 0.008;
-        } else if (uHolo > 0.5) {
-          vec2 size = 1.0 / (uTexel * uDpr); vec2 uv2 = px / size; vec2 pp = (px - size * 0.5) / min(size.x, size.y);
-          c = mix(vec3(0.006, 0.016, 0.032), vec3(0.015, 0.042, 0.082), smoothstep(0.0, 1.0, uv2.y));
-          c += vec3(0.03, 0.09, 0.18) * exp(-2.8 * (uv2.x - 0.5) * (uv2.x - 0.5) - 4.0 * pp.y * pp.y);
-          c += vec3(0.38, 0.65, 0.95) * starsAt(px) * 0.10;
-          if (uFloor.w > 0.0) { vec2 off = (px - uFloor.xy) / uFloor.z; off.y /= uFloor.w; float d = length(off), t = atan(off.y, off.x); c += vec3(0.18, 0.55, 0.78) * (0.42 * (1.0 - smoothstep(0.0, 0.006, abs(d - 0.90))) + 0.20 * (1.0 - smoothstep(0.0, 0.005, abs(d - 0.60))) + 0.28 * smoothstep(0.22, 0.27, fract(t * 36.0)) * step(0.91, d) * step(d, 0.96)); }
-          c += holoTone(texture2D(tColor, vUv).rgb) + (scatter(floor(px)) - 0.5) * 0.010;
-        } else {
-          c = texture2D(tColor, vUv).rgb + workspaceAt(px);
-        }
+      if (d0 > uRange - 0.1 * uScale) {
+        vec3 bg = backgroundAt(px);
+        if (uHolo > 0.5) c = bg + holoTone(col.rgb);
+        else c = bg * (1.0 - col.a) + col.rgb;
       } else if (uHolo > 0.5) {
-        c = holoTone(texture2D(tColor, vUv).rgb) + (c0.b > 0.35 ? uLitC : uInk) * clamp(e, 0.0, 1.0) * 0.78;
+        c = holoTone(col.rgb) + (c0.b > 0.35 ? uLitC : uInk) * clamp(e, 0.0, 1.0) * 0.78;
       } else {
-        c = mix(texture2D(tColor, vUv).rgb, uInk, clamp(e, 0.0, 1.0) * uInkAlpha);
+        vec3 rgb = col.a < 0.999 ? backgroundAt(px) * (1.0 - col.a) + col.rgb : col.rgb;
+        c = mix(rgb, uInk, clamp(e, 0.0, 1.0) * uInkAlpha);
       }
       if (d0 < uRange - 0.1 * uScale && uBlue < 0.5 && uHolo < 0.5) {
         float occlusion = 0.;
@@ -975,14 +987,19 @@ function refreshLit() {
 // ---------- Picking, forgiving a near miss: the smallest part within 12 px (24 px on touch) ----------
 const ray = new THREE.Raycaster();
 let pickBuffer=null;
-function pixel(x,y){
- if(x<0||y<0||x>=W||y>=H||!renderer)return null;
- if(!pickBuffer){
-   pickBuffer=new Uint8Array(rtInk.width*rtInk.height*4);
-   renderer.readRenderTargetPixels(rtInk,0,0,rtInk.width,rtInk.height,pickBuffer);
- }
- const n=4*((rtInk.height-1-Math.floor(y*dpr))*rtInk.width+Math.floor(x*dpr));
- return solids[pickBuffer[n+3]+256*(pickBuffer[n+2]&15)-1]||null;
+function pixel(x, y) {
+  if (!renderer) return null;
+  const r = canvas.getBoundingClientRect();
+  if (!r.width || !r.height || x < 0 || y < 0 || x >= r.width || y >= r.height) return null;
+  if (!pickBuffer) {
+    pickBuffer = new Uint8Array(rtInk.width * rtInk.height * 4);
+    renderer.readRenderTargetPixels(rtInk, 0, 0, rtInk.width, rtInk.height, pickBuffer);
+  }
+  const px = clamp(Math.floor((x * rtInk.width) / r.width), 0, rtInk.width - 1);
+  const py = clamp(Math.floor((y * rtInk.height) / r.height), 0, rtInk.height - 1);
+  const n = 4 * ((rtInk.height - 1 - py) * rtInk.width + px);
+  const id = pickBuffer[n + 3] + 256 * (pickBuffer[n + 2] & 15);
+  return id > 0 ? solids[id - 1] || null : null;
 }
 function pickAt(x,y,exact=false){
  let mesh=pixel(x,y);
@@ -1913,8 +1930,9 @@ function resize() {
   U.uDpr.value = dpr;
   if (renderer) {
     renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
-    rtInk.setSize(W * dpr, H * dpr); rtColor.setSize(W * dpr, H * dpr);
-    post.uniforms.uTexel.value.set(1 / (W * dpr), 1 / (H * dpr));
+    const pw = Math.max(1, Math.floor(W * dpr)), ph = Math.max(1, Math.floor(H * dpr));
+    rtInk.setSize(pw, ph); rtColor.setSize(pw, ph);
+    post.uniforms.uTexel.value.set(1 / pw, 1 / ph);
   }
   // The first view waits for room: a hidden or tiny view would frame home far off to one side.
   if(W>50&&H>50){if(iso.part)frameIsolated();else if(!touched)homeView(true);homed=true}
@@ -1933,7 +1951,7 @@ function draw() {
     m.visible = shownMesh(m) && pc.visible && !(pc.userData.ghost && FINE.has(m.userData.tone));
     m.material = pc.userData.ghost ? GHOST : m.userData.colorMat;
   }
-  renderer.setRenderTarget(rtColor); renderer.setClearColor(0, 1); renderer.clear(); renderer.render(scene, camera);
+  renderer.setRenderTarget(rtColor); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, camera);
   lastCalls = renderer.info.render.calls; lastTris = renderer.info.render.triangles;
   renderer.setRenderTarget(null); renderer.render(postScene, postCam);
 }
@@ -1987,14 +2005,20 @@ function frame() {
   // The overlay hides the moment anything moves and is laid out again once everything has stopped.
   if (active || moving) { if (ov.shown) hideOverlay(); ov.dirty = true; ov.at = t; }
   else { if (ov.dirty && t - ov.at > 0.12) layoutOverlay(); describeView(); }
-  if (hoverAt && !drag && !active) { const h = pickAt(hoverAt.x, hoverAt.y); setHover(h); hoverAt = null; }
-  if (!active && !moving && !dirty) return;
-  dirty = false;
-  // Lines inside a part fade as the view zooms out (full from twice the home zoom inward).
-  post.uniforms.uDetail.value = (THEMES[activeTheme].lineFar || 0.45) + (1 - (THEMES[activeTheme].lineFar || 0.45)) * clamp((view.zoom / home.zoom - 1), 0, 1);
-  placeCamera();
-  draw();
-  hasDrawn = true;
+  if (active || moving || dirty) {
+    dirty = false;
+    // Lines inside a part fade as the view zooms out (full from twice the home zoom inward).
+    post.uniforms.uDetail.value = (THEMES[activeTheme].lineFar || 0.45) + (1 - (THEMES[activeTheme].lineFar || 0.45)) * clamp((view.zoom / home.zoom - 1), 0, 1);
+    placeCamera();
+    draw();
+    hasDrawn = true;
+  }
+  if (hoverAt && !drag && !active && hasDrawn) {
+    const h = pickAt(hoverAt.x, hoverAt.y);
+    setHover(h);
+    hoverAt = null;
+    if (dirty) { dirty = false; placeCamera(); draw(); }
+  }
 }
 
 // ---------- Start ----------
