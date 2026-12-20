@@ -14,7 +14,7 @@ Use this layout for a new anatomy viewer and for any request to make one machine
 - Ship all **4 MinimaK workbench themes** (`lab` = Colour default, `greyscale`, `blueprint`, `dark` = Hologram) via the `#looks` radio menu (`role="radiogroup"`), with a pre-paint inline `<script>` that restores `#theme=` or `localStorage.getItem('anatomy-theme')` without a flash. Hide `#themeWrap` via CSS since `#looks` is the switcher. Generate per-theme thumbnails in `makeThumbnails()` (`dark`, `greyscale`, `blueprint`) so part tiles match every theme.
 - Keep the graphite studio, copper accents, cool metal highlights, blue thumbnail grid, clear selected silhouettes and subtle scale ring in Colour (`lab`); 5-band CAD shading on white paper with orange selection in Greyscale (`greyscale`); Prussian-blue paper with `#draft` frame & title block in Blueprint (`blueprint` — apply `.dl-left` / `.dl-right` CSS classes on `<text>` elements to override `workspace.css`'s `.draft text { text-anchor: middle }`); and dim steel-blue additive glass with cool `holoTone` exposure (`1 - exp(-x * vec3(1.05, 1.24, 1.48))`) in Hologram (`dark`).
 - Use one **`SCALE` config object** (`{ unit: 'cm', cmPerUnit: 1, floorZ: -184, floorR: 450, dist: 2000, zMax: 450 }` for centimetre tokamaks like WEST; `{ unit: 'm', cmPerUnit: 100, floorZ: -2.25, floorR: 9.2, dist: 200, zMax: 80 }` for metre-scale stellarators/tokamaks like W7-X or ITER) so `DIST`, `ZMAX`, `uDepthT`, post-pass outline ramp, SSAO, selection behind-offset, `metal()` reflection distance & brushed frequencies, `uFloor`, and the scale bar all scale from one place (`S = 1 / SCALE.cmPerUnit`).
-- In the inspector overview, project a live `.winding` SVG from real coil Fourier data when available, with a left-fade CSS mask (`mask-image: linear-gradient(to left, #000 62%, transparent 100%)`) so coils never collide with text; do **not** add a literal arrow `→` to `.viewport-link` (CSS `::after` draws it).
+- Let CSS draw the arrow on `.viewport-link` so it appears only once.
 - For long machine names, swap `.brand-long` / `.brand-short` (e.g. `Wendelstein 7-X` → `W7-X` under `@media (max-width: 660px)`) with `font-size: inherit !important; text-transform: none !important;` so `workspace.css` span rules do not shrink the brand label.
 - Update `--tools-bottom` from a `ResizeObserver` on both `#toolbar` and `#rowExplore` so the `#gSelected` pill sits cleanly beneath `#rowExplore` without overlapping `Explode` / `Cutaway` / `Plasma`.
 - **12-bit GPU picking & hover alignment (avoid `inkId = 256` & DPR drift):**
@@ -44,6 +44,28 @@ Use this layout for a new anatomy viewer and for any request to make one machine
 | Model | Adapt the material palette, field period or sector count, `SCALE` (`cm` vs `m`), cut geometry (`front: true` pieces for Cutaway vs outer-cryostat cutaway so all inner plasma-vessel half-modules stay drawn assembled), axis, clipping, floor position and framing. Use the correct device silhouette (live-projected `.winding` SVG when coil curves exist). |
 | Detailed example | In WEST the path is lower divertor → sector → plasma-facing unit → cooling tube. Choose an equivalent machine-specific detail (e.g. equatorial port cover take-apart in W7-X). Replace every WEST-only branch, including PFU-specific selectors, quantities, shortcuts, view links, steps and tests. Bonded layers stay together in a section. |
 | Procedures | Use a full-page `#install` view driven by `joints.js` (`window.MACHINE_JOINTS`, summed kit quantities, `#instPack` print/PDF sheets, UTF-8 CSV download) marked **Reference only** with unsupported entries empty and tagged `awaiting`. Derive any documentation download from current evidence. Never transfer operating limits, installation steps or settings from another machine. |
+
+## Machine artwork
+
+Keep the workspace layout and use the target machine's distinctive shape for its artwork. Respect an existing
+owner-approved identity. For a new design, compare the assembled model with its sources and choose a recognisable
+feature. WEST has circular coils around a central stack, W7-X has a five-period outline and twisted windings,
+and a linear mirror has magnets along a straight axis. These are design examples. Use the target's own evidence.
+
+- **Header** — Draw a compact inline SVG in `.brand .coil-mark`. Try an overhead view and an oblique view at
+  the actual header size. Retain the name in the heading, mark the decorative SVG `aria-hidden`, and use the
+  theme's ink and accent colours. If using a dashed circle for radial segments, use flat caps so gaps stay open.
+- **Tab** — Simplify the same shape for 16–32 px. Embed a self-contained SVG in `link[rel=icon]` with explicit
+  colours and URL-encoded `#` signs. The tab icon cannot inherit the page's CSS.
+- **Overview** — Replace the WEST-specific `magnetDrawing`, its inputs and viewBox together. Project the same
+  geometry used in the model into `.winding`. The example reads circular coil count, radii and band positions
+  from `MachineGeometry.D`. A stellarator can project its actual coil curves from Fourier coefficients.
+  Fade rear lines for depth. Keep the title and example link clear on narrow panels and let clicks pass through.
+  If geometry is incomplete, use a simplified supported silhouette and omit uncertain repetitions.
+
+Adapt the artwork checks in `checks/west.js` and `checks/workspace.js` to the new device. Compare settled
+screenshots with the model in every theme and at 320 px. Verify the header, tab icon and inspector after packing
+and reopening offline. A renamed heading can still leave the previous machine's SVG or encoded favicon behind.
 
 ## Outer vessel visibility
 

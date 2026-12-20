@@ -23,6 +23,8 @@ Read [the shared workspace guide](references/spm1-workspace.md) before choosing 
 [the working viewer](assets/workbench/index.html) for a new device. It uses the MinimaK SPM1 interface with WEST
 Phase 2 as a fully worked example. Keep the interface consistent across machines. Replace all device-specific
 evidence, dimensions, topology, artwork, text and tests. Preserve any project-specific features on an existing site.
+For each new machine, give the header logo, tab icon and overview drawing a shared silhouette based on its
+geometry. Follow the [machine artwork guide](references/spm1-workspace.md#machine-artwork) when adapting the example.
 
 ## What the finished page does
 
@@ -361,6 +363,7 @@ The skill names capabilities, not tools:
 - [ ] Take apart shows true hardware: holes, bored nuts, gaskets, bolt lengths.
 - [ ] The view never turns by itself; labels are drawn only while still; every line ends on its part.
 - [ ] All four MinimaK themes ship unless the owner explicitly requests a subset. Run the same suite on each.
+- [ ] The header, favicon and overview depict the target device. Check them at actual size on desktop and phone, including the offline file.
 - [ ] The vessel button, H, component list and shared link agree. Hidden shells stay out of picking and ghost views.
 - [ ] Links reproduce what is on screen; Back works.
 - [ ] `references/acceptance.md` is passed, including the items a person checks.

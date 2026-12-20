@@ -3,6 +3,14 @@ const sectors=A.piecesOf.get('lower');
 const blocks=sectors.map(p=>p.children.find(m=>m.userData.mode==='array'&&m.userData.sub==='Tungsten monoblocks'));
 ok(blocks.length===12&&blocks.every(m=>m.count===38*35),'12 × 38 × 35 blocks drawn');
 ok(A.piecesOf.get('coils').length===18,'18 circular TF coils');
+const drawing=document.querySelector('#inspBody .winding');
+ok(drawing?.querySelectorAll('g[transform]').length===A.piecesOf.get('coils').length &&
+   drawing.querySelectorAll('.bands path').length===A.piecesOf.get('pf').length,
+   'overview matches the assembled coil and band counts');
+const tabIcon=new Image();
+tabIcon.src=document.querySelector('link[rel=icon]').href;
+await tabIcon.decode();
+ok(tabIcon.naturalWidth>0 && tabIcon.naturalHeight>0,'browser tab artwork decodes');
 ok(!A.state.cut,'complete assembly on arrival');
 document.querySelector('#bCut').click();await settle();
 ok(A.state.cut,'cutaway opens');

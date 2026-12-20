@@ -50,6 +50,7 @@ The exterior is opened for study. The central stack, four external copper bands,
 - `MACHINE_DOCS.VESSEL_VIEW` in `data.js` names the enclosure parts. Use `{ label: 'Outer vessel', parts: ['outerVessel'] }` for a drawn cryostat with that ID. Use `null` if no enclosure is drawn. This example labels the vacuum vessel because the cryostat is omitted.
 - `machine.js` builds the geometry in centimetres, with Z up. Angle and dimensional approximations are identified in the code and records.
 - `index.html` owns the camera, ink and lighting passes, interactions, links and window.__app.
+- For a new device, replace the header SVG (`.coil-mark`), embedded tab icon and overview (`magnetDrawing` and its SVG viewBox). Adapt the artwork checks in `checks/west.js` and `checks/workspace.js` to the new geometry.
 - `workspace.css` supplies the MinimaK layout. `west.css` adapts its inspector and technical sheets. `fonts.css` embeds Archivo and Red Hat Mono with their OFL licences.
 - `vendor/` contains Three.js r160 and the MIT licence.
 - `node checks/pack.mjs` regenerates the portable copy from the source files.

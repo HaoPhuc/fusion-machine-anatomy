@@ -7,6 +7,11 @@ ok(Object.keys(window.PART_ART?.greyscale||{}).length===A.docs.PARTS.length && O
 for(const theme of ['greyscale','blueprint','dark','lab']){
  click('bLook');document.querySelector('#looks button[data-look="'+theme+'"]').click();await settle();
  ok(document.documentElement.dataset.theme===theme && A.linkOf().includes('theme='+theme),'theme menu switches to '+theme);
+ const visibleArt=selector=>{
+   const svg=document.querySelector(selector);
+   return svg?.getBoundingClientRect().width>0 && svg.getBBox().height>0 && getComputedStyle(svg).visibility==='visible';
+ };
+ ok(visibleArt('.brand .coil-mark') && visibleArt('#inspBody .winding'),theme+' shows header and overview artwork');
 }
 by('tsDocs').onclick();
 const guide=await (await fetch(by('tsDocs').href)).text();
