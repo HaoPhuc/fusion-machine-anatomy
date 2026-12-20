@@ -155,14 +155,14 @@ size setting), plus the phones, motion on, the links and the data:
 | 1280×800, 1280×660 | Short windows |
 | 1024×768, 961×640 | Old beamers; just above the phone breakpoint |
 | 820×1180, touch | Tablet portrait at the bench (X4) |
-| 390×844 and 320×640, touch | Phones: a one-row bar, a peeking bottom sheet (L11) |
+| 390×844 and 320×640, touch | Phones with a compact toolbar, stacked inspector and Diagram return (L11) |
 
 For each cell and state, beyond what layout.js checks:
 
 - [ ] The machine is centred in its room and clear of every control. **[shot]** (L1, L3)
 - [ ] Opening a sheet, wrapping a title or toggling Explode does not move or shrink the machine. **[shot]** before
   and after (L2, L6)
-- [ ] Tools under a phone sheet are inert (the pointer test fails if they still take taps). **[script]** (L11)
+- [ ] Scroll to the phone record and return to Diagram with the same camera. Any covered tools are inert. **[script]** (L11)
 - [ ] No dead space where a panel used to be. **[shot]** (L4)
 
 ## 9. Interaction
@@ -214,7 +214,7 @@ evidence, and let them answer each other's findings once before you fix.
 | Interaction designer | One meaning per click, the Esc ladder, previews, the machine's room |
 | Accessibility auditor | Contrast, the 12 px floor, keyboard, reduced motion, focus, touch targets |
 | Lecturer with a beamer | Legible at a distance, links to a state, keyboard driving, calm motion |
-| Technician with a tablet and gloves | Big targets, the bottom sheet, nothing tapped by accident |
+| Technician with a tablet and gloves | Big targets, the stacked inspector, nothing tapped by accident |
 | Film-interface designer (only once there is a hologram) | A projection, dim and soothing, glow on the model only |
 
 ## 13. The package you send

@@ -8,7 +8,7 @@ description: >-
   and headless-browser checks. Use this whenever someone wants a 3D model, explorer, exploded view, digital anatomy,
   parts viewer or study reference of a fusion device or similar vacuum and magnet hardware, even if they only say
   "make one like the SPM1 anatomy for W7-X" or "show how ITER is put together", and to plan, review, extend or hand
-  over such a viewer between Claude Code, Codex and Antigravity. Ships a working starter page and check scripts.
+  over such a viewer between Claude Code, Codex and Antigravity. Includes a working MinimaK-style workspace, a WEST example and browser checks.
 ---
 
 # Fusion machine anatomy
@@ -19,14 +19,15 @@ show, a game or a fabrication drawing. The worked example is the MinimaK SPM1 an
 many rounds of corrections from its user. This skill carries what those corrections taught, so your first version
 starts where that project ended instead of where it began.
 
-Read this file first. It says what to build, in which order, and which reference to open when. The starter in
-`assets/starter/` already does most of the hard interaction work for a placeholder torus; grow it rather than start
-from nothing.
+Read [the shared workspace guide](references/spm1-workspace.md) before choosing a layout. Start with
+[the working viewer](assets/workbench/index.html) for a new device. It uses the MinimaK SPM1 interface with WEST
+Phase 2 as a fully worked example. Keep the interface consistent across machines. Replace all device-specific
+evidence, dimensions, topology, artwork, text and tests. Preserve any project-specific features on an existing site.
 
 ## What the finished page does
 
-- The machine fills most of the screen (about 70% of the width on a laptop) on a calm background. A side panel (a
-  bottom sheet on a phone) holds the parts list, the record of the selected part and its sheets.
+- The machine fills most of the screen (about 70% of the width on a laptop) on a calm background. The inspector (below
+  the diagram on a phone) holds the parts list, the record of the selected part and its sheets.
 - **Select** a part (click, list, search, link): it lights up in a selection colour visible in every theme; its record
   says what it is, what it is drawn from, its specification with sources, what it is made of, and how it attaches to
   its neighbours, both ways.
@@ -40,8 +41,8 @@ from nothing.
   sub-part on screen, drawn only while nothing moves. A click never closes a sheet; Esc steps back one level.
 - **Links**: the address holds the state (part, piece, sheets, apart, step, view, theme), so any view can be shared
   and Back works.
-- **One theme, done well**, in the first build (a technical drawing suits most users); a second (a blueprint, a
-  greyscale for print, a hologram) only after the owner has seen the first, unless they asked for several up front.
+- **One theme, done well**, in the first build. Use the dark Colour technical drawing theme of the MinimaK
+  workspace by default. Add other themes only when requested.
 - A **test API** on `window` and check suites that drive the page in headless Chrome.
 - Later, when the users need them: **Install** sheets per joint with print and CSV, voice commands, a grounded
   assistant, hand control by webcam, AR/VR, CAD export. These are add-ons; see "Build first, defer".
@@ -129,7 +130,7 @@ less. For everything else take the default, say what you took, and move on; if n
 | Who uses it, on what, for which tasks? (ask for three to five, such as "find the bolt size and count on the left viewport flange") | students and technicians on laptops and phones: what a part is, where it sits, what it attaches to, its hardware |
 | Do you have drawings, photos or measured values, and may values from them be published? | public sources only; gaps read "Awaiting owner data"; any file you send stays private |
 | How deep should take-apart go, and where first? | every bolted joint of the parts the tasks name; at ITER scale one sector, one port, one coil |
-| Name, theme, hosting | the machine's name; one drawing theme; any static host |
+| Name, theme, hosting | the machine's name; MinimaK Colour workspace with one theme, any static host |
 | How should changes arrive? | a branch and a pull request with screenshots; commit, push and merge only when asked |
 
 ## Workflow
@@ -143,15 +144,16 @@ pass and git habits.
    count, main sizes and where each comes from. For ITER start from `references/family-tokamak.md`, for W7-X from
    `references/family-stellarator.md`, for anything else `references/family-other.md`. Each gives part inventories,
    leads to public sources and the numbers already known to conflict.
-2. **Start from the starter.** Copy `assets/starter/` into the project, rename it, run its suite (below) and keep it
-   green from then on. Replace `data.js` and `machine.js` part by part; leave the renderer, camera, actions and test
-   API until they need to change. Run `scripts/check-data.mjs` on `data.js` after every data edit.
+2. **Reuse the workspace.** For a new viewer copy `assets/workbench/`, run its README checks, then replace the
+   example device. Keep the existing renderer and test hook on an established project. Compare the current MinimaK
+   interface with the target side by side. Read `references/spm1-workspace.md` for the porting checklist.
+   Run `scripts/check-data.mjs` after every data edit.
 3. **Geometry, largest parts first**, built procedurally from the cited parameters (`references/architecture.md`). Use
    the machine's symmetry: build one sector or field period and repeat it. Compare each part with photos from several
    angles before moving on; the user had the SPM1 measured and rescaled to real size after coils came out too thick.
 4. **Interaction** in this order: select, explode, inspect, pieces, take apart, steps, sheets and leader line, links
    (`references/interaction.md`). The starter has a working version of each.
-5. **Look and layout**: the shipped theme and its selection colour, the phone's bottom sheet, keyboard, screen reader
+5. **Look and layout**: the shipped theme and its selection colour, the stacked phone inspector, keyboard, screen reader
    (`references/rendering.md`, `references/interaction.md`, `references/taste-catalogue.md`).
 6. **Gate, then show.** Pass `references/acceptance.md`, then show the owner and wait.
 7. **Install sheets**, if the users assemble or maintain the machine; **add-ons** only when asked
@@ -162,7 +164,7 @@ pass and git habits.
 Build in the first version: the sourced data file with tags and the "to verify" banner; procedural geometry with true
 hardware, symmetry and instancing; the ink outline pass and **one** theme; select, explode with spread, inspect,
 pieces, take apart, steps; sheets with evidence chips, one leader line, the Esc ladder; links in the hash, the test
-API, the check suites, the phone's bottom sheet. The starter has all of these.
+API, the check suites and the stacked phone inspector. See the working example in `assets/workbench/`.
 
 | What waits | Why it waits |
 |---|---|
@@ -179,15 +181,16 @@ API, the check suites, the phone's bottom sheet. The starter has all of these.
 One static site, no build step, so anyone can open it, host it anywhere and read it.
 
 ```
-index.html     the page: markup, styles, one ES module (renderer, camera, actions, panels, links, test API)
+index.html     markup and one ES module for the viewer, links and test API
+workspace.css  shared layout, with fonts.css and a small device stylesheet
 data.js        window.MACHINE_DOCS: SOURCES, GROUPS, PARTS, JOINS, ORDER, SUBMAP, SUBDOCS, GLOSSARY, NOT_DRAWN
 machine.js     window.MachineGeometry.build(THREE, paint): procedural geometry from one table of dimensions
 joints.js      (later) the Install data: joints, kits, owner-data gaps
 checks/        scenarios (JSON) and check scripts (plain JS run in the page)
 ```
 
-- three.js comes from a CDN through an import map at a pinned version. Data and geometry are classic scripts, so a
-  check, a print page or a Node script can read them without the renderer.
+- For offline use keep a pinned Three.js build and its licence alongside the viewer. Keep data and geometry
+  accessible to Node. Regenerate the portable HTML from the sources with the packer and test it over file://.
 - Geometry is code, not meshes: every size comes from a named table entry that carries its source, so changing a
   value redraws the part correctly, and the take-apart directions live in the same code.
 - Each drawn thing is a **piece** of a **part** (a coil is one piece of "Field coils"); each mesh in a piece is a
@@ -250,7 +253,7 @@ status (read on a named page, reported, or conflicting); re-read the page before
 an installed Chrome, Chromium or Edge) and counts the PASS, FAIL and WARN lines your check scripts return. Console
 errors, uncaught exceptions and failed requests are FAILs.
 
-Copy them into the project so any agent can run them without the skill: `scripts/check.mjs` and
+The workbench includes the check suite. For a minimal project copy `scripts/check.mjs` and
 `scripts/check-data.mjs` into `checks/` (beside the starter's own suite), `scripts/matrix.mjs` and `scripts/checks/*.js`
 into `checks/gate/` (so the two `common.js` files never collide). Then, from the site folder:
 
@@ -341,11 +344,15 @@ The skill names capabilities, not tools:
 | `references/anti-patterns.md` | when reviewing a build or a screenshot |
 | `references/addons.md` | Install sheets, print and CSV, voice, an assistant, hand control, AR/VR, CAD export |
 | `references/multi-agent.md` | when several agents draft, critique or hand work to each other |
-| `assets/starter/` | the code to copy: `index.html`, `data.js`, `machine.js`, `checks/` |
+| `references/spm1-workspace.md` | matching the current MinimaK UI and adapting it to another machine |
+| `assets/workbench/` | default starting point, with WEST study data, offline dependencies and tests |
+| `assets/starter/` | smaller placeholder torus for studying the engine and legacy interactions |
 | `assets/AGENTS.template.md` | the shared rules file for a new project |
 | `scripts/` | `check.mjs` (browser driver), `check-data.mjs` (data), `matrix.mjs` and `checks/` (gate checks) |
 
 ## Before you call a version done
+
+- [ ] The assembled, selected, isolated, detailed and phone views match the chosen reference. Search for stale names, evidence, download labels, counts and device-specific test fixtures.
 
 - [ ] Every value on screen has a source id or an honest tag; `check-data.mjs` passes; no `verify` tag is left in a
       release.

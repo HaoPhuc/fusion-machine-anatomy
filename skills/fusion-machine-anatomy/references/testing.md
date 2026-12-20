@@ -69,7 +69,7 @@ Start with the starter's suite (`assets/starter/checks/`) and add a check with e
 | Keys | the Esc ladder rung by rung; single-letter toggles; nothing fires while typing in search |
 | Themes | only shipped themes are offered or opened by a link; the choice persists; an unshipped theme still draws through the test API; selection visible (sample pixels inside a lit part) |
 | Layout | no sideways scroll; the view and the free view keep most of the window; no control cut by the window or covered at its centre; no text under 12 px; the record's title and a kept sheet's header in view; 44 px targets on touch; every button named; live region present |
-| Phone | the bottom sheet peeks (top at 55 to 80% of the window); the inspected part is framed above it with nothing over it; the record comes first; pulling the sheet up does not move the camera |
+| Phone | the inspector follows the diagram, the part stays framed, the record is reachable and Diagram preserves the camera |
 | Install (later) | joint kit totals; print page count; CSV columns; "Awaiting owner data" on screen, paper and CSV |
 
 The SPM1's suites, for scale: a strip and inspect suite of several thousand checks generated over every part, piece
@@ -116,7 +116,7 @@ Run the layout checks at least at:
 | desktop | 1440 × 900 | the main target |
 | small laptop | 1366 × 768 | the SPM1's student critic; the panel squeezes the view here first |
 | tablet | 820 × 1180, touch | a tablet at the bench |
-| phone | 390 × 844, pixel ratio 2, touch | the bottom sheet that peeks; one-row bars that scroll sideways |
+| phone | 390 × 844, pixel ratio 2, touch | stacked inspector, scroll back and short toolbar |
 | beamer | 1280 × 720, text 2× | a lecturer at a projector |
 
 Plus keyboard only (Tab through everything, Esc ladder), reduced motion, and each theme at the desktop size.

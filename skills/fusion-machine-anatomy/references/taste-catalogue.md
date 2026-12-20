@@ -279,9 +279,9 @@ and line work · O Overlays · X Input · E Engineering pitfalls · R Checks and
   *Evidence:* commit "Frame Blueprint's machine at the other themes' size and drop the resting labels".
 - **L10. Secondary information folds away where it would cover controls.** *Evidence:* commit "View: the hint folds
   into an i where it would cover the view's buttons".
-- **L11. On a phone: a one-row bar and a bottom sheet that peeks. Tools under the sheet are inert.** A tap meant for
-  the sheet must not reach a hidden tool. *Evidence:* commit "Inspecting on a phone: one-row bar, a bottom sheet that
-  peeks"; a round where taps reached tools under the drawer.
+- **L11. On a phone, place the record below the diagram.** The current MinimaK layout stacks these regions.
+  Keep Diagram within reach and preserve the camera across page scrolls. A legacy drawer must block taps on
+  covered tools. See [the shared workspace guide](spm1-workspace.md).
 - **L12. Check the awkward widths, not only the round ones.** 1366 px laptops are common in lecture rooms.
   *Evidence:* commit "Keep Find a part its room beside Voice and Hand at 1366 px".
 - **L13. A searchable parts list is the picker. A novel picker is a draft until it beats the list.** A list with

@@ -198,11 +198,10 @@ Every key has a button; every button says its key in its title. List the keys in
   ("Give the machine the screen") after sheets kept covering the figure.
 - Tablet (the SPM1's breakpoints were 1180 px, 960 px and 640 px wide, plus 760 px tall): the panel moves below the
   view; the view keeps at least about half the screen.
-- **Phone (660 px wide or less): a bottom sheet that peeks.** The view keeps the whole screen; the sheet covers about
-  30% of it and pulls up to read. The camera frames the part above the peeking sheet, and pulling it up never moves
-  the camera, because that room was reserved from the start. A selected part's record comes first in the sheet, before
-  the parts list. The bars are one row each and scroll sideways if they run out of room. The starter does all of this;
-  its checks assert the peek, the framing above it, the record first and the still camera.
+- **Phone.** Stack the inspector below the diagram as in the current MinimaK workspace. The selected record comes
+  first, followed by its sheets. Provide a Diagram button to scroll back without moving the camera. Keep page
+  scrolling separate from canvas gestures. See [the layout guide](spm1-workspace.md). The smaller legacy starter
+  uses a peeking panel and tests it separately.
 - The inspect bar sits at the top of the view, compact; framing accounts for it. On a desktop it wraps rather than
   overflows; on a phone its row scrolls sideways.
 - Text size: the SPM1 offered 1×, 1.5× and 2× (one setting instead of a presenter mode).

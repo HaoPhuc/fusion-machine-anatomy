@@ -17,6 +17,7 @@ skills/fusion-machine-anatomy/
   references/           sources and evidence, the data model, owner data, tokamak / stellarator / other machine
                         families, scale (ITER, W7-X), architecture, rendering, interaction, testing, add-ons,
                         the acceptance gate, the taste catalogue, anti-patterns, workflow, multi-agent work
+  assets/workbench/     MinimaK study interface with offline WEST Phase 2 example and tests
   assets/starter/       a working three.js starter page (placeholder torus) with its own check suite
   assets/AGENTS.template.md   shared rules for a new project, so every agent starts from the same page
   scripts/              check.mjs (headless-Chrome driver, no packages), check-data.mjs (data and evidence tags),
@@ -51,12 +52,12 @@ Ask for a machine, for example:
 The agent should:
 1. ask at most three questions, each with a default;
 2. build the source ledger before any geometry;
-3. copy the starter and grow it part by part;
+3. reuse the MinimaK workspace and replace the example device, evidence and tests.
 4. run the checks, then show you screenshots before committing anything.
 
 ## Status
 
-- **Not yet tried on a new machine.** The starter and every script pass their checks from a fresh project (starter suite 78 PASS, quick gate 41 PASS, 0 FAIL). No agent has yet used the skill to build ITER or W7-X end to end.
+- **Worked example.** WEST Phase 2 shows how to reuse the MinimaK interface and retain a detailed divertor inspection. The physics, geometry and example values belong to WEST.
 - **Machine numbers are leads, not facts.** Every ITER and W7-X number in the family files carries a status: read on a named page with a date, reported, or conflicting. Re-read the page before citing one.
 - **Reference only.** A viewer built with this skill is a study reference, never a fabrication drawing or an approved procedure.
 
