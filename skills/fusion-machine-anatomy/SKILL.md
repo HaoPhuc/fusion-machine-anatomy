@@ -213,6 +213,10 @@ closed solids read as cut surfaces, the ghost is an x-ray material without its f
 out and line widths stay constant in pixels. Each theme picks its selection colour for contrast against its own
 palette and against every material colour. Read `references/rendering.md` before touching shaders or themes.
 
+For plasma, [match the discharge](references/rendering.md#plasma-appearance) to the machine and operating
+phase. Check working gases and visible-light footage before choosing colour, transparency and where the glow
+is strongest. Document uncertainty and adapt the WEST example and its pixel checks to the target.
+
 ## Interaction at a glance
 
 | Action | Trigger | Settled behaviour |
@@ -338,7 +342,7 @@ The skill names capabilities, not tools:
 | `references/family-other.md` | spherical tokamaks, small lab devices, mirrors and linear machines |
 | `references/scale-iter-w7x.md` | any machine with many identical parts or non-planar coils |
 | `references/architecture.md` | file layout, data and geometry contracts, actions, links, test API |
-| `references/rendering.md` | shaders, themes, ghost, cut faces, selection colours |
+| `references/rendering.md` | plasma appearance, shaders, themes, ghost, cut faces, selection colours |
 | `references/interaction.md` | camera, picking, inspect, take apart, sheets, labels, keys, touch, layout |
 | `references/testing.md` | writing checks; flaky checks; before calling a phase done |
 | `references/acceptance.md` | the gate before showing anyone; review personas; exemptions |
