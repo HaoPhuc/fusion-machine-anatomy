@@ -51,6 +51,7 @@ The exterior is opened for study. The central stack, four external copper bands,
 - `machine.js` builds the geometry in centimetres, with Z up. Angle and dimensional approximations are identified in the code and records.
 - `index.html` owns the camera, ink and lighting passes, interactions, links and window.__app.
 - For a new device, replace the header SVG (`.coil-mark`), embedded tab icon and overview (`magnetDrawing` and its SVG viewBox). Adapt the artwork checks in `checks/west.js` and `checks/workspace.js` to the new geometry.
+- The WEST example draws an illustrative pink edge with extra light near the lower divertor. For a different machine, follow the [plasma appearance guide](../../references/rendering.md#plasma-appearance). Adapt `plasmaMaterial()` and the WEST-specific pixel checks in `checks/plasma.js` together.
 - `workspace.css` supplies the MinimaK layout. `west.css` adapts its inspector and technical sheets. `fonts.css` embeds Archivo and Red Hat Mono with their OFL licences.
 - `vendor/` contains Three.js r160 and the MIT licence.
 - `node checks/pack.mjs` regenerates the portable copy from the source files.
@@ -62,7 +63,7 @@ Use Node 18 or newer and Chrome, Chromium or Edge. Run one suite at a time witho
 ```sh
 node checks/check-data.mjs data.js --cite-file index.html --release
 node checks/check.mjs . checks/smoke.json out/smoke
-node checks/gate/matrix.mjs --themes lab,greyscale,blueprint,dark --states "home;inspect:A.inspect('lower');apart:A.setApart(true);unit:A.setUnit(19)" --links "#part=lower&piece=sector-at-300&unit=19&sheets=cooling-tube;#part=ports&apart=1&step=2;#hide=vessel&cut=0&theme=dark" > out/gate.json
+node checks/gate/matrix.mjs --themes lab,greyscale,blueprint,dark --states "home;cut:A.setMode('cut');plasma:A.inspect('plasma');inspect:A.inspect('lower');apart:A.setApart(true);unit:A.setUnit(19)" --links "#part=lower&piece=sector-at-300&unit=19&sheets=cooling-tube;#part=ports&apart=1&step=2;#hide=vessel&cut=0&theme=dark" > out/gate.json
 node checks/check.mjs . out/gate.json out/gate
 node checks/pack.mjs
 node checks/check.mjs . checks/offline.json out/offline

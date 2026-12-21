@@ -84,10 +84,47 @@ The post pass looks at the four neighbours of each pixel:
   right-handed bases.
 - **Glass** is drawn without depth write after the solids, as a thin tinted layer whose opacity rises at grazing angles,
   so the window reads as glass and what is behind it stays visible (taste rule M1).
-- **Only what carries energy glows**: the plasma is the one bright emitter, and only while it is on (M1, M3). The
-  SPM1 draws the plasma as a special case, not as a part with pieces: its box and picking are handled apart.
+- **Only what carries energy glows**: the plasma is the one bright emitter, and only while it is on (M1, M3). Use
+  the viewer’s existing pick target, whether a dedicated boundary or a documented component.
 - **Holes** the geometry cannot afford (the SPM1 had a few) can be discarded in the fragment shader inside a list of
   cylinders; prefer real holes in extruded shapes.
+
+### Plasma appearance
+
+**Identify the discharge first.** Find operator records or a paper for the machine, campaign and operating phase.
+Distinguish the working gas from wall conditioning, injected impurities and planned fuels. Record the source
+for each gas claim. When several gases are used, choose a representative case and name it. If the gas in a
+clip is unknown, leave it unknown. A violet image alone cannot establish helium use or exclusive operation.
+
+**Choose a visible-light reference.** Prefer footage of that discharge from a visible-light camera. Check the
+caption for optical filters, false colour or an illustrative render. Compare several steady frames for hue,
+falloff and where the light concentrates. Exposure, white balance and saturation can shift the apparent colour.
+Keep supplied footage private unless cleared for publication. Label the palette and brightness as illustrative
+unless calibrated for that shot. A gas name alone does not determine an RGB value.
+
+| Study example | What to reproduce when adapting that viewer |
+|---|---|
+| MinimaK SPM1 | The video-inspired diffuse blue-violet volume with lavender highlights. Keep the gas attribution separate. |
+| WEST Phase 2 | A translucent pink-magenta edge with a brighter lower region. [ITER's WEST example](https://www.iter.org/node/20687/be-clean-be-strong) documents deuterium and cooler visible edges. The precise hue and lower accent are artistic choices. |
+| Wendelstein 7-X OP2 | The [2023 campaign report, §3.1](https://www.ipp.mpg.de/5529768/17_IEA-SH-TCP-Annual-Briefing-2023.pdf#page=2) documents a hydrogen discharge. The violet and pale pink-white highlights illustrate the twisted boundary over five periods. The report does not establish those colours. |
+
+These are examples for the existing viewers. Reassess both colour and spatial distribution for a new machine.
+In a hot hydrogen-isotope discharge the [cooler edge can glow while the core is nearly transparent](https://www.iter.org/fr/node/20687/colour-me-plasma?untranslated=1).
+Keep that distinction separate from the diffuse volume visible in some teaching discharges.
+
+**Render the glow in machine coordinates.** See `plasmaMaterial()` in the [workbench](../assets/workbench/index.html).
+For its orthographic camera, accumulate emission along each sight line inside the boundary. Scale the sampling
+step to the machine. Use the stencil to composite overlapping lobes once. Keep the boundary for picking and
+selection, suppress solid outlines and contact shadows on the gas, and leave the hardware visible through it.
+Replace WEST's D-section and lower-target weighting together when changing geometry. For a stellarator, sample
+the actual equilibrium sections across field periods and check the seam when rotating the model.
+
+**Check the whole viewer.** Compare settled cutaway, isolated and rotated views on desktop and phone.
+Keep the hue in Greyscale, preserve drafting marks in Blueprint and avoid clipping in Hologram. Verify that
+switching off or exploding removes the glow and that returning to Colour restores the intended appearance.
+Update part notes, swatches, thumbnails, portable builds and any associated hub images and alternative text.
+Adapt [the WEST pixel checks](../assets/workbench/checks/plasma.js) to the chosen reference. They catch
+missing colour and highlights. Judge transparency, occlusion and light placement from the screenshots.
 
 ## 6. Themes
 
@@ -105,7 +142,7 @@ The SPM1's themes, for reference:
 | Colour (light) | light grey studio with a faint grid; copper, steel, glass | teal `#008080` | metals have a studio reflection term |
 | Greyscale | white parts, grey lines, cast shadows from a 4096 shadow map | orange `#ff7a1a` ("amber" in its README) | the one warm colour on grey |
 | Blueprint | Prussian-blue paper, white drafting lines, nearly flat faces, paper grain, a grid and a title block | red, like a red pencil on a print | dimensions drawn in the sheet's style |
-| Hologram | blue glass, ice-white edges, a pink plasma ring, a projector base with a fan of light, on a navy background the user asked to make lighter | orange `#ff7a1a` | additive blending into a half-float target and a tone curve; bloom takes only the bright parts (lines, plasma, emitter) at half size, blurred narrow and wide, so the drawing stays crisp; keep it dim |
+| Hologram | blue glass, ice-white edges, the device-specific plasma glow, a projector base with a fan of light, on a navy background the user asked to make lighter | orange `#ff7a1a` | additive blending into a half-float target and a tone curve; bloom takes only the bright parts (lines, plasma, emitter) at half size, blurred narrow and wide, so the drawing stays crisp; keep it dim |
 
 Keep all four looks when adapting the MinimaK workspace. A change of appearance updates the stage, material
 shaders, outlines, selection, thumbnails, inspector, controls and saved link. Preserve the current camera,

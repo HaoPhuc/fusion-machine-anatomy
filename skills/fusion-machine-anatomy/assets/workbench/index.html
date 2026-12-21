@@ -325,7 +325,7 @@ const THEMES = {
 const SHIPPED = document.documentElement.dataset.themes.split(/\s+/).filter((n) => THEMES[n]);
 $('theme').replaceChildren(...SHIPPED.map((n) => { const o = el('option', '', THEMES[n].name); o.value = n; return o; }));
 $('themeWrap').hidden = true;
-const TONES = {steel:'#d6d9df',steel2:'#939eaf',bolt:'#4a6078',copper:'#cc6637',bronze:'#ce8047',blue:'#637b96',gold:'#eca049',glass:'#5396af',graphite:'#364e69',arrayTile:'#60758b',tungsten:'#60758b',teal:'#34818e',plasma:'#ee408a'};
+const TONES = {steel:'#d6d9df',steel2:'#939eaf',bolt:'#4a6078',copper:'#cc6637',bronze:'#ce8047',blue:'#637b96',gold:'#eca049',glass:'#5396af',graphite:'#364e69',arrayTile:'#60758b',tungsten:'#60758b',teal:'#34818e',plasma:'#f6509e'};
 const HOLO_COLOR = new THREE.Color('#3880d2'), HOLO_SILVER = new THREE.Color('#b0bde2'), SILVER_TONES = new Set(['steel','steel2','bolt']);
 let activeTheme = document.documentElement.dataset.theme in THEMES ? document.documentElement.dataset.theme : 'lab';
 let holo = activeTheme === 'dark', greyscale = activeTheme === 'greyscale', blueprint = activeTheme === 'blueprint';
@@ -425,11 +425,6 @@ void main() {
     vec3 c;
     if (uBlue > 0.5) {
       c = uColor * (0.94 + 0.08 * w);
-      #ifdef PLASMA
-        float k = abs(n.z);
-        c = mix(vec3(0.24, 0.45, 0.80), vec3(0.95, 0.36, 0.66), pow(k, 0.8) * 0.72);
-        c += vec3(0.18, 0.28, 0.42) * pow(k, 3.0);
-      #endif
     } else {
     c = mix(uColor, uPaper * 1.1, uFlat) * mix(mix(0.66, 1.05, w), 0.95 + 0.08 * w, uFlat);
     float sky = .5+.5*n.y;
@@ -443,17 +438,6 @@ void main() {
       float coverage=smoothstep(.04,.9,min(edge.x,edge.y));
       float detail=1.-smoothstep(.15,.55,max(fwidth(uv.x),fwidth(uv.y)));
       c*=mix(1.,.52+.48*coverage,detail);
-    #endif
-    #ifdef PLASMA
-      float k=abs(n.z);
-      c=mix(vec3(.35,.03,.43),vec3(1.,.14,.55),pow(k,.85));
-      c=mix(c,vec3(1.,.94,1.),pow(k,5.));
-      float angle=atan(machinePosition.y,machinePosition.x);
-      float z=machinePosition.z/max(uScale,1e-4)+2.7*sin(angle*5.+machinePosition.z*.08/max(uScale,1e-4));
-      float filament=.6*sin(z*2.7)+.4*sin(z*4.4+.55*sin(z*.81+angle*7.));
-      float fade=1.-smoothstep(.65,1.4,fwidth(z));
-      c+=fade*(vec3(.11,.18,.19)*pow(max(0.,filament),2.)+.05*filament);
-      c+=.07*vec3(.7,.5,1.)*sin(z*.42+angle*2.);
     #endif
     }
     c = mix(c, uPaper, uFocus * (1.0 - step(0.4, uLit)));      // while something is selected, the rest steps back
@@ -479,11 +463,6 @@ const FRAG_GREY = /* glsl */`
     float d = dot(n, uLight);
     float band = (d > 0.62 ? 1.0 : d > 0.25 ? 0.90 : d > -0.10 ? 0.78 : d > -0.45 ? 0.64 : 0.50);
     vec3 c = uColor * band;
-    #ifdef PLASMA
-      float k = abs(n.z);
-      c = mix(vec3(0.46, 0.06, 0.52), vec3(1.0, 0.20, 0.58), pow(k, 0.85));
-      c = mix(c, vec3(1.0, 0.94, 1.0), pow(k, 4.5));
-    #endif
     c = mix(c, vec3(0.96), uFocus * (1.0 - step(0.4, uLit)) * 0.45);
     if (uLit > 0.2) {
       float kept = step(0.4, uLit);
@@ -503,12 +482,6 @@ const FRAG_HOLO = /* glsl */`
     float w = smoothstep(-0.4, 1.0, abs(dot(n, uLight)));
     float scan = pow(fract(machinePosition.z * 0.038 / max(uScale, 1e-4) - uTime * 0.35), 3.0);
     vec3 c = uColor * (0.042 + 0.025 * w + 0.14 * rim) * (0.84 + 0.16 * scan);
-    #ifdef PLASMA
-      float k = abs(n.z);
-      float angle = atan(machinePosition.y, machinePosition.x);
-      float helical = 0.5 + 0.5 * sin(machinePosition.z * 0.08 / max(uScale, 1e-4) + angle * 5.0);
-      c = mix(vec3(0.30, 0.04, 0.42), vec3(0.95, 0.18, 0.62), pow(k, 0.75)) * (0.28 + 0.32 * rim + 0.20 * helical);
-    #endif
     float kept = step(0.4, uLit);
     if (uLit > 0.2) c = c * mix(1.0, 1.15, kept) * mix(vec3(1.0), uLitC, mix(0.42, 0.58, kept)) + uLitC * (0.03 + 0.08 * rim);
     gl_FragColor = vec4(c, 1.0);
@@ -537,12 +510,91 @@ const FRAG_GHOST = /* glsl */`
     vec3 col = uGrey > 0.5 ? vec3(0.10, 0.12, 0.15) : uBlue > 0.5 ? vec3(0.86, 0.93, 1.0) : uHolo > 0.5 ? vec3(0.45, 0.72, 0.96) : vec3(0.62, 0.74, 0.88);
     gl_FragColor = vec4(col, uGhost * (0.24 + 0.76 * rim));
   }`;
+// WEST only. Replace the D-section and emission profile together for a new machine.
+function plasmaMaterial() {
+  const { R, a, k, delta } = MachineGeometry.D.plasma;
+  const profile = {
+    uShape: { value: new THREE.Vector4(R, a, k, Math.asin(delta)) },
+    uStep: { value: a / 14 }, uBounds: { value: new THREE.Vector2(R + a, k * a) },
+  };
+  return new THREE.ShaderMaterial({
+    uniforms: { ...U, ...profile, uLit: { value: 0 } },
+    transparent: true, depthWrite: false,
+    stencilWrite: true, stencilFunc: THREE.EqualStencilFunc, stencilRef: 0, stencilZPass: THREE.IncrementStencilOp,
+    vertexShader: /* glsl */`
+  uniform float uStep;
+  varying vec3 vEntry, vStep;
+  void main() {
+    vEntry = position;
+    // Orthographic sight line in machine coordinates.
+    vStep = vec3(0.0, 0.0, -uStep) * mat3(modelViewMatrix);
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }`,
+    fragmentShader: /* glsl */`
+  varying vec3 vEntry, vStep;
+  uniform vec3 uLitC;
+  uniform float uLit, uFocus, uDpr;
+  uniform vec4 uShape;
+  uniform float uBlue, uHolo;
+  uniform vec2 uBounds;
+  // Invert the D-section parametrisation in machine.js at this height.
+  float interior(vec3 p) {
+    float z = p.z / (uShape.y * uShape.z);
+    float a = uShape.w * z;
+    float x = ((length(p.xy) - uShape.x) / uShape.y + z * sin(a)) / max(0.01, cos(a));
+    return 1.0 - x * x - z * z;
+  }
+  void main() {
+    bool blueprint = uBlue > 0.5, hologram = uHolo > 0.5;
+    // Integrate the whole sight line once, even where two lobes overlap.
+    // Anchor samples to the machine so changing the entry face cannot cause
+    // a seam. The axial bounds shorten the loop for elevated views.
+    float unit = length(vStep);
+    vec3 origin = vEntry - vStep * (dot(vEntry, vStep) / (unit * unit));
+    float lo = -uBounds.x / unit, hi = -lo;
+    if (abs(vStep.z) > 0.00001) {
+      float mid = -origin.z / vStep.z, span = uBounds.y / abs(vStep.z);
+      lo = max(lo, mid - span);
+      hi = min(hi, mid + span);
+    }
+    float light = 0.0, targetLight = 0.0;
+    for (int i = 0; i < ${Math.ceil(28 * (R + a) / a) + 2}; ++i) {
+      float t = floor(lo) + float(i) + 0.5;
+      if (t > hi) break;
+      vec3 p = origin + vStep * t;
+      float d = interior(p);
+      if (d <= 0.0) continue;
+      // Illustrative emission from the cooler edge, strongest near the lower target.
+      float lower = smoothstep(0.55, 0.99, -p.z / uBounds.y);
+      float edge = smoothstep(0.0, 0.19, d) * (1.0 - smoothstep(0.17, 0.58, d));
+      float weight = edge * (0.68 + 1.34 * lower);
+      light += weight;
+      targetLight += weight * lower;
+    }
+    float lowerShare = targetLight / max(light, 0.001);
+    float intensity = 1.0 - exp(-0.0039 * light * light);
+    vec3 c = mix(vec3(0.92, 0.075, 0.61), vec3(1.0, 0.27, 0.50), lowerShare);
+    c = mix(c, vec3(1.0, 0.88, 0.93), intensity * 0.85);
+    float alpha = 1.0 - exp(-0.141 * light);
+    if (blueprint) {
+      vec2 dotXY = mod(gl_FragCoord.xy / uDpr, 4.0) - 2.0;
+      alpha *= 1.0 - smoothstep(0.6 + intensity, 1.1 + intensity, length(dotXY));
+      c = vec3(0.90, 0.94, 1.0);
+    }
+    if (hologram) c *= vec3(1.35, 0.69, 0.65);
+    if (uLit > 0.2) c = mix(c, uLitC, uLit > 0.4 ? 0.55 : 0.30);
+    else alpha *= 1.0 - uFocus;
+    gl_FragColor = vec4(c, alpha);
+  }`,
+  });
+}
+
 const colorMats = new Map();
 function colorMat(tone) {
   if (colorMats.has(tone)) return colorMats.get(tone);
   const glass = tone === 'glass';
   const m = new THREE.ShaderMaterial({
-    defines:tone==='plasma'?{PLASMA:1}:tone==='arrayTile'?{ARMOUR:1}:{},
+    defines:tone==='arrayTile'?{ARMOUR:1}:{},
     uniforms: { ...U, uColor: { value: toneColorFor(tone, activeTheme) }, uLit: { value: 0 } },
     vertexShader: VERT, fragmentShader: glass ? FRAG_GLASS : holo ? FRAG_HOLO : greyscale ? FRAG_GREY : FRAG_COLOR,
     side: glass ? THREE.FrontSide : THREE.DoubleSide, transparent: glass || holo, depthWrite: !glass && !holo,
@@ -571,7 +623,7 @@ function register(mesh, tone, o) {
   if (tone === 'glass') mesh.renderOrder = 10;
   solids.push(mesh);
 }
-function paint(geometry, tone, o) { const m = new THREE.Mesh(geometry, colorMat(tone)); register(m, tone, o); return m; }
+function paint(geometry, tone, o) { const m = new THREE.Mesh(geometry, tone === 'plasma' ? plasmaMaterial() : colorMat(tone)); register(m, tone, o); return m; }
 paint.instanced = (geometry, tone, matrices, o) => {
   const m = new THREE.InstancedMesh(geometry, colorMat(tone), matrices.length);
   matrices.forEach((x, i) => m.setMatrixAt(i, x));
@@ -618,15 +670,17 @@ const subsOf = (part) => { const out = new Map(); for (const pc of piecesOf.get(
 // ---------- Render targets and the post pass: colour + ink edges + selection line ----------
 const rtInk = new THREE.WebGLRenderTarget(1, 1, { depthTexture: new THREE.DepthTexture(1, 1) });
 rtInk.texture.minFilter=rtInk.texture.magFilter=THREE.NearestFilter;
-const rtColor = new THREE.WebGLRenderTarget(1, 1);
+// The stencil counts each sight line once even where two lobes overlap.
+const rtColor = new THREE.WebGLRenderTarget(1, 1, { stencilBuffer: true });
+const plasmaMesh = solids.find(m => m.userData.tone === 'plasma');
 const post = new THREE.ShaderMaterial({
-  uniforms: { tColor: { value: rtColor.texture }, tInk: { value: rtInk.texture }, tDepth: { value: rtInk.depthTexture }, uFloor: U.uFloor, uTexel: { value: new THREE.Vector2(1, 1) },
+  uniforms: { uPlasmaId: { value: plasmaMesh?.userData.inkId ?? -1 }, tColor: { value: rtColor.texture }, tInk: { value: rtInk.texture }, tDepth: { value: rtInk.depthTexture }, uFloor: U.uFloor, uTexel: { value: new THREE.Vector2(1, 1) },
     uRange: { value: camera.far - camera.near }, uPaper: U.uPaper, uInk: U.uInk, uLitC: U.uLitC, uDetail: { value: 1 }, uDpr: U.uDpr, uDepthT: { value: 0.4 * S }, uInkAlpha: { value: 0.47 }, uBlue: U.uBlue, uGrey: U.uGrey, uHolo: U.uHolo, uScale: U.uScale },
   vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
   fragmentShader: /* glsl */`
     uniform sampler2D tColor, tInk, tDepth;
     uniform vec2 uTexel;
-    uniform float uRange, uDetail, uDpr, uDepthT, uInkAlpha, uBlue, uGrey, uHolo, uScale;
+    uniform float uPlasmaId, uRange, uDetail, uDpr, uDepthT, uInkAlpha, uBlue, uGrey, uHolo, uScale;
     uniform vec3 uPaper, uInk, uLitC;
     varying vec2 vUv;
     vec4 inkAt(vec2 uv) {vec4 v=texture2D(tInk,uv);v.b=floor(v.b*255./16.+.01)/20.;return v;}
@@ -722,6 +776,8 @@ void main() {
       vec4 raw0 = texture2D(tInk, vUv);
       vec4 c0 = inkAt(vUv);
       float id0 = inkIdAt(raw0);
+      // Keep the boundary pickable and suppress the solid outline on both sides.
+      bool gas = id0 == uPlasmaId, nearGas = gas;
       vec3 n0 = nrm(c0);
       float d0 = dep(vUv), lap = -4.0 * d0, ne = 0.0, ide = 0.0;
       for (int i = 0; i < 4; i++) {
@@ -729,8 +785,10 @@ void main() {
         vec4 tRaw = texture2D(tInk, vUv + o);
         vec4 t = inkAt(vUv + o);
         lap += dep(vUv + o);
-        if (id0 > 0.5 && inkIdAt(tRaw) > 0.5) ne = max(ne, 1.0 - dot(n0, nrm(t)));
-        ide = max(ide, step(0.5, abs(inkIdAt(tRaw) - id0)));
+        float neighbour = inkIdAt(tRaw);
+        nearGas = nearGas || neighbour == uPlasmaId;
+        if (id0 > 0.5 && neighbour > 0.5) ne = max(ne, 1.0 - dot(n0, nrm(t)));
+        ide = max(ide, step(0.5, abs(neighbour - id0)));
       }
       lap = abs(lap);
       // Where depth jumps (an outline), the normal turns (a crease) or the mesh changes. Lines inside a part fade as
@@ -738,10 +796,11 @@ void main() {
       float eD = smoothstep(uDepthT, uDepthT * 3.0, lap), eN = smoothstep(0.2, 0.55, ne) * 0.72;
       float outline = max(eD, ide * 0.95) * smoothstep(1.5 * uScale, 4.0 * uScale, lap);
       float e = mix(outline, max(max(eD, eN), ide * 0.95), c0.b > 0.4 ? 1.0 : uDetail);
+      if (nearGas && uBlue < 0.5) e = 0.0;
       vec4 col = texture2D(tColor, vUv);
       vec3 c;
       vec2 px = gl_FragCoord.xy / uDpr;
-      if (d0 > uRange - 0.1 * uScale) {
+      if (d0 > uRange - 0.1 * uScale || (gas && uHolo > 0.5)) {
         vec3 bg = backgroundAt(px);
         if (uHolo > 0.5) c = bg + holoTone(col.rgb);
         else c = bg * (1.0 - col.a) + col.rgb;
@@ -751,7 +810,7 @@ void main() {
         vec3 rgb = col.a < 0.999 ? backgroundAt(px) * (1.0 - col.a) + col.rgb : col.rgb;
         c = mix(rgb, uInk, clamp(e, 0.0, 1.0) * uInkAlpha);
       }
-      if (d0 < uRange - 0.1 * uScale && uBlue < 0.5 && uHolo < 0.5) {
+      if (!gas && d0 < uRange - 0.1 * uScale && uBlue < 0.5 && uHolo < 0.5) {
         float occlusion = 0.;
         for (int i = 0; i < 12; i++) {
           float a = float(i) * 2.39996;
@@ -1160,6 +1219,7 @@ function setTheme(name, o = {}) {
   U.uBlue.value = blueprint ? 1 : 0; U.uGrey.value = greyscale ? 1 : 0; U.uHolo.value = holo ? 1 : 0;
   U.uLight.value.set(...t.light).normalize();
   post.uniforms.uInkAlpha.value = t.inkAlpha;
+  if (plasmaMesh) plasmaMesh.userData.colorMat.blending = holo ? THREE.AdditiveBlending : THREE.NormalBlending;
   for (const m of colorMats.values()) {
     const tone = m.userData.tone, glass = tone === 'glass';
     m.uniforms.uColor.value.copy(toneColorFor(tone, name));

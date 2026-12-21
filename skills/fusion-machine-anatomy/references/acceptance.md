@@ -15,8 +15,9 @@ least one round when it was missed.
 
 - [ ] **Take apart is physically true:** holes through both flanges, bored nuts, a gasket between the faces, bolts
   that pass both flanges and take a nut, at stock lengths; welds stay together. **[hand]** (G2–G5)
-- [ ] **Windows are clear glass, and nothing glows unless it carries energy:** only the plasma, and only while it is
-  on. **[shot]** (M1, M3)
+- [ ] **Windows stay clear and only the active plasma glows.** Check [the visual evidence](rendering.md#plasma-appearance)
+  separately from gas attribution. Compare location, transparency and hue in cutaway and isolation, after
+  rotation and across themes. The glow disappears when off or exploded. **[shot] [script]** (M1, M3)
 - [ ] **The selection colour exists on no material** and reads against every part colour. **[shot]** (H1, H5)
 - [ ] **The view never turns by itself.** A click selects without moving the camera; Inspect, pieces, Take apart,
   steps, Show me, Home and links may re-frame with a glide; labels are laid out only while the view is still.
