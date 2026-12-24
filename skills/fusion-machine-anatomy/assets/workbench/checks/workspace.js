@@ -4,6 +4,14 @@ const click=id=>by(id).click();
 ok(document.documentElement.dataset.theme==='lab'&&!A.state.cut && !A.state.explode,'workbench opens assembled in Colour');
 ok(Object.keys(window.PART_ART?.dark||{}).length===A.docs.PARTS.length && !!document.querySelector('.ti .thumb'),'every part has generated dark thumbnail art');
 ok(Object.keys(window.PART_ART?.greyscale||{}).length===A.docs.PARTS.length && Object.keys(window.PART_ART?.blueprint||{}).length===A.docs.PARTS.length,'every part has greyscale and blueprint thumbnails');
+const iconEl=document.querySelector('link[rel="icon"]');
+const iconHref=iconEl?.getAttribute('href')||'';
+ok(iconHref.length>10 && !iconHref.startsWith('data:,'),'page ships a non-empty browser tab icon');
+const tabIcon=new Image();
+tabIcon.src=iconEl?.href||'';
+let iconOk=false;
+try{await tabIcon.decode();iconOk=tabIcon.naturalWidth>0 && tabIcon.naturalHeight>0;}catch{}
+ok(iconOk,'browser tab artwork decodes');
 for(const theme of ['greyscale','blueprint','dark','lab']){
  click('bLook');document.querySelector('#looks button[data-look="'+theme+'"]').click();await settle();
  ok(document.documentElement.dataset.theme===theme && A.linkOf().includes('theme='+theme),'theme menu switches to '+theme);
