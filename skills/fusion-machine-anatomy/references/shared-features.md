@@ -40,6 +40,6 @@ keep its data, geometry and machine-specific modes.
 
 ## What it cost to skip this
 
-Ten machines were built in parallel from two different starting points, a full viewer and an older workbench. Each passed
-its own checks, and together they did not match: ten viewers lacked the sheet tools, six had no Install tab and three had
-no voice or hand control. Each machine's own suite could not see that. Run the shared check on every machine before publishing.
+The hub's machines grew from two starting points, a full viewer and an older workbench. Each passed its own checks, and
+together they did not match: ten viewers lacked some or all of the sheet tools, six had no Install tab and three had no
+voice or hand control. Each machine's own suite could not see that. Run the shared check on every machine before publishing.
