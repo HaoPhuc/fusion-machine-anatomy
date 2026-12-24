@@ -19,7 +19,8 @@ show, a game or a fabrication drawing. The worked example is the MinimaK SPM1 an
 many rounds of corrections from its user. This skill carries what those corrections taught, so your first version
 starts where that project ended instead of where it began.
 
-Read [the shared workspace guide](references/spm1-workspace.md) before choosing a layout. Start with
+Read [the shared workspace guide](references/spm1-workspace.md) before choosing a layout. Every machine carries
+[the shared feature set](references/shared-features.md); `checks/parity.json` tests it. Start with
 [the working viewer](assets/workbench/index.html) for a new device. It uses the MinimaK SPM1 interface with WEST
 Phase 2 as a fully worked example. Keep the interface consistent across machines. Replace all device-specific
 evidence, dimensions, topology, artwork, text and tests. Preserve any project-specific features on an existing site.
