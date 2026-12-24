@@ -198,6 +198,7 @@ For each cell and state, beyond what layout.js checks:
 ## 11. Robustness
 
 - [ ] No console errors, page exceptions or failed requests in any scenario. **[script]** (E2)
+- [ ] Browser tab favicon (`link[rel="icon"]`) is a self-contained, decoded SVG matching the target machine's silhouette (never `data:,` or another machine's icon), verified on both the live page and packed offline HTML. **[script]** layout.js / workspace.js; **[shot]** (V9)
 - [ ] The first view frames correctly when the page loads in a hidden or small pane. **[hand]** (C7, E8)
 - [ ] It renders under software rendering, slowly but correctly: `CHECK_FLAGS=--use-angle=swiftshader`. **[script]**
   (E9)

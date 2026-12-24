@@ -97,6 +97,22 @@ async function checkLayout(state, o = {}) {
       ok(`${state}: the view gets at least ${Math.round(cfg.minViewShare * 100)}% of the window`, share >= cfg.minViewShare, `${Math.round(share * 100)}%`);
     }
   }
+
+  if (!window.__faviconChecked) {
+    window.__faviconChecked = true;
+    const iconEl = document.querySelector('link[rel="icon"]');
+    const iconHref = iconEl?.getAttribute('href') || '';
+    let decoded = false;
+    if (iconHref.length > 10 && !iconHref.startsWith('data:,')) {
+      try {
+        const img = new Image();
+        img.src = iconEl.href;
+        await img.decode();
+        decoded = img.naturalWidth > 0 && img.naturalHeight > 0;
+      } catch {}
+    }
+    ok(`${state}: browser tab favicon is non-empty and decodes`, decoded, iconHref ? iconHref.slice(0, 48) : 'missing link[rel="icon"]');
+  }
 }
 
 // The machine's drawn box against the free room: pass a function that returns the machine's screen rectangle

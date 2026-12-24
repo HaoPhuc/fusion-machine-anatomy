@@ -50,6 +50,7 @@ open.
 | Bloom as blur | Glow spread over the whole model | Glow on the plasma and edges only; never blur the model | M7 |
 | Glowing controls | Neon buttons in the hologram theme | Flat controls; the glow is the model's alone | V5 |
 | Generic dashboard style | The look of every generated app | An identity from the machine and the lab | V9 |
+| Blank or inherited favicon | `<link rel="icon" href="data:,">` (generic browser globe) or another device's icon left in place | Self-contained inline SVG data-URI tab icon matching the target machine's silhouette | V9 |
 | Glow across a nearer part | The selected part's line drawn over a part in front of it | Line and glow on the part's own outer edge only | H9 |
 | Fixed-length edge tests | The desk-size machine's 4 cm outline ramp reused on a 30 m machine | Tie depth tests to the pixel size and the machine's scale | V12 |
 | Copying a reference's rendering | A film HUD's scan lines and glare | Borrow its choreography; draw in your own theme | V13, V5 |
