@@ -49,8 +49,9 @@ geometry. Follow the [machine artwork guide](references/spm1-workspace.md#machin
   and Back works.
 - **Four MinimaK workbench themes** shipped out of the box via the `#looks` radio menu: **Colour** (`lab`, default), **Greyscale** (`greyscale`), **Blueprint** (`blueprint` with `#draft` frame & title block), and **Hologram** (`dark`). `assets/workbench/` parameterizes `SCALE` (`cm` or `m`), generates per-theme thumbnails (`dark`, `greyscale`, `blueprint`), and ships a generalized `checks/pack.mjs [output.html]` that inlines every local stylesheet and script (including split `data-*.js`, `*-curves.js`, and `joints.js`).
 - A **test API** on `window` and check suites that drive the page in headless Chrome.
-- Later, when the users need them: **Install** sheets per joint with print and CSV, voice commands, a grounded
-  assistant, hand control by webcam, AR/VR, CAD export. These are add-ons; see "Build first, defer".
+- The workbench also ships **Install** with print and CSV, a **Lawson** chart, voice commands and hand control. Every
+  machine in the hub keeps them. See `references/shared-features.md`.
+- Later, when the users need them: a grounded assistant, AR/VR, CAD export. These are add-ons; see "Build first, defer".
 
 ## The rule everything rests on: never invent machine data
 
@@ -161,22 +162,21 @@ pass and git habits.
 5. **Look and layout**: each shipped theme and its selection colour, the stacked phone inspector, keyboard, screen reader
    (`references/rendering.md`, `references/interaction.md`, `references/taste-catalogue.md`).
 6. **Gate, then show.** Pass `references/acceptance.md`, then show the owner and wait.
-7. **Install sheets**, if the users assemble or maintain the machine; **add-ons** only when asked
-   (`references/addons.md`).
+7. **Detailed Install data** (`joints.js`), if the users assemble or maintain the machine; **add-ons** only when asked
+   (`references/addons.md`). The basic Install view comes with the workbench.
 
 ### Build first, defer
 
 Build in the first version: the sourced data file with tags and the "to verify" banner; procedural geometry with true
 hardware, symmetry and instancing; the ink outline pass and all four MinimaK themes; select, explode with spread, inspect,
 pieces, take apart, steps; sheets with evidence chips, one leader line, the Esc ladder; links in the hash, the test
-API, the check suites and the stacked phone inspector. See the working example in `assets/workbench/`.
+API, the check suites and the stacked phone inspector. Keep the workbench's Install, Lawson, sheet, voice and hand
+tools too, with this machine's own data and gaps. See the working example in `assets/workbench/`.
 
 | What waits | Why it waits |
 |---|---|
-| Install sheets, print pack and CSV | they need joint data, and often owner data, that the first build lacks |
-| Floating sheets, a loupe, Show me, a text-size setting | useful once the record and sheets are settled; each changes the layout rules |
-| Voice commands, an LLM assistant | they need stable action functions and data first |
-| Hand control by webcam | depends on hardware and room light; never the only way in |
+| Confirmed hardware, torques and procedures in Install | they need owner data; until then they read "Awaiting owner data" |
+| An LLM assistant | it needs stable action functions and data first |
 | AR/VR, CAD export | a plan first; real size and CAD are only worth trusting once owner drawings replace estimates |
 
 ## Architecture at a glance
@@ -188,7 +188,7 @@ index.html     markup and one ES module for the viewer, links and test API
 workspace.css  shared layout, with fonts.css and a small device stylesheet
 data.js        window.MACHINE_DOCS: SOURCES, GROUPS, PARTS, JOINS, ORDER, SUBMAP, SUBDOCS, GLOSSARY, NOT_DRAWN
 machine.js     window.MachineGeometry.build(THREE, paint): procedural geometry from one table of dimensions
-joints.js      (later) the Install data: joints, kits, owner-data gaps
+joints.js      (optional) detailed Install data: joints, kits, owner-data gaps
 checks/        scenarios (JSON) and check scripts (plain JS run in the page)
 ```
 
@@ -349,7 +349,8 @@ The skill names capabilities, not tools:
 | `references/acceptance.md` | the gate before showing anyone; review personas; exemptions |
 | `references/taste-catalogue.md` | before building the frame, materials, selection or motion; when feedback touches looks |
 | `references/anti-patterns.md` | when reviewing a build or a screenshot |
-| `references/addons.md` | Install sheets, print and CSV, voice, an assistant, hand control, AR/VR, CAD export |
+| `references/shared-features.md` | before building and before publishing: what every machine in the hub must have |
+| `references/addons.md` | detailed Install sheets, print and CSV, voice, an assistant, hand control, AR/VR, CAD export |
 | `references/multi-agent.md` | when several agents draft, critique or hand work to each other |
 | `references/spm1-workspace.md` | matching the current MinimaK UI and adapting it to another machine |
 | `assets/workbench/` | default starting point, with WEST study data, offline dependencies and tests |

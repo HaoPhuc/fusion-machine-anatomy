@@ -1,7 +1,8 @@
 # Add-ons: Install sheets, print and CSV, voice, assistant, hand control, AR/VR, CAD export
 
 Each of these came after the core viewer worked, and each plugs into the same action functions (`architecture.md`
-§5). Build them only when the users need them, in roughly this order.
+§5). The workbench already ships Install, print and CSV, voice and hand control, and every machine in the hub keeps them
+(`shared-features.md`). Use §1, §2, §3 and §5 to extend or repair them. Build the rest only when the users need it.
 
 Contents: 1 Install sheets · 2 Print and CSV · 3 Voice commands · 4 A grounded assistant · 5 Hand control ·
 6 AR and VR · 7 CAD export · 8 What every add-on must keep
