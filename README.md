@@ -17,7 +17,9 @@ skills/fusion-machine-anatomy/
   references/           sources and evidence, the data model, owner data, tokamak / stellarator / other machine
                         families, scale (ITER, W7-X), architecture, rendering, interaction, testing, add-ons,
                         the acceptance gate, the taste catalogue, anti-patterns, workflow, multi-agent work
-  assets/workbench/     MinimaK study interface with offline WEST Phase 2 example and tests
+  assets/frame/         starting point for a new machine: all shared code, themes and checks, with marked slots for
+                        the machine's own data, geometry, icon and tests
+  assets/workbench/     WEST Phase 2 as a worked example
   assets/starter/       a working three.js starter page (placeholder torus) with its own check suite
   assets/AGENTS.template.md   shared rules for a new project, so every agent starts from the same page
   scripts/              check.mjs (headless-Chrome driver, no packages), check-data.mjs (data and evidence tags),

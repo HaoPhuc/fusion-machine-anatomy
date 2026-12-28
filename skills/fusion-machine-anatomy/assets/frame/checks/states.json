@@ -1,0 +1,11 @@
+{
+ "home": "",
+ "cutaway": "document.querySelector('#bCut').click()",
+ "exploded": "A.setMode('explode')",
+ "inspect": "A.setMode('full');A.inspect(Object.keys(A.docs.ORDER)[0])",
+ "apart": "A.setApart(true)",
+ "example": "A.endInspect();A.openExample()",
+ "run": "A.endInspect();A.showPane('run')",
+ "chart": "A.showPane('chart')",
+ "install": "A.openInstall()"
+}

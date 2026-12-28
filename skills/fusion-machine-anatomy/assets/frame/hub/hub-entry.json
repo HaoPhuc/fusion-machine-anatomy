@@ -1,0 +1,89 @@
+{
+  "families": {
+    "id": "ID",
+    "code": null,
+    "name": "KIND, short",
+    "deviceName": "NAME",
+    "topology": "spherical, stellarator, mirror, frc, spheromak, zpinch, pinch, linear, maglif, icf or smt",
+    "group": "tokamak, rings, linear or pulsed",
+    "field": "spherical, stellarator, compact, pinch, zpinch, linear, beams or smt",
+    "fieldTag": "TWO OR THREE WORDS",
+    "accent": "#hex that no other machine uses",
+    "keyFigure": [
+      "VALUE",
+      "what it is"
+    ],
+    "hero": "/heroes/hero-ID-cutaway.webp",
+    "heroSmall": "/heroes/hero-ID-cutaway-900.webp",
+    "heroThumb": "/heroes/hero-ID-cutaway-240.webp",
+    "heroAlt": "What the cutaway picture shows",
+    "heroCaption": "NAME · KIND",
+    "status": "Local",
+    "live": false,
+    "external": true,
+    "href": null,
+    "actionLabel": "Open 3D study",
+    "summary": "Two sentences: what it is, what the study shows.",
+    "lawson": {
+      "t": null,
+      "n": null,
+      "year": "YEAR",
+      "source": "SOURCE, or make lawson null when nothing is published"
+    },
+    "aspect": null,
+    "shortName": "NAME"
+  },
+  "devices": {
+    "id": "ID",
+    "name": "NAME",
+    "kind": "KIND",
+    "topology": "spherical, stellarator, mirror, frc, spheromak, zpinch, pinch, linear, maglif, icf or smt",
+    "sync": false,
+    "url": null,
+    "status": "local",
+    "description": "Two or three sentences. Say what is schematic. End with: Reference only.",
+    "repo": null,
+    "thumb": "/heroes/hero-ID-cutaway-900.webp",
+    "thumbLabel": "What the cutaway picture shows",
+    "views": {
+      "cutaway": {
+        "src": "/heroes/hero-ID-cutaway.webp",
+        "label": "TEXT",
+        "caption": "TEXT",
+        "fit": "whole"
+      },
+      "exploded": {
+        "src": "/heroes/ID-exploded.webp",
+        "label": "TEXT",
+        "caption": "TEXT",
+        "fit": "whole"
+      },
+      "detail": {
+        "src": "/heroes/ID-detail.webp",
+        "label": "TEXT",
+        "caption": "TEXT",
+        "fit": "whole"
+      }
+    },
+    "specs": [
+      [
+        "WHAT",
+        "VALUE"
+      ]
+    ],
+    "links": []
+  },
+  "accent": "#hex",
+  "keyFigure": [
+    "VALUE",
+    "what it is"
+  ],
+  "lawson": {
+    "t": null,
+    "n": null,
+    "year": "YEAR",
+    "source": "SOURCE, or make lawson null when nothing is published"
+  },
+  "sources": {},
+  "notes": {}
+}

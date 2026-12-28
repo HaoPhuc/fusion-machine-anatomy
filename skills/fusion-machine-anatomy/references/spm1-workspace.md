@@ -7,7 +7,7 @@ Use this layout for a new anatomy viewer and for any request to make one machine
 1. Read the target README and project rules. Record the branch, status and upstream of both projects. Treat the MinimaK project as read-only when adapting a different machine.
 2. If the owner has a current MinimaK checkout, use its actual entry page, linked stylesheets and selected theme as the visual reference. Check for local changes. A published version can lag behind the owner's working copy.
 3. Open the live reference at 1440 × 900 and 390 × 844. Capture assembled, selected, isolated, exploded and phone states after fonts, movement and layout have settled. Compare the same states at the same sizes after adapting. Preserve the controls, hierarchy, spacing and behaviour. Recheck a narrow laptop and a 320 px phone.
-4. The bundled `assets/workbench/` runs with no build step. It shows the SPM1 workspace applied to a different machine, WEST Phase 2. Open `index.html` for the working reference. Read its README for the tests. Use `assets/starter/` to study a smaller implementation of the underlying geometry and actions.
+4. A new machine starts from [the frame](frame.md), not from this checklist. The bundled `assets/workbench/` shows the SPM1 workspace applied to a different machine, WEST Phase 2. Open `index.html` for the working reference. Read its README for the tests. Use `assets/starter/` to study a smaller implementation of the underlying geometry and actions.
 
 ## What to keep
 
@@ -38,7 +38,7 @@ Use this layout for a new anatomy viewer and for any request to make one machine
 | Area | Adaptation |
 | --- | --- |
 | Existing viewer | Keep its data, mesh generator, picking, action functions and deep links. Port the workspace around those functions. Keep the target's more detailed views. |
-| New viewer | Copy the workbench source into a new project. Replace the example data and geometry with a sourced machine inventory. Run the unmodified example once before changing it. Never overwrite an existing project with an example. |
+| New viewer | Copy [the frame](frame.md) into a new project and fill its slots with a sourced machine inventory. Run the unmodified example once before changing it. Never overwrite an existing project with an example. |
 | Identity | Replace the browser title, header, overview, accessible names, diagram, help, links, download name and exported content. Check hidden controls, empty states and document titles too. |
 | Data | Rebuild part IDs, counts, units, labels, hardware, evidence and glossary. Derive headline figures from tagged rows. A display choice or a value from the example conveys no evidence about the new machine. |
 | Model | Adapt the material palette, field period or sector count, `SCALE` (`cm` vs `m`), cut geometry (`front: true` pieces for Cutaway vs outer-cryostat cutaway so all inner plasma-vessel half-modules stay drawn assembled), axis, clipping, floor position and framing. Use the correct device silhouette (live-projected `.winding` SVG when coil curves exist). |

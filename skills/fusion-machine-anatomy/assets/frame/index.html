@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en" class="tb-folded workbench t-drawing" data-theme="lab" data-themes="lab greyscale blueprint dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SLOT head: title, one-sentence description, tab icon (a 42 by 42 drawing of this machine) -->
+<title>Example · Interactive anatomy</title>
+<meta name="description" content="Interactive 3D anatomy of a placeholder tokamak. Cut it open, explode it and take the divertor apart. Reference only.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-21 -21 42 42' fill='none'%3E%3Crect x='-21' y='-21' width='42' height='42' rx='9' fill='%23121821'/%3E%3Cellipse rx='14' ry='7' stroke='%23ff994f' stroke-width='4'/%3E%3Cpath d='M0-15V15' stroke='%23f0f5ff' stroke-width='4'/%3E%3C/svg%3E">
+<!-- /SLOT -->
+<link rel="stylesheet" href="frame/fonts.css">
+<link rel="stylesheet" href="frame/workspace.css">
+<link rel="stylesheet" href="frame/frame.css">
+<link rel="stylesheet" href="machine.css">
+<script>
+(function(){var v={lab:1,greyscale:1,blueprint:1,dark:1},m=/[?#&]theme=([a-z]+)/.exec(location.hash+'&'+location.search),t=m&&m[1]==='drawing'?'lab':m&&v[m[1]]?m[1]:null;if(!t)try{var s=localStorage.getItem('anatomy-theme');if(s&&v[s])t=s}catch(e){}t=t||'lab';var r=document.documentElement;r.dataset.theme=t;r.classList.toggle('holo',t==='dark');r.classList.toggle('greyscale',t==='greyscale');r.classList.toggle('blueprint',t==='blueprint');r.classList.remove('t-drawing','t-greyscale','t-blueprint','t-dark');r.classList.add(t==='lab'?'t-drawing':'t-'+t)})();
+</script>
+<script src="frame/vendor/three.min.js"></script>
+</head>
+<body>
+<a class="skip" id="skip" href="#canvas">Skip to the 3D model</a>
+<div class="app">
+  <header class="top" id="strip" data-tab="explore">
+    <div class="ts-r1">
+      <div class="brand">
+        <svg class="coil-mark" viewBox="-21 -18 42 36" fill="none" aria-hidden="true">
+          <!-- SLOT brand: the same drawing as line art (cm-coil and cm-vessel take the theme colours), then the name -->
+          <g class="cm-coil" stroke-width="3.6"><ellipse rx="17" ry="8"/></g>
+          <g class="cm-vessel" stroke-width="2.4"><path d="M0-15V15"/></g>
+        </svg>
+        <h1>Example<span class="sr-only"> · Anatomy of a placeholder tokamak</span></h1>
+        <!-- /SLOT -->
+      </div>
+      <nav class="ts-tabs" aria-label="Study workspace">
+        <button type="button" id="tsExplore" aria-label="Study overview" aria-controls="inspBody" aria-current="page">Study</button>
+        <button type="button" id="tsInstall" aria-label="Install reference sheets" aria-controls="install" title="Study reference for the drawn joints">Install</button>
+        <a id="tsDocs" class="ts-doc" href="#" download="reference.html" title="Download the study reference">Documentation <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8m-3-3 3 3 3-3M2 10v3h12v-3"/></svg></a>
+        <span id="tsPart" hidden>Inspecting · <b id="tsPartName"></b></span>
+      </nav>
+      <div class="ts-util">
+        <button type="button" id="bFind" aria-label="Find a part" class="ts-find" title="Find a part (/)"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4l3.6 3.6"/></svg><span>Find a part…</span><kbd>/</kbd></button>
+        <button type="button" id="bVoice" aria-label="Voice control" aria-pressed="false" aria-controls="dialog" title="Use a spoken command to inspect a component or change the view (V)"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="6" y="1.8" width="4" height="7.4" rx="2"/><path d="M3.6 7.6a4.4 4.4 0 0 0 8.8 0M8 12v2.2M5.6 14.2h4.8"/></svg><span class="lbl">Voice</span></button>
+        <button type="button" id="bHand" aria-label="Hand control" aria-pressed="false" aria-controls="dialog" title="Use an open hand to turn, pinch to zoom (X)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.2 7.6V3.4a1.05 1.05 0 0 1 2.1 0V6m0-3.6a1.05 1.05 0 0 1 2.1 0V6m0-2.9a1.05 1.05 0 0 1 2.1 0V7m0-2.6a1.05 1.05 0 0 1 2.1.6v3.2c0 3-1.7 5.3-4.4 5.3-2.2 0-3.4-1-4.5-3L3.1 7.3c-.35-.7.1-1.5.9-1.5.5 0 .8.3 1.2.8z"/></svg><span class="lbl">Hand</span></button>
+        <div class="ts-menu">
+          <button type="button" id="bLook" aria-haspopup="true" aria-expanded="false" aria-controls="looks" title="Choose appearance"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l5 2.9v6.6l-5 2.9-5-2.9V4.7zM3 4.7l5 2.9 5-2.9M8 7.6v6.6"/></svg><span class="lbl" id="lookName">Colour</span><span class="lbl mode" aria-hidden="true">mode</span><i class="car" aria-hidden="true"></i></button>
+<div class="mb lookmenu" role="radiogroup" aria-label="Theme" id="looks" hidden>
+  <button type="button" role="radio" data-look="lab" aria-checked="true" title="Colour: material colours in the dark studio"><svg viewBox="0 0 16 16"><circle cx="6" cy="6.3" r="3.6"/><circle cx="10" cy="6.3" r="3.6"/><circle cx="8" cy="9.7" r="3.6"/></svg><span class="lbl">Colour</span></button>
+  <button type="button" role="radio" data-look="greyscale" aria-checked="false" title="Greyscale: CAD line shading on white paper"><svg viewBox="0 0 16 16"><rect x="1.5" y="3.5" width="13" height="9" rx="1"/><path d="M1.5 3.5h4.3v9H1.5z" fill="currentColor"/><path d="M5.8 3.5h4.4v9H5.8z" fill="currentColor" fill-opacity=".45"/></svg><span class="lbl">Greyscale</span></button>
+  <button type="button" role="radio" data-look="blueprint" aria-checked="false" title="Blueprint: white drafting lines on blue paper"><svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1"/><path d="M9.5 13.5v-3h5M4 6h5M4 6v4"/></svg><span class="lbl">Blueprint</span></button>
+  <button type="button" role="radio" data-look="dark" aria-checked="false" title="Hologram: steel-blue projection on night"><svg viewBox="0 0 16 16"><path d="M8 1.8l5 2.9v6.6l-5 2.9-5-2.9V4.7zM3 4.7l5 2.9 5-2.9M8 7.6v6.6"/></svg><span class="lbl">Hologram</span></button>
+  <div class="look-sep" aria-hidden="true"></div>
+  <button type="button" id="bLegend">Material key…</button>
+</div>
+        </div>
+        <button type="button" id="bSettings" aria-label="Settings" title="Settings for text size, keyboard and ghost"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.6v1.8M8 12.6v1.8M1.6 8h1.8M12.6 8h1.8M3.5 3.5l1.3 1.3M11.2 11.2l1.3 1.3M3.5 12.5l1.3-1.3M11.2 4.8l1.3-1.3"/><circle cx="8" cy="8" r="4.6"/></svg><span class="lbl">Settings</span></button>
+        <button type="button" id="bHelp" title="Keys, gestures and settings" aria-label="Help: keys, gestures and settings"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><path d="M6.1 6.3a1.9 1.9 0 1 1 2.8 1.7c-.6.4-.9.8-.9 1.5M8 11.6v.2"/></svg><span class="lbl">Help</span></button>
+          <button type="button" id="bLinkHere" class="share" aria-label="Copy link" title="Copy a link to what is shown: the view, the theme and what is selected"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.6 2.6 0 0 1 3.7 3.7L10.7 8.2M9 11.5l-1.2 1.2a2.6 2.6 0 0 1-3.7-3.7L5.3 7.8"/></svg><span class="lbl">Copy link</span></button>
+        <span class="ts-sep" aria-hidden="true"></span>
+        <button type="button" id="bPanels" aria-pressed="true" title="The panel at the right: hide it to give the view the room (F hides the top bar too)" aria-label="Side panel"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M10 2.5v11"/><path class="fill" d="M10 2.5h3a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-3z"/></svg></button>
+        <button type="button" class="fold" data-panel="top" id="bTopFold" title="Hide the top bar to give the view the room (F hides the panel too)" aria-label="Hide the top bar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 9.5 8 5.5l4 4"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <figure class="view" id="card">
+    <div class="stage" id="stage" role="group" aria-label="3D model">
+      <canvas id="canvas" tabindex="0" role="application" aria-label="3D model. Arrow keys turn it." aria-describedby="viewDesc"></canvas>
+    </div>
+    <svg class="draft" id="draft" aria-hidden="true"></svg>
+    <div class="fallback" id="fallback" hidden>This figure needs WebGL. The parts list and the sources still work.</div>
+
+    <div class="toolbar" id="toolbar">
+    <div class="ts-r2" id="tsRow">
+      <div class="ts-page isobar" data-tab="explore" id="rowExplore" role="group" aria-label="Assembly tools">
+        <div class="ts-g"><div class="ts-c">
+          <button type="button" id="bExplode" class="toggle tb" aria-pressed="false" title="Show the exploded diagram (E)"><svg viewBox="0 0 16 16"><path d="M8 1.2v3.2M6.4 2.8 8 1.2l1.6 1.6M8 14.8v-3.2M6.4 13.2 8 14.8l1.6-1.6M1.2 8h3.2M2.8 6.4 1.2 8l1.6 1.6M14.8 8h-3.2M13.2 6.4 14.8 8l-1.6 1.6"/><rect x="6" y="6" width="4" height="4" rx=".6"/></svg><span class="lbl">Explode</span><span class="ind" aria-hidden="true"></span></button>
+          <button type="button" id="bCut" aria-label="Cutaway" class="toggle tb" aria-pressed="false" title="Open the front of the assembly to show the plasma (C)"><svg viewBox="0 0 16 16"><path d="M2.5 5.5 8 2.5l5.5 3v5L8 13.5l-5.5-3z"/><path d="M2.5 5.5 8 8.5l5.5-3M8 8.5v5"/></svg><span class="lbl">Cutaway</span><span class="ind" aria-hidden="true"></span></button>
+          <button type="button" class="tb" id="bOuterVessel" aria-pressed="true" aria-keyshortcuts="H" hidden>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5Z"/><circle cx="8" cy="8" r="2.2"/><path class="slash" d="M2 2l12 12"/></svg>
+            <span class="lbl"></span>
+          </button>
+          <button id="plasmaSwitch" role="switch" aria-checked="true" aria-label="Show plasma" title="Show or hide plasma (P)">Plasma<i></i></button>
+          <label class="slide" id="spreadWrap" hidden title="Spacing in the exploded diagram ([ and ])"><span class="sl-head">Spread <output id="oSpread">1.0×</output></span><input type="range" id="sSpread" min="0.4" max="2.5" step="0.05" value="1" aria-label="Explode distance"></label>
+        </div><small>Diagram</small></div>
+      </div>
+      <div class="ts-page isobar" data-tab="part" id="rowPart" hidden role="group" aria-label="The part inspected">
+        <div class="ts-g"><div class="ts-c" id="gPiece"></div><small>Piece</small></div>
+        <div class="ts-g"><div class="ts-c" id="gApart"></div><small>Take apart</small></div>
+        <div class="ts-g"><div class="ts-c" id="gShow"></div><small>Show</small></div>
+        <div class="ts-g"><div class="ts-c" id="gShare"></div><small>Share</small></div>
+        <div class="ts-g end"><div class="ts-c" id="gLeave"></div><small>Leave</small></div>
+      </div>
+      <button type="button" id="toRecord">Part record ↓</button>
+    </div>
+    <div class="viewbar" id="viewbar">
+      <div class="navcluster" id="navCluster" role="group" aria-label="View">
+        <div class="mb">
+          <button type="button" id="bHome" class="tb" title="Home view: the whole machine (0, or double-click empty space)" aria-label="Home view"><svg viewBox="0 0 16 16"><path d="M2 7.5L8 2l6 5.5M3.8 6v8h8.4V6"/><path d="M6.6 14v-3.4h2.8V14"/></svg><span class="lbl" aria-hidden="true">Home</span></button>
+          <button type="button" id="bViews" class="tb" aria-haspopup="menu" aria-expanded="false" aria-controls="viewMenu" title="Look from a side (1–4), as a click on an axis of the triad does" aria-label="Views: look from a side"><svg viewBox="0 0 16 16"><path d="M8 1.8l5.5 3.1v6.2L8 14.2l-5.5-3.1V4.9z"/><path d="M2.5 4.9L8 8l5.5-3.1M8 8v6.2"/></svg><span class="lbl" aria-hidden="true">Views</span></button>
+          <button type="button" data-drag="orbit" id="bOrbit" class="tb" aria-pressed="true" title="Left-drag turns the view like a turntable (O)" aria-label="Orbit with left-drag"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="9.2" rx="6.2" ry="2.6"/><path d="M8 1.6v9.6M6.4 3.2 8 1.6l1.6 1.6M10.8 12.3l1.3-.8-.5-1.4"/></svg><span class="lbl" aria-hidden="true">Orbit</span></button>
+          <button type="button" data-drag="pan" class="tb" aria-pressed="false" title="Pan with left-drag. Shift-drag always pans." aria-label="Pan with left-drag"><svg viewBox="0 0 16 16"><path d="M8 1.5v13M1.5 8h13M6 3.5l2-2 2 2M6 12.5l2 2 2-2M3.5 6l-2 2 2 2M12.5 6l2 2-2 2"/></svg><span class="lbl" aria-hidden="true">Pan</span></button>
+          <span class="zoompair" role="group" aria-label="Zoom">
+            <button type="button" id="bZoomOut" class="zoom" title="Zoom out (−)" aria-label="Zoom out"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5l4 4M5 7h4"/></svg></button><button type="button" id="bZoomIn" class="zoom" title="Zoom in (+)" aria-label="Zoom in"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5l4 4M5 7h4M7 5v4"/></svg></button>
+            <span class="lbl" aria-hidden="true">Zoom</span>
+          </span>
+          <button type="button" id="bAxis" class="tb" aria-pressed="true" title="Turn about the machine’s own axis, the middle of the ring under it, wherever you pan; off, a turn goes about the middle of the view (R)" aria-label="Axis: turn about the machine’s axis"><svg viewBox="0 0 16 16"><path d="M8 1.5v13"/><ellipse cx="8" cy="9" rx="6" ry="2.4"/><path d="M9.6 10.3 8 11.4l1.6 1.1"/></svg><span class="lbl" aria-hidden="true">Axis</span></button>
+          <button type="button" id="bRotate" class="tb" aria-pressed="false" aria-label="Auto-rotate" title="Start automatic rotation">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M4.5 2.5 13 8l-8.5 5.5Z"/><path class="pause" d="M5 3v10M11 3v10"/></svg>
+          </button>
+          <button type="button" id="openTop" class="tb" hidden title="Show the top bar again (F shows the panel too)" aria-label="Show the top bar"><svg viewBox="0 0 16 16"><path d="M4 6.5 8 10.5l4-4"/></svg><span class="lbl" aria-hidden="true">Top bar</span></button>
+          <button type="button" id="openInsp" class="tb" hidden title="Show the panel again (F shows the top bar too)" aria-label="Show the panel"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M10 2.5v11"/></svg><span class="lbl" aria-hidden="true">Panel</span></button>
+        </div>
+        <div class="vmenu" id="viewMenu" role="menu" aria-label="Look from" hidden>
+          <button type="button" role="menuitem" data-view="iso">Three-quarter <span>1</span></button>
+          <button type="button" role="menuitem" data-view="front">Front <span>2</span></button>
+          <button type="button" role="menuitem" data-view="right">Right <span>3</span></button>
+          <button type="button" role="menuitem" data-view="top">Above <span>4</span></button>
+          <button type="button" role="menuitem" data-view="back">Back</button>
+          <button type="button" role="menuitem" data-view="left">Left</button>
+          <button type="button" role="menuitem" data-view="bottom">Below</button>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="ts-selected" id="gSelected" role="group" aria-label="Selected part" hidden>
+      <span id="selectionName"></span><span id="selectionCount"></span>
+      <button type="button" id="bInspectSelected" title="Inspect the selected part (I)">Inspect</button>
+      <button type="button" id="bClearSelected" aria-label="Clear selection" title="Clear selection">✕</button>
+    </div>
+    <svg class="triad" id="triad" viewBox="-42 -42 84 84" aria-label="Orientation. Click an axis to look along it." role="group"></svg>
+      <div class="loupe" id="loupe" aria-hidden="true" hidden><span></span><canvas></canvas></div>
+      <div id="inspectReadout"></div><div id="miniScale"></div>
+      <div id="notice" hidden></div>
+    <div class="isobar" id="isobar" hidden>
+      <button type="button" id="bBack" hidden title="Back to the part you came from (Backspace)"></button>
+      <span class="lbl" id="isoLabel"></span>
+      <span class="step" id="pieceStep" role="group" aria-label="Which piece">
+        <button type="button" id="bPrev" title="Previous piece (,)" aria-label="Previous piece">‹</button>
+        <button type="button" id="bAll" title="Every piece, or pick one with the arrows">All</button>
+        <button type="button" id="bNext" title="Next piece (.)" aria-label="Next piece">›</button>
+      </span>
+      <button type="button" id="bAsm" aria-pressed="false" title="Show every part of this assembly together" hidden>Whole assembly</button>
+      <button type="button" id="bApart" class="toggle" aria-pressed="false" title="Take the part apart into its sub-parts (T)">Take apart<span class="ind" aria-hidden="true"></span></button>
+      <label class="slide" id="apartWrap" hidden title="How far the sub-parts move apart ([ and ])">Spread <input type="range" id="sApart" min="0.4" max="2.5" step="0.05" value="1" aria-label="Take-apart distance"><output id="oApart">1.0×</output></label>
+      <span class="step" id="stepStep" role="group" aria-label="Steps in the order it comes apart" hidden>
+        <button type="button" id="bStepPrev" title="Previous step" aria-label="Previous step">‹</button>
+        <button type="button" id="bSteps" title="Step through the exploded diagram">All</button>
+        <button type="button" id="bStepNext" title="Next step" aria-label="Next step">›</button>
+      </span>
+      <button type="button" id="bTurn" hidden title="The parts come apart toward you, so they hide one another: turn the view to see them side by side">Turn to see</button>
+      <button type="button" id="bGhost" class="toggle" aria-pressed="true" title="The rest of the machine as a see-through ghost (G)">Ghost<span class="ind" aria-hidden="true"></span></button>
+      <button type="button" id="bSheets" class="toggle" aria-pressed="true" title="The sub-parts' sheets beside the part (S)">Sheets<span class="ind" aria-hidden="true"></span></button>
+      <button type="button" id="bLink" class="icon" title="Copy a link to this part, piece, its sheets and the view" aria-label="Copy link"><svg viewBox="0 0 16 16"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.6 2.6 0 0 1 3.7 3.7L10.7 8.2M9 11.5l-1.2 1.2a2.6 2.6 0 0 1-3.7-3.7L5.3 7.8"/></svg><span class="say">Copy link</span></button>
+      <button type="button" id="bMore" class="icon" hidden aria-expanded="false" aria-controls="isoMore" title="Take apart, Ghost, Sheets and the link" aria-label="More for this part"><svg viewBox="0 0 16 16"><circle cx="3.5" cy="8" r="1.2"/><circle cx="8" cy="8" r="1.2"/><circle cx="12.5" cy="8" r="1.2"/></svg></button>
+      <div class="isomore" id="isoMore" role="group" aria-label="More for this part" hidden></div>
+      <button type="button" class="done" id="bDone" title="Back to the assembly (Esc)">Done</button>
+      <div class="stepcap" id="stepCap" hidden></div>
+    </div>
+    <div class="hud" id="hud" hidden>
+      <section class="sheets" id="sheets" aria-label="Sheets">
+        <div class="sheets-head" id="sheetsHead" hidden>
+          <span class="eyebrow">Sheets <b id="nSheets">0</b></span>
+          <span class="dockstep" id="dockStep" hidden>
+            <button type="button" id="bCardPrev" aria-label="Previous card">‹</button>
+            <span id="cardLabel"></span>
+            <button type="button" id="bCardNext" aria-label="Next card">›</button>
+          </span>
+          <button type="button" id="bTidy" hidden title="Put the floating sheets back in the column (L)">Tidy</button>
+          <button type="button" id="bFoldAll" title="Fold every card to its top bar">Fold all</button>
+          <button type="button" id="bCloseAll" title="Close every kept sheet">Close all</button>
+          <button type="button" id="bSheetUp" class="icon" hidden aria-expanded="false" aria-controls="sheetBody" title="Pull the sheet up to read it" aria-label="Pull the sheet up"><svg viewBox="0 0 16 16"><path d="M3.5 10l4.5-4.5 4.5 4.5"/></svg></button>
+        </div>
+        <div class="sheets-body" id="sheetBody"><div class="sheets-list" id="sheetList"></div></div>
+      </section>
+    </div>
+      <div id="tip" class="tip" hidden></div>
+      <p id="viewDesc" class="sr-only"></p>
+</figure>
+  <div class="grip right" data-panel="insp" role="separator" aria-orientation="vertical" aria-label="Width of the panel" tabindex="0" title="Drag to size the panel · double-click for the default"></div>
+  <aside class="panel insp" id="inspPanel" aria-label="Inspector" data-tab="machine">
+    <div class="panel-head">
+      <div class="head-row">
+        <div class="tabs" role="tablist" aria-label="Inspector">
+          <button type="button" role="tab" id="tMachine" aria-selected="true" aria-controls="inspBody treePanel"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="10" height="12.5" rx="1.5"/><path d="M6 1.5h4v2H6zM5.5 7h5M5.5 9.5h5M5.5 12h3"/></svg>Components <span id="partTotal"></span></button>
+          <button type="button" role="tab" id="tRun" aria-selected="false" aria-controls="inspBody"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1.5h4M6.8 1.5v4.4L3 12.6a1.3 1.3 0 0 0 1.1 1.9h7.8a1.3 1.3 0 0 0 1.1-1.9L9.2 5.9V1.5M4.6 10h6.8"/></svg>Run guide</button>
+          <button type="button" role="tab" id="tChart" aria-selected="false" aria-controls="inspBody"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1.5v12.5h12.5M4.5 11l3-3.5 2.5 1.5 3.5-5"/></svg>Lawson</button>
+          <button type="button" role="tab" id="tPart" aria-selected="false" aria-controls="inspBody" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l5 2.9v6.6l-5 2.9-5-2.9V4.7zM3 4.7l5 2.9 5-2.9M8 7.6v6.6"/></svg>Part record</button>
+        </div>
+        <button type="button" id="toDiagram">↑ Diagram</button>
+        <button type="button" class="fold" data-panel="insp" title="Hide the panel to give the view the room (F hides the top bar too)" aria-label="Hide the panel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+      </div>
+    </div>
+    <div class="panel-body doc" id="inspBody" role="tabpanel"></div>
+
+    <section class="comp tree" id="treePanel" aria-labelledby="treeTitle">
+      <div class="comp-head">
+        <h3 class="sr-only" id="treeTitle">Components</h3>
+        <div class="search-box"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4l3.6 3.6"/></svg><input class="search" id="search" type="search" placeholder="Find a part or size…" aria-label="Find a part" aria-describedby="searchNote" autocomplete="off"></div>
+        <button type="button" id="closeIndex">Close list</button>
+        <p class="search-note" id="searchNote" role="status" hidden></p>
+        <select id="compFilter" aria-label="Filter by group"></select>
+      </div>
+      <div class="comp-scroll" id="compScroll">
+        <div class="panel-body" id="tree"><ul id="list" class="tree-root"></ul></div>
+        <div class="doc machine-more-box" id="machineMore"></div>
+      </div>
+    </section>
+    <div class="keyfigs" id="keyFigs">
+      <h3 class="kf-title">Key figures <span class="refs" id="kfRefs"></span></h3>
+      <div class="kf-row" id="kfRow"></div>
+    </div>
+    <div class="insp-foot" role="group" aria-label="Reference">
+      <button type="button" id="tHelp" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.6v1.8M8 12.6v1.8M1.6 8h1.8M12.6 8h1.8M3.5 3.5l1.3 1.3M11.2 11.2l1.3 1.3M3.5 12.5l1.3-1.3M11.2 4.8l1.3-1.3"/><circle cx="8" cy="8" r="4.6"/></svg>Controls guide</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" id="tSources" aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.6 2.6 0 0 1 3.7 3.7L10.7 8.2M9 11.5l-1.2 1.2a2.6 2.6 0 0 1-3.7-3.7L5.3 7.8"/></svg>Sources</button>
+    </div>
+  </aside>
+  <section class="install" id="install" aria-labelledby="instTitle" hidden>
+    <header class="inst-head">
+      <div class="inst-title">
+        <h2 id="instTitle" tabindex="-1">Install reference</h2>
+        <p id="instMeta"></p>
+      </div>
+      <span class="inst-status" id="instStatus"></span>
+      <div class="inst-acts">
+        <button type="button" id="instPrint" title="Print the kit and a sheet for each selected interface, or save them as a PDF">Print or save PDF</button>
+        <button type="button" id="instCsv" title="Download the kit lines and owner-data gaps of the selected interfaces as a spreadsheet file">Download CSV</button>
+      </div>
+    </header>
+    <p class="inst-note" id="instNote"></p>
+    <div class="inst-body">
+      <nav class="inst-index" aria-labelledby="instIndexH">
+        <div class="inst-index-head">
+          <h3 id="instIndexH">Interfaces</h3>
+          <span id="instCount" aria-live="polite"></span>
+        </div>
+        <div class="inst-pick">
+          <button type="button" id="instKit">Kit for the selected</button>
+          <button type="button" id="instAll">Select all</button>
+          <button type="button" id="instNone">Clear</button>
+        </div>
+        <div id="instList"></div>
+      </nav>
+      <div class="inst-doc" id="instDoc"></div>
+    </div>
+  </section>
+  <footer class="statbar" id="statbar">
+    <svg class="mouse" viewBox="0 0 16 16" aria-hidden="true"><rect x="4.5" y="1.8" width="7" height="12.4" rx="3.5"/><path d="M8 4v2.4"/></svg>
+    <div class="hint" id="hint"></div>
+    <div class="scale" id="scale2" aria-hidden="true"><i></i><span></span></div>
+    <div class="ro" id="roLine" aria-hidden="true"></div>
+  </footer>
+</div>
+<div id="instPack" class="inst-pack"></div>
+  <dialog id="dialog" aria-labelledby="modalTitle"><header><h2 id="modalTitle"></h2><button aria-label="Close dialog" id="closeDialog">×</button></header><div id="contents"></div></dialog>
+  <p id="banner" class="banner" hidden></p>
+<svg id="overlay" class="overlay" aria-hidden="true"><line id="leader" visibility="hidden"/><circle id="leaderEnd" r="3" visibility="hidden"/></svg>
+<p id="status" class="sr-only" role="status" aria-live="polite"></p>
+<div id="themeWrap" hidden><select id="theme"></select></div>
+<script src="frame/data-kit.js"></script>
+<script src="data.js"></script>
+<script src="frame/solids.js"></script>
+<script src="frame/plasma.js"></script>
+<script src="machine.js"></script>
+<script src="config.js"></script>
+<script src="frame/frame.js"></script>
+</body>
+</html>

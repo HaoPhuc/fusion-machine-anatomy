@@ -1,0 +1,59 @@
+{
+ "entry": "offline.html",
+ "localFile": true,
+ "scenarios": [
+  {
+   "name": "plasma",
+   "w": 1366,
+   "h": 820,
+   "reduced": true,
+   "hash": "#theme=lab",
+   "steps": [
+    {
+     "jsFile": [
+      "common.js",
+      "sample.js",
+      "plasma.js"
+     ]
+    },
+    {
+     "shot": "plasma"
+    }
+   ]
+  },
+  {
+   "name": "offline",
+   "w": 1440,
+   "h": 900,
+   "reduced": true,
+   "steps": [
+    {
+     "js": "return document.querySelectorAll('script[src],link[rel=stylesheet]').length===0?'PASS no external files':'FAIL external file'"
+    },
+    {
+     "jsFile": [
+      "common.js",
+      "machine.js"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "vessel",
+   "w": 1280,
+   "h": 800,
+   "reduced": true,
+   "steps": [
+    {
+     "jsFile": [
+      "common.js",
+      "vessel.js"
+     ]
+    },
+    {
+     "shot": "vessel-hidden"
+    }
+   ]
+  }
+ ]
+}

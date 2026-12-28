@@ -8,7 +8,7 @@ description: >-
   and headless-browser checks. Use this whenever someone wants a 3D model, explorer, exploded view, digital anatomy,
   parts viewer or study reference of a fusion device or similar vacuum and magnet hardware, even if they only say
   "make one like the SPM1 anatomy for W7-X" or "show how ITER is put together", and to plan, review, extend or hand
-  over such a viewer between Claude Code, Codex and Antigravity. Includes a working MinimaK-style workspace, a WEST example and browser checks.
+  over such a viewer between Claude Code, Codex and Antigravity. Includes a ready frame with all shared code, themes and checks; only machine-specific slots are left to write.
 ---
 
 # Fusion machine anatomy
@@ -19,11 +19,11 @@ show, a game or a fabrication drawing. The worked example is the MinimaK SPM1 an
 many rounds of corrections from its user. This skill carries what those corrections taught, so your first version
 starts where that project ended instead of where it began.
 
-Read [the shared workspace guide](references/spm1-workspace.md) before choosing a layout. Every machine carries
-[the shared feature set](references/shared-features.md); `checks/parity.json` tests it. Start with
-[the working viewer](assets/workbench/index.html) for a new device. It uses the MinimaK SPM1 interface with WEST
-Phase 2 as a fully worked example. Keep the interface consistent across machines. Replace all device-specific
-evidence, dimensions, topology, artwork, text and tests. Preserve any project-specific features on an existing site.
+**For a new machine, copy [the frame](references/frame.md), `assets/frame/`, and write only its slots:** the data, the
+geometry, a short config, the icon and name, and the machine's own checks. The layout, themes, colours, materials,
+tools and shared checks are finished and stay as they are; `node checks/frame.mjs` fails if one was edited. Do not design a
+layout or write viewer code. Every machine carries [the shared feature set](references/shared-features.md);
+`checks/parity.json` tests it. On a site that was built before the frame, keep its own viewer and features.
 For each new machine, give the header logo, tab icon and overview drawing a shared silhouette based on its
 geometry. Follow the [machine artwork guide](references/spm1-workspace.md#machine-artwork) when adapting the example.
 
@@ -150,28 +150,27 @@ pass and git habits.
    count, main sizes and where each comes from. For ITER start from `references/family-tokamak.md`, for W7-X from
    `references/family-stellarator.md`, for anything else `references/family-other.md`. Each gives part inventories,
    leads to public sources and the numbers already known to conflict.
-2. **Reuse the workspace.** For a new viewer copy `assets/workbench/`, run its README checks, then replace the
-   example device. Keep the existing renderer and test hook on an established project. Compare the current MinimaK
-   interface with the target side by side. Read `references/spm1-workspace.md` for the porting checklist.
+2. **Copy the frame** (`references/frame.md`): `assets/frame/` to the new folder, run its checks once, then fill the slots.
+   On an established project keep its renderer and test hook, and read `references/spm1-workspace.md` for the porting checklist.
    Run `scripts/check-data.mjs` after every data edit.
 3. **Geometry, largest parts first**, built procedurally from the cited parameters (`references/architecture.md`). Use
    the machine's symmetry: build one sector or field period and repeat it. Compare each part with photos from several
    angles before moving on; the user had the SPM1 measured and rescaled to real size after coils came out too thick.
 4. **Interaction** in this order: select, explode, inspect, pieces, take apart, steps, sheets and leader line, links
-   (`references/interaction.md`). The starter has a working version of each.
-5. **Look and layout**: each shipped theme and its selection colour, the stacked phone inspector, keyboard, screen reader
+   (`references/interaction.md`). The frame has all of it; supply the parts, steps and sheets in `data.js`.
+5. **Look and layout**: shipped with the frame. Check each theme, the phone inspector, keyboard and screen reader with this machine in it
    (`references/rendering.md`, `references/interaction.md`, `references/taste-catalogue.md`).
 6. **Gate, then show.** Pass `references/acceptance.md`, then show the owner and wait.
 7. **Detailed Install data** (`joints.js`), if the users assemble or maintain the machine; **add-ons** only when asked
-   (`references/addons.md`). The basic Install view comes with the workbench.
+   (`references/addons.md`). The basic Install view comes with the frame.
 
 ### Build first, defer
 
 Build in the first version: the sourced data file with tags and the "to verify" banner; procedural geometry with true
 hardware, symmetry and instancing; the ink outline pass and all four MinimaK themes; select, explode with spread, inspect,
 pieces, take apart, steps; sheets with evidence chips, one leader line, the Esc ladder; links in the hash, the test
-API, the check suites and the stacked phone inspector. Keep the workbench's Install, Lawson, sheet, voice and hand
-tools too, with this machine's own data and gaps. See the working example in `assets/workbench/`.
+API, the check suites and the stacked phone inspector, Install, Lawson, sheets, voice and hand control. The frame
+brings all of these; what you build is the data and the geometry that fill them.
 
 | What waits | Why it waits |
 |---|---|
@@ -260,7 +259,7 @@ status (read on a named page, reported, or conflicting); re-read the page before
 an installed Chrome, Chromium or Edge) and counts the PASS, FAIL and WARN lines your check scripts return. Console
 errors, uncaught exceptions and failed requests are FAILs.
 
-The workbench includes the check suite. For a minimal project copy `scripts/check.mjs` and
+The frame includes every check below, already in place; `references/frame.md` lists its commands. For a project without the frame copy `scripts/check.mjs` and
 `scripts/check-data.mjs` into `checks/` (beside the starter's own suite), `scripts/matrix.mjs` and `scripts/checks/*.js`
 into `checks/gate/` (so the two `common.js` files never collide). Then, from the site folder:
 
@@ -352,8 +351,10 @@ The skill names capabilities, not tools:
 | `references/shared-features.md` | before building and before publishing: what every machine in the hub must have |
 | `references/addons.md` | detailed Install sheets, print and CSV, voice, an assistant, hand control, AR/VR, CAD export |
 | `references/multi-agent.md` | when several agents draft, critique or hand work to each other |
-| `references/spm1-workspace.md` | matching the current MinimaK UI and adapting it to another machine |
-| `assets/workbench/` | default starting point, with WEST study data, offline dependencies and tests |
+| `references/frame.md` | first, for every new machine: the slots, the shape and data kits, the checks, how to change the frame |
+| `references/spm1-workspace.md` | how the interface works, and porting it to a site built before the frame |
+| `assets/frame/` | **starting point for a new machine**: all shared code, with a demonstration tokamak in the slots |
+| `assets/workbench/` | WEST as a worked example of full data; not a starting point |
 | `assets/starter/` | smaller placeholder torus for studying the engine and legacy interactions |
 | `assets/AGENTS.template.md` | the shared rules file for a new project |
 | `scripts/` | `check.mjs` (browser driver), `check-data.mjs` (data), `matrix.mjs` and `checks/` (gate checks) |
